@@ -9,7 +9,7 @@ fn dng(model: &str) -> Vec<u8> {
     use photocraft_raw::testgen::{DngSpec, mosaic, scene};
     let (w, h) = (48, 32);
     let mut spec = DngSpec::cfa(w, h, mosaic(&scene(w, h), w, [0, 1, 1, 2], 0, 30_000));
-    spec.make = "PhotoCraft Test".into();
+    spec.make = "MOGA Foto Test".into();
     spec.model = model.into();
     spec.build()
 }
@@ -25,7 +25,7 @@ fn configure(app: &mut PhotocraftApp) {
             "rawDefaults.openingDefault": "preset:Bright",
             "rawDefaults.overrideOpeningByCamera": true,
             "rawDefaults.cameraOpeningDefaults": [
-                {"camera": {"make": "PhotoCraft Test", "model": "Studio"}, "default": "preset:Dark"}
+                {"camera": {"make": "MOGA Foto Test", "model": "Studio"}, "default": "preset:Dark"}
             ],
             "rawDefaults.developPresets": [
                 {"name": "Bright", "settings": global},

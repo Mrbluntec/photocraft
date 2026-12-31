@@ -1,4 +1,4 @@
-//! One PhotoCraft per user on Windows and Linux (#3708): a file opened from Explorer or a file
+//! One MOGA Foto per user on Windows and Linux (#3708): a file opened from Explorer or a file
 //! manager lands as a new tab in the running window, like Photoshop, instead of starting a second
 //! copy of the program.
 //!
@@ -15,7 +15,7 @@
 //! line, so a request whose write failed counts as not sent. When both versions support admission,
 //! losing the receipt after sending files stops the launch to avoid opening them twice.
 //! [`Primary::shutdown`] runs when the event loop ends (and before the CPU-compatibility relaunch),
-//! so a closing PhotoCraft refuses new files and frees the lock.
+//! so a closing MOGA Foto refuses new files and frees the lock.
 //!
 //! Only for the per-user settings folder ([`skip_reason`]): a portable copy's folder beside the
 //! executable, or a `PHOTOCRAFT_CONFIG_DIR`, may be shared between users.
@@ -397,14 +397,14 @@ pub fn claim_in(dir: &Path, paths: &[String], timing: Timing, transport: &Transp
             }
         }
         if Instant::now() >= deadline {
-            return Launch::Standalone(format!("the running PhotoCraft didn't take the files ({last})"));
+            return Launch::Standalone(format!("the running MOGA Foto didn't take the files ({last})"));
         }
         std::thread::sleep(Duration::from_millis(100));
     }
 }
 
 /// The instance lock without taking files, for a process that is not the primary. `WouldBlock`
-/// while another PhotoCraft holds it.
+/// while another MOGA Foto holds it.
 pub fn lock_alone(dir: &Path) -> Result<File, std::fs::TryLockError> {
     create_private_dir(dir).map_err(std::fs::TryLockError::Error)?;
     let lock = open_lock(&dir.join(LOCK_FILE)).map_err(std::fs::TryLockError::Error)?;
@@ -757,7 +757,7 @@ fn send(contact: &Contact, paths: &[String], deadline: Instant) -> Result<(), Se
         // any paths until it confirms it is handling this connection.
         write_message(&mut stream, &json!({"token": contact.token, "prepare_open": true}), deadline).map_err(retry)?;
         if read_flag(&stream, deadline, "ready") != Some(true) {
-            return Err(SendError::Retry("the running PhotoCraft was not ready for the file request".into()));
+            return Err(SendError::Retry("the running MOGA Foto was not ready for the file request".into()));
         }
     }
     // The primary must answer before our deadline, so it waits a little less than we do.
@@ -775,8 +775,8 @@ fn send(contact: &Contact, paths: &[String], deadline: Instant) -> Result<(), Se
     write_message(&mut stream, &request, deadline).map_err(|error| if contact.whole_requests { retry(error) } else { unresolved(error.to_string()) })?;
     match read_flag(&stream, deadline, "ok") {
         Some(true) => Ok(()),
-        Some(false) => Err(SendError::Retry("the running PhotoCraft did not take the files".into())),
-        None => Err(unresolved("the running PhotoCraft did not return a file-open receipt".into())),
+        Some(false) => Err(SendError::Retry("the running MOGA Foto did not take the files".into())),
+        None => Err(unresolved("the running MOGA Foto did not return a file-open receipt".into())),
     }
 }
 

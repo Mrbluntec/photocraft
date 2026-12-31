@@ -252,7 +252,7 @@ impl Script {
 
 // ------------------------------------------------------------------ Flame
 
-/// `mFlameType` from 0, in the reference application's order, by PhotoCraft id (its own list
+/// `mFlameType` from 0, in the reference application's order, by MOGA Foto id (its own list
 /// has another order, so a position there must never be used).
 const FLAME_TYPES: &[&str] = &[
     "oneFlameAlongPath",
@@ -270,16 +270,16 @@ const SHAPES: &[&str] = &["parallel", "toCenter", "spread", "oval", "pointed"];
 enum Kind {
     /// A number in a closed range.
     Num(f64, f64),
-    /// An index from 0 into PhotoCraft ids.
+    /// An index from 0 into MOGA Foto ids.
     Choice(&'static [&'static str]),
     Bool,
     /// `[r, g, b]` from 0 to 1 ↔ `#rrggbb`.
     Color,
-    /// A value PhotoCraft has no setting for: only this one plays the same (`arrange`, #30279).
+    /// A value MOGA Foto has no setting for: only this one plays the same (`arrange`, #30279).
     Fixed(f64),
 }
 
-/// Text key, PhotoCraft param (empty for [`Kind::Fixed`]), kind.
+/// Text key, MOGA Foto param (empty for [`Kind::Fixed`]), kind.
 const FIELDS: &[(&str, &str, Kind)] = &[
     ("mFlameType", "flameType", Kind::Choice(FLAME_TYPES)),
     ("lines", "flameLines", Kind::Num(1.0, 100.0)),
@@ -383,7 +383,7 @@ fn same(kind: Kind, a: &Value, b: &Value) -> bool {
 }
 
 /// Flame steps the event can't write exactly (no recorded descriptor, or a setting its text can't
-/// hold) are saved as PhotoCraft's own event, as before the event was read, not refused.
+/// hold) are saved as MOGA Foto's own event, as before the event was read, not refused.
 pub(super) fn refused_stays_native(id: &str) -> bool {
     id == CMD
 }

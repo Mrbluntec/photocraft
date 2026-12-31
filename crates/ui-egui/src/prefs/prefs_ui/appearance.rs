@@ -103,7 +103,7 @@ pub(crate) fn step_brightness(app: &mut PhotocraftApp, ctx: &egui::Context, ligh
     Ok(())
 }
 
-/// The Appearance menu over PhotoCraft's themes (its palettes, in its Light Theme and Dark Theme orders), the saved
+/// The Appearance menu over MOGA Foto's themes (its palettes, in its Light Theme and Dark Theme orders), the saved
 /// mode and slots, and the favourites.
 fn theme_menu(app: &PhotocraftApp) -> ThemeMenu {
     let interface = &app.session.prefs().interface;
@@ -112,7 +112,7 @@ fn theme_menu(app: &PhotocraftApp) -> ThemeMenu {
     let themes: Vec<ThemeDef> = merged_rows(&ids(&light), &ids(&dark))
         .into_iter()
         .filter_map(|(id, variants)| {
-            // Each row's name is PhotoCraft's for the theme in that mode (`photocraft_rows`).
+            // Each row's name is MOGA Foto's for the theme in that mode (`photocraft_rows`).
             let mut def = app.framework.suite().theme(&id)?;
             def.variants = variants;
             Some(def)
@@ -167,8 +167,8 @@ fn merged_rows(light: &[ThemeId], dark: &[ThemeId]) -> Vec<(ThemeId, Variants)> 
     out
 }
 
-/// PhotoCraft's Appearance menu rows: the shared menu's, with PhotoCraft's name for each theme in its mode, and
-/// Import Theme… greyed, as PhotoCraft has no theme import yet.
+/// MOGA Foto's Appearance menu rows: the shared menu's, with MOGA Foto's name for each theme in its mode, and
+/// Import Theme… greyed, as MOGA Foto has no theme import yet.
 fn photocraft_rows(nodes: &mut [Node], app: &PhotocraftApp) {
     for node in nodes {
         match node {

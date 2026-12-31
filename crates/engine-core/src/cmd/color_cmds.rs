@@ -196,7 +196,7 @@ impl Default for ColorSettings {
             desaturate_monitor_colors: DEFAULT_MONITOR_DESATURATION,
             desaturate_monitor_colors_on: false,
             monitor_profile: "auto".into(),
-            // PhotoCraft's defaults match none of the named setups.
+            // MOGA Foto's defaults match none of the named setups.
             preset: CUSTOM_SETTINGS.into(),
         }
     }
@@ -232,7 +232,7 @@ const MONITOR_COLOR: &str = "Monitor Color";
 /// The RGB entry of "Monitor Color": the monitor profile (see [`ColorState::monitor_rgb_for`]).
 const MONITOR_RGB: &str = "monitor";
 
-/// What one named setup sets. Spaces PhotoCraft doesn't ship stand in for the closest built-in:
+/// What one named setup sets. Spaces MOGA Foto doesn't ship stand in for the closest built-in:
 /// the wide-gamut RGB is `adobe-rgb-compat`; Coated FOGRA39 is `coated-fogra39`, every other
 /// press (SWOP, Japan Color, Japan Web Coated (Ad), US Newsprint) the generic `coated-cmyk`
 /// (#3499); Dot Gain 15 % and 25 % gray the Dot Gain 20 %-compatible gray. Spot dot gains are exact.

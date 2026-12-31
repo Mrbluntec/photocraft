@@ -1,12 +1,12 @@
-//! The in-app agent's tools (Window › Agent): PhotoCraft's MCP tool set, run against the open
+//! The in-app agent's tools (Window › Agent): MOGA Foto's MCP tool set, run against the open
 //! window the way an outside agent's `photocraft-cli mcp` runs it.
 //!
 //! The panel (craft-agent's) hands its tool calls to a thread of their own ([`serve`]): every call
 //! goes through this crate's MCP server ([`PhotocraftMcp`]) and its window client to the control
-//! server the agent link runs while the person lets agents use PhotoCraft. So the in-app agent gets
+//! server the agent link runs while the person lets agents use MOGA Foto. So the in-app agent gets
 //! the same tools, the same consent and the same agent folders as an outside agent, and it waits for
 //! the window without holding up its UI thread. Only this process's own window is used: a call while
-//! it does not accept agents fails and says so, it never reaches another PhotoCraft or goes headless.
+//! it does not accept agents fails and says so, it never reaches another MOGA Foto or goes headless.
 
 use std::path::PathBuf;
 use std::time::Duration;
@@ -20,16 +20,16 @@ use serde_json::Value;
 
 use crate::PhotocraftMcp;
 
-/// What the agent's MCP endpoint tells it about PhotoCraft's tools: the server's own instructions.
+/// What the agent's MCP endpoint tells it about MOGA Foto's tools: the server's own instructions.
 pub use crate::server::MCP_INSTRUCTIONS as INSTRUCTIONS;
 
 /// The app's name in the connection lookup's messages.
-const APP_NAME: &str = "PhotoCraft";
+const APP_NAME: &str = "MOGA Foto";
 
 /// How long [`serve`]'s thread waits for a call before it looks whether the agent thread is gone.
 const POLL: Duration = Duration::from_millis(250);
 
-/// PhotoCraft's tools for the in-app agent, on the thread that answers its calls.
+/// MOGA Foto's tools for the in-app agent, on the thread that answers its calls.
 pub struct InAppTools {
     /// The app's settings folder, where the agent link publishes its connection.
     config_dir: PathBuf,
@@ -52,7 +52,7 @@ impl InAppTools {
     /// needed.
     fn connect(&mut self) -> Result<(), String> {
         let window = craft::control::agents::find_window(&self.config_dir, APP_NAME)?.filter(|w| w.pid == self.pid).ok_or_else(|| {
-            "PhotoCraft doesn't let agents in now: turn on AI agents for PhotoCraft (Preferences › AI Integrations) and try again".to_string()
+            "MOGA Foto doesn't let agents in now: turn on AI agents for MOGA Foto (Preferences › AI Integrations) and try again".to_string()
         })?;
         if self.session.as_ref().is_none_or(|(port, _)| *port != window.port) {
             self.session = None;
@@ -64,7 +64,7 @@ impl InAppTools {
                         let _ = running.waiting().await;
                     }
                 });
-                ().serve(client_end).await.map_err(|e| format!("can't reach PhotoCraft's tools: {e}"))
+                ().serve(client_end).await.map_err(|e| format!("can't reach MOGA Foto's tools: {e}"))
             })?;
             self.session = Some((window.port, client));
         }
@@ -74,7 +74,7 @@ impl InAppTools {
     /// The session [`Self::connect`] made, and the runtime to drive it.
     fn client(&mut self) -> Result<(&RunningService<RoleClient, ()>, &tokio::runtime::Runtime), String> {
         self.connect()?;
-        let client = self.session.as_ref().map(|(_, client)| client).ok_or_else(|| "can't reach PhotoCraft's tools".to_string())?;
+        let client = self.session.as_ref().map(|(_, client)| client).ok_or_else(|| "can't reach MOGA Foto's tools".to_string())?;
         Ok((client, &self.runtime))
     }
 

@@ -170,7 +170,7 @@ pub(crate) fn show_alert(app: &mut PhotocraftApp, ctx: &egui::Context) {
     let Some((mut alert, env)) = ctx.data_mut(|d| d.remove_temp::<Option<(RangeAlert, Env)>>(alert_id())).flatten() else { return };
     alert.whole = true;
     alert.decimals = 0..=0;
-    let _ = crate::dialogs::alerts::show(app, Alert::range(tl!("PhotoCraft"), &alert, &env));
+    let _ = crate::dialogs::alerts::show(app, Alert::range(tl!("MOGA Foto"), &alert, &env));
 }
 
 /// Keeps the box's state when `dialog` closes by OK or Cancel, whatever way it came to show it. A value set by

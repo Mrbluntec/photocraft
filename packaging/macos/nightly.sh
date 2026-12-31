@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # App-owned GUI-only Nightly for macOS, compile step only (no signing material):
 #
-#   $DIST/photocraft-<version>-macos-$ARCH-nightly.zip   PhotoCraft Nightly.app, unsigned
+#   $DIST/photocraft-<version>-macos-$ARCH-nightly.zip   MOGA Foto Nightly.app, unsigned
 #
 # Usage: packaging/macos/nightly.sh --arch aarch64|x86_64
 #
@@ -37,8 +37,8 @@ nightly_compile_gui
 
 APP="$NIGHTLY_WORK/stage/$MAC_NIGHTLY_APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/docs"
-cp "$NIGHTLY_GUI" "$APP/Contents/MacOS/PhotoCraft"
-chmod 755 "$APP/Contents/MacOS/PhotoCraft"
+cp "$NIGHTLY_GUI" "$APP/Contents/MacOS/MOGA Foto"
+chmod 755 "$APP/Contents/MacOS/MOGA Foto"
 cp "$ROOT/assets/app-icon/photocraft-nightly.icns" "$APP/Contents/Resources/photocraft-nightly.icns"
 # Launcher admits notices under Resources/docs, not beside the icon.
 nightly_copy_notices "$APP/Contents/Resources/docs"

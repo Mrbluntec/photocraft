@@ -1,7 +1,7 @@
-//! Compact Export As, built from PhotoCraft's form and preview components.
+//! Compact Export As, built from MOGA Foto's form and preview components.
 //!
 //! Functional requirements: <https://github.com/storytold/photocraft/issues/13800>.
-//! The opt-in controls implement those requirements with existing PhotoCraft operations. Their grouping and
+//! The opt-in controls implement those requirements with existing MOGA Foto operations. Their grouping and
 //! presentation are original; no external interface, artwork, encoding measurements or assets are used.
 
 use std::path::{Path, PathBuf};
@@ -352,7 +352,7 @@ impl StackDialog for HostedLegacyExportAs {
             .accept_stays_open(true)
             .enter_confirms(false)
             .show(ui, |ui, _, values| {
-                // A compact PhotoCraft form: two control rows above one preview, not an external window replica.
+                // A compact MOGA Foto form: two control rows above one preview, not an external window replica.
                 Stack::new().show(ui, |ui, _| {
                     Row::new().gap(Gap::Section).wrap(true).wrap_width(WrapWidth::Room).show(ui, |ui, _| {
                         output_controls(ui, values, defaults);

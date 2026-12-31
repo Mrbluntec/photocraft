@@ -88,7 +88,7 @@ pub(crate) fn folder_error(path: &std::path::Path) -> Option<String> {
 
 /// Log, once per drag, that files are being dragged over the window (`hovering` of them). Together
 /// with the line `open_dropped` logs for a drop, it shows how far a drag got: nothing logged
-/// means the operating system never offered the files to PhotoCraft (a window running as
+/// means the operating system never offered the files to MOGA Foto (a window running as
 /// administrator is not offered files from a File Explorer that isn't, #10492).
 pub(crate) fn log_drag_over(ctx: &egui::Context, hovering: usize) {
     let id = egui::Id::unique("log-drag-over");
@@ -569,7 +569,7 @@ impl PhotocraftApp {
             .or_else(|| err.strip_prefix(&name_prefix))
             .unwrap_or(err);
         if unrecognized_open_reason(reason) {
-            crate::i18n::fmt(tl!("Could not open \"{name}\" because PhotoCraft does not recognize this type of file."), &[("name", &name)])
+            crate::i18n::fmt(tl!("Could not open \"{name}\" because MOGA Foto does not recognize this type of file."), &[("name", &name)])
         } else {
             let template = "Couldn't open {name}: {error}";
             crate::i18n::fmt(tl!(template), &[("name", &name), ("error", reason)])
@@ -582,9 +582,9 @@ impl PhotocraftApp {
         let Some(reason) = footage_read_reason(path, error) else { return error.to_string() };
         let name = display_name(path);
         let message = if unrecognized_footage_reason(&reason) {
-            crate::i18n::fmt(tl!("PhotoCraft cannot read \"{name}\" as footage."), &[("name", &name)])
+            crate::i18n::fmt(tl!("MOGA Foto cannot read \"{name}\" as footage."), &[("name", &name)])
         } else {
-            let template = "PhotoCraft cannot read \"{name}\" as footage: {error}";
+            let template = "MOGA Foto cannot read \"{name}\" as footage: {error}";
             crate::i18n::fmt(tl!(template), &[("name", &name), ("error", &reason)])
         };
         self.show_open_failure_alerts(vec![message.clone()]);
@@ -597,7 +597,7 @@ impl PhotocraftApp {
             return;
         }
         let id = crate::jobs_ui::open_failure_id(self);
-        self.framework.dialogs.open(OpenFailureAlert { id, alert: HostedAlert::new(Alert::new("PhotoCraft", failures.join("\n"))) });
+        self.framework.dialogs.open(OpenFailureAlert { id, alert: HostedAlert::new(Alert::new("MOGA Foto", failures.join("\n"))) });
     }
 
     /// Start queued batch opens while job slots are free, in the order given: a refusal at the
@@ -647,7 +647,7 @@ impl PhotocraftApp {
     /// order however long each takes to open in the background (#12806). Files dropped on the
     /// canvas are placed in the order they arrive.
     pub(crate) fn open_dropped(&mut self, ctx: &egui::Context, files: Vec<OsFile>, to: DropTo) {
-        // Files dragged in from another app's window bring PhotoCraft to the front and give it the keyboard, as
+        // Files dragged in from another app's window bring MOGA Foto to the front and give it the keyboard, as
         // Photoshop does, instead of leaving it behind the source (#5687). A drop on a floating panel's window
         // brings the main window.
         ctx.send_viewport_cmd_to(egui::ViewportId::ROOT, egui::ViewportCommand::Focus);

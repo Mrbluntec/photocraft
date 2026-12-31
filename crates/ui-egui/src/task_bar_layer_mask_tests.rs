@@ -334,7 +334,7 @@ fn the_mask_switch_shows_another_icon_while_the_mask_is_off() {
 
     // The crossed-out glyph is the one of a mask that is on: ink where only the diagonal runs.
     let (crossed, _) = super::toggle_look(true);
-    let (_, svg) = crate::icon_data::ICONS.iter().find(|(name, _)| *name == crossed.name()).expect("the crossed-out mask is PhotoCraft's own glyph");
+    let (_, svg) = crate::icon_data::ICONS.iter().find(|(name, _)| *name == crossed.name()).expect("the crossed-out mask is MOGA Foto's own glyph");
     let size = egui::load::SizeHint::Size { width: 96, height: 96, maintain_aspect_ratio: true };
     let image = egui_extras::image::load_svg_bytes_with_size(svg, size, &Default::default()).unwrap();
     // In units of the 24-unit drawing.

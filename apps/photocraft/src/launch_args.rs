@@ -21,25 +21,25 @@ use photocraft_automation::args::{AutomationArgs, ControlArgs, blank_env_is_unse
 
 use crate::presentation;
 
-/// Opens PhotoCraft with the given files
+/// Opens MOGA Foto with the given files
 #[derive(Parser)]
 #[command(name = "photocraft", version = photocraft_engine::build_info::long_version_static(), after_help = ENVIRONMENT)]
 pub(crate) struct LaunchArgs {
-    /// Files to open. On Windows and Linux they open as new tabs in the PhotoCraft already running.
+    /// Files to open. On Windows and Linux they open as new tabs in the MOGA Foto already running.
     /// Put `--` before a name that starts with `-`
     pub(crate) files: Vec<PathBuf>,
     /// Start with the CPU renderer for this launch (after a graphics driver crash)
     #[arg(long)]
     pub(crate) safe_gpu: bool,
     /// Ask whether to reset the preferences to their defaults, then start. Holding Ctrl+Alt+Shift
-    /// (Cmd+Option+Shift on macOS) while PhotoCraft starts asks the same
+    /// (Cmd+Option+Shift on macOS) while MOGA Foto starts asks the same
     #[arg(long, conflicts_with = "control")]
     pub(crate) reset_preferences: bool,
     /// macOS: keep the menus inside the window instead of the menu bar (the variable: 0, false, no
     /// or off is off; empty is unset)
     #[arg(long, env = "PHOTOCRAFT_IN_WINDOW_MENUS", value_parser = FalseyValueParser::new())]
     pub(crate) in_window_menus: bool,
-    /// Windows and Linux: start a separate PhotoCraft instead of opening the files in the one
+    /// Windows and Linux: start a separate MOGA Foto instead of opening the files in the one
     /// already running
     #[arg(long)]
     pub(crate) new_instance: bool,

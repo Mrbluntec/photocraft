@@ -361,7 +361,7 @@ fn show_preview(app: &PhotocraftApp, t: &FreeTransform, pv: &OpenPreview, ui: &m
         show_above(pv, ui, rect);
         return mark.take_after(ui.ctx());
     }
-    // The layers that get the styled preview stay PhotoCraft's: a visible layer with a style or
+    // The layers that get the styled preview stay MOGA Foto's: a visible layer with a style or
     // in a clipping group.
     let held = held_mesh(t, pv);
     let source = composited(app).filter(|_| boxed && pv.styled.is_some() && held.is_none());

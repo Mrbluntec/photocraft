@@ -94,7 +94,7 @@ fn a_refused_command_records_nothing() {
     assert_eq!(ids, ["file.new", "select.all"]);
 }
 
-/// Save Actions keeps the step as a PhotoCraft library event, and reports it left out where only
+/// Save Actions keeps the step as a MOGA Foto library event, and reports it left out where only
 /// events other applications know may be written.
 #[test]
 fn a_saved_action_set_keeps_the_step() {

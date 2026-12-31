@@ -121,11 +121,11 @@ pub(crate) fn search_allowed(app: &PhotocraftApp) -> bool {
     })
 }
 
-/// The runtime's gate over commands. Only PhotoCraft's catalogue commands are gated here: framework
+/// The runtime's gate over commands. Only MOGA Foto's catalogue commands are gated here: framework
 /// command sets and dialog-scoped commands pass, and the runtime's own modal rule decides them. The shell's
 /// screen-mode commands are judged as their View › Screen Mode rows, and the rows' own rules
 /// ([`refused`]) apply to them: their keys and menu items are one command. The framework's edit commands
-/// carry PhotoCraft's ids (`edit.cut`), so while a dialog is open they pass too: the runtime gives them to the
+/// carry MOGA Foto's ids (`edit.cut`), so while a dialog is open they pass too: the runtime gives them to the
 /// focused text field, whose own selection and clipboard enable them, or refuses them (#18268).
 pub(crate) fn command_gate(app: &PhotocraftApp) -> CommandGate {
     let (gate, rules) = menu_gate(app);
@@ -193,7 +193,7 @@ pub(crate) use state::{
     note_clipboard_purged, os_clipboard_may_be_newer, type_edit_paste_enabled, zoom_in_at_maximum, zoom_out_at_minimum,
 };
 
-/// The framework commands PhotoCraft's state turns off now: the shell's screen modes its View › Screen Mode rows
+/// The framework commands MOGA Foto's state turns off now: the shell's screen modes its View › Screen Mode rows
 /// grey (no full screen without a document, #9349; none while type is edited), and the canvas colour keys of the
 /// held Hand while type is edited, the document canvas's Zoom Out at its minimum and Zoom In at its maximum, and New
 /// Style of the styles panels without a document to add it to.

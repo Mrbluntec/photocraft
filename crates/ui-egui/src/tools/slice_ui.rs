@@ -308,7 +308,7 @@ fn nudge(app: &mut PhotocraftApp, dx: f64, dy: f64) -> bool {
     true
 }
 
-/// The framework's slice tool with PhotoCraft's pointer: the Slice tool's knife (#26608). Everything else is the
+/// The framework's slice tool with MOGA Foto's pointer: the Slice tool's knife (#26608). Everything else is the
 /// framework tool's own, but for the Slice tool's arrow keys (#26605): the framework moves a slice by the arrows only
 /// where the overlay gives it the keyboard focus, which is Slice Select. A held arrow moves the slice once.
 struct SlicePass<'a> {

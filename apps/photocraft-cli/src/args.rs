@@ -20,7 +20,7 @@ use photocraft_codecs::{JpegFormat, TiffCompression};
 use photocraft_io::{DdsCompression, DpxBits, TgaBits};
 use serde_json::Value;
 
-/// photocraft-cli: headless PhotoCraft
+/// photocraft-cli: headless MOGA Foto
 #[derive(Parser)]
 #[command(name = "photocraft-cli", version = photocraft_engine::build_info::long_version_static(), propagate_version = true, arg_required_else_help = true)]
 #[command(after_help = "A series of pictures or many steps? Use `serve`, which keeps one session open.")]
@@ -378,7 +378,7 @@ pub(crate) struct CommandsArgs {
 /// Run the MCP server on stdio, kept inside --automation-read-root and --automation-write-root;
 /// refuses to start without both, unless --bridge reaches a running app
 ///
-/// With both roots it works in the open PhotoCraft window when the person lets agents use it
+/// With both roots it works in the open MOGA Foto window when the person lets agents use it
 /// (ArtCraft Launcher › Settings › AI agents) and the window's agent folders lie inside the roots,
 /// otherwise headless inside them; --headless is always headless. The open window is found again
 /// on every call, with no port or token to configure. Prefer absolute root paths in MCP client
@@ -394,11 +394,11 @@ pub(crate) struct McpArgs {
     /// Use this local directory to spill pixel tiles while running with --headless
     #[arg(long, value_name = "DIR", requires = "headless")]
     pub(crate) scratch_dir: Option<PathBuf>,
-    /// While agents may use PhotoCraft but it is closed: start it, serve a headless session, or
-    /// fail (default: the app's When PhotoCraft Is Closed setting)
+    /// While agents may use MOGA Foto but it is closed: start it, serve a headless session, or
+    /// fail (default: the app's When MOGA Foto Is Closed setting)
     #[arg(long, value_name = "launch|headless|error", value_parser = when_closed)]
     pub(crate) when_closed: Option<photocraft_engine::prefs::WhenAppClosed>,
-    /// Bridge to the PhotoCraft app listening here instead of a headless engine; a bare port means
+    /// Bridge to the MOGA Foto app listening here instead of a headless engine; a bare port means
     /// 127.0.0.1:<PORT>
     #[arg(long, value_name = "127.0.0.1:PORT", env = "PHOTOCRAFT_CONTROL_PORT", value_parser = bridge)]
     pub(crate) bridge: Option<Bridge>,

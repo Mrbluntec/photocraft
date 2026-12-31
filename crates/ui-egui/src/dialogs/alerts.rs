@@ -22,7 +22,7 @@ struct ResetWarningDialogs;
 struct ResetPreferencesOnQuit;
 
 /// The default title for app alerts.
-const TITLE: &str = "PhotoCraft";
+const TITLE: &str = "MOGA Foto";
 
 /// Shows `alert` on the host. One alert is open at a time, and the same message opened again while it
 /// is up adds nothing: the open alert's id comes back.
@@ -46,7 +46,7 @@ pub(crate) fn show_under(app: &mut PhotocraftApp, alert: Alert<'static>, parent:
     }
 }
 
-/// An alert titled "PhotoCraft" with `message` and OK; see [`show`] for the one-per-message rule.
+/// An alert titled "MOGA Foto" with `message` and OK; see [`show`] for the one-per-message rule.
 pub fn alert(app: &mut PhotocraftApp, message: impl Into<String>) -> DialogId {
     show(app, Alert::new(TITLE, message.into()))
 }
@@ -125,7 +125,7 @@ pub(crate) fn ask_reset_warning_dialogs(app: &mut PhotocraftApp, parent: Option<
 
 /// Asks before the reset on quit, over the open Preferences window `parent` as [`ask_reset_warning_dialogs`].
 pub(crate) fn ask_reset_preferences_on_quit(app: &mut PhotocraftApp, parent: Option<DialogId>) {
-    let prompt = StandardPrompt::custom(tl!("Are you sure you want to reset preferences when quitting PhotoCraft?"))
+    let prompt = StandardPrompt::custom(tl!("Are you sure you want to reset preferences when quitting MOGA Foto?"))
         .title(tl!("Preferences"))
         .icon(IconId::new("info"))
         .button(PromptChoice::Proceed, tl!("OK"))

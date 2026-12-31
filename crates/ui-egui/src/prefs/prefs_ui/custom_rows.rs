@@ -130,7 +130,7 @@ pub(super) struct PrefsCustom {
     gpu_name: String,
     gpu_info: Vec<String>,
     adapters: Vec<String>,
-    /// The memory PhotoCraft can reach, which Memory Usage is a percent of.
+    /// The memory MOGA Foto can reach, which Memory Usage is a percent of.
     reachable_ram: Option<u64>,
     raw_cameras: super::fields::raw_opening_defaults::Cameras,
     /// Holding Ctrl+Alt at launch opens Scratch Disk Preferences here, so the Scratch Disks page says so.
@@ -358,7 +358,7 @@ fn type_engine_note(ui: &mut egui::Ui) {
     Row::new().show(ui, |ui, _| {
         Icon::new(IconSpec::svg(IconId::new("info"))).label(tl!("Text Engine")).show(ui);
         Text::new(tl!(
-            "PhotoCraft sets every type layer with one text engine: it shapes complex scripts and mixes right-to-left with left-to-right text on the same line."
+            "MOGA Foto sets every type layer with one text engine: it shapes complex scripts and mixes right-to-left with left-to-right text on the same line."
         ))
         .show(ui);
     });
@@ -858,7 +858,7 @@ fn raw_resolution_row(ui: &mut egui::Ui, draft: &mut SettingsDraft) {
             // The sentence of a value with a unit: the reference words this field's alert with "A value".
             let (low, high) = (env.units().number(lo, 0..=0), env.units().number(hi, 0..=0));
             let message = env.words::<TextWords>().range_value.fill(&[("low", low.as_str()), ("high", high.as_str())]);
-            ui.data_mut(|data| data.insert_temp(range_alert_id(), RangeNotice { title: "PhotoCraft".into(), message, ..Default::default() }));
+            ui.data_mut(|data| data.insert_temp(range_alert_id(), RangeNotice { title: "MOGA Foto".into(), message, ..Default::default() }));
         }
         let picked = Select::new(tl!("Resolution Unit"), Bind::given(unit), &units).sizing(Sizing::Content).show(ui);
         if let Some(next) = picked.events.committed() {
@@ -1488,10 +1488,10 @@ fn hover_width_row(ui: &mut egui::Ui, draft: &mut SettingsDraft, lang: crate::i1
     }
 }
 
-/// The smallest amount Performance › Let PhotoCraft Use takes, in MB.
+/// The smallest amount Performance › Let MOGA Foto Use takes, in MB.
 const MEMORY_LEAST_MB: f64 = 96.0;
 
-/// The amount in Let PhotoCraft Use between passes. The setting is a whole percent, so an amount between two percents
+/// The amount in Let MOGA Foto Use between passes. The setting is a whole percent, so an amount between two percents
 /// is only kept here, for as long as `percent` is the draft's.
 #[derive(Clone, Copy, Default)]
 struct MemoryAmount {
@@ -1503,7 +1503,7 @@ fn memory_amount_id() -> egui::Id {
     egui::Id::unique("photocraft.preferences.memory-amount")
 }
 
-/// Forgets the typed amount of Let PhotoCraft Use: a newly opened window, or a reset page, shows the amount of its
+/// Forgets the typed amount of Let MOGA Foto Use: a newly opened window, or a reset page, shows the amount of its
 /// percent.
 pub(super) fn forget_memory_amount(ctx: &egui::Context) {
     ctx.data_mut(|data| data.remove_temp::<MemoryAmount>(memory_amount_id()));
@@ -1531,9 +1531,9 @@ fn memory_share_rows(ui: &mut egui::Ui, draft: &mut SettingsDraft, available: f6
     let (low, high) = (whole((available * 55.0 / 100.0).floor()), whole((available * 72.0 / 100.0).floor()));
     Text::new(crate::i18n::fmt(tl!("Ideal Range: {low}-{high} MB"), &[("low", &low), ("high", &high)])).show(ui);
 
-    let label = tl!("Let PhotoCraft Use:");
+    let label = tl!("Let MOGA Foto Use:");
     let tip = tl!(
-        "The most memory PhotoCraft may use for open documents, their History and its caches. The oldest History states go when a document needs more. Applies at once; the memory is not reserved in advance."
+        "The most memory MOGA Foto may use for open documents, their History and its caches. The oldest History states go when a document needs more. Applies at once; the memory is not reserved in advance."
     );
     let mut mb = stored;
     Text::new(label).show(ui);
@@ -1589,7 +1589,7 @@ fn memory_share_rows(ui: &mut egui::Ui, draft: &mut SettingsDraft, available: f6
     }
 }
 
-/// Performance › Memory Usage's rows where PhotoCraft can reach `ram` bytes of memory. Where that is unknown, as in the
+/// Performance › Memory Usage's rows where MOGA Foto can reach `ram` bytes of memory. Where that is unknown, as in the
 /// browser, the limit is an amount in MB.
 fn memory_usage_rows(ui: &mut egui::Ui, draft: &mut SettingsDraft, ram: Option<u64>) {
     match ram.map(|ram| (ram >> 20) as f64).filter(|available| *available > MEMORY_LEAST_MB) {
@@ -1647,7 +1647,7 @@ impl PrefsCustom {
             }
             // The web build picks its backends from the page's query string and never reads the backend preference.
             if !cfg!(target_arch = "wasm32") {
-                let tip = TooltipSpec::new(tl!("Shows how the graphics card is used and chooses the graphics interface PhotoCraft draws through."))
+                let tip = TooltipSpec::new(tl!("Shows how the graphics card is used and chooses the graphics interface MOGA Foto draws through."))
                     .disabled_text(tl!("Turn on Use Graphics Processor to change these settings."));
                 if Button::new(tl!("Advanced Settings…")).enabled(on).tooltip(tip).show(ui).clicked() {
                     let choice = GpuChoice {
@@ -1672,7 +1672,7 @@ impl PrefsCustom {
                 for line in &self.gpu_info {
                     Text::new(line.clone()).show(ui);
                 }
-                let tip = tl!("The graphics interface PhotoCraft draws through; Auto picks one that works here. Applies at next launch.");
+                let tip = tl!("The graphics interface MOGA Foto draws through; Auto picks one that works here. Applies at next launch.");
                 let options = backend_choices(&choice.backend);
                 if let Some(next) = choose_with_tip(ui, tl!("GPU Backend"), "graphics-backend", choice.backend.clone(), &options, Some(tip)) {
                     choice.backend = next;
@@ -1727,7 +1727,7 @@ impl PrefsCustom {
 
     /// The shared Appearance group over the suite. Its selection goes into the draft's own keys, so OK and Apply commit
     /// it like any row and Cancel drops it; `Framework::sync_theme` sends the saved keys to the suite's choice, which
-    /// every Craft app follows. So Apply to stays at All Apps, and what PhotoCraft can't do yet (a choice of its own,
+    /// every Craft app follows. So Apply to stays at All Apps, and what MOGA Foto can't do yet (a choice of its own,
     /// Contrast and Motion, importing or removing a theme file) leaves the draft alone and says so under the group.
     fn appearance_row(&self, ui: &mut egui::Ui, draft: &mut SettingsDraft) {
         let Some(view) = &self.suite else { return };
@@ -1756,7 +1756,7 @@ impl PrefsCustom {
             ..Default::default()
         };
         let mut edit = AppearanceDraft { target: Target::AllApps, same_as_all_apps: false, change: shown.clone() };
-        // The stars show PhotoCraft's favourites: the draft's.
+        // The stars show MOGA Foto's favourites: the draft's.
         let favorites: BTreeSet<ThemeId> =
             draft.get::<Vec<String>>(FAVORITE_THEMES).unwrap_or_default().iter().filter_map(|s| ThemeId::parse(s).ok()).collect();
         let starred;
@@ -1819,20 +1819,20 @@ impl PrefsCustom {
         }
         if let Some(note) = ui.data(|data| data.get_temp::<AppearanceNote>(note_id)) {
             let text = match note {
-                AppearanceNote::OwnChoice => tl!("PhotoCraft can't keep an appearance of its own yet: these settings apply to all Craft apps."),
-                AppearanceNote::ContrastMotion => tl!("PhotoCraft doesn't follow Contrast and Motion yet."),
-                AppearanceNote::Import => tl!("PhotoCraft can't import theme files yet."),
-                AppearanceNote::Remove => tl!("PhotoCraft can't remove theme files yet."),
+                AppearanceNote::OwnChoice => tl!("MOGA Foto can't keep an appearance of its own yet: these settings apply to all Craft apps."),
+                AppearanceNote::ContrastMotion => tl!("MOGA Foto doesn't follow Contrast and Motion yet."),
+                AppearanceNote::Import => tl!("MOGA Foto can't import theme files yet."),
+                AppearanceNote::Remove => tl!("MOGA Foto can't remove theme files yet."),
             };
             Notice::new(Tone::Warn, Label::from(text.to_string())).layout(NoticeLayout::Inline).show(ui);
         }
     }
 }
 
-/// What the Appearance group asked for that PhotoCraft can't do yet, said under the group until the next change.
+/// What the Appearance group asked for that MOGA Foto can't do yet, said under the group until the next change.
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum AppearanceNote {
-    /// Apply to: PhotoCraft, or Use the Same as All Apps.
+    /// Apply to: MOGA Foto, or Use the Same as All Apps.
     OwnChoice,
     /// A Contrast or Motion pick.
     ContrastMotion,
@@ -1932,11 +1932,11 @@ pub(super) fn log_destination_needs_file(draft: &mut SettingsDraft) {
     }
 }
 
-/// The save dialog for the History Log file (#25940): `PhotoCraft Edit Log.txt`, of type Log (*.txt), starting in the
+/// The save dialog for the History Log file (#25940): `MOGA Foto Edit Log.txt`, of type Log (*.txt), starting in the
 /// last save folder while History Log has no folder of its own. The file service writes the empty file, after its
 /// replace question for an existing one, so the chosen file is there and empty once the answer arrives.
 fn log_file_request(files: &dyn craft::host::Files) -> craft::host::PickRequest {
-    let name = crate::i18n::fmt(tl!("{app} Edit Log"), &[("app", "PhotoCraft")]);
+    let name = crate::i18n::fmt(tl!("{app} Edit Log"), &[("app", "MOGA Foto")]);
     let request = craft::host::PickRequest::save("historyLog").file_name(format!("{name}.txt")).filter(tl!("Log (*.txt)"), &["txt"]).suggested_extension("txt");
     match files.last_folder("document") {
         Some(folder) => request.default_directory(folder),
@@ -2174,7 +2174,7 @@ pub(super) fn scratch_disks_row(ui: &mut egui::Ui, draft: &mut SettingsDraft) {
         let dir = scratch.dir.as_deref().map(|p| p.display().to_string()).unwrap_or_else(|| tl!("Unknown").into());
         let warning = crate::i18n::fmt(
             tl!(
-                "The current scratch directory ({path}) doesn't report its free space, so PhotoCraft can't stop before it fills up, and large files get no extra room from it without a Scratch Size Limit. This warning applies to the current configuration; changes above take effect on Apply or OK. Set a limit or use a local disk."
+                "The current scratch directory ({path}) doesn't report its free space, so MOGA Foto can't stop before it fills up, and large files get no extra room from it without a Scratch Size Limit. This warning applies to the current configuration; changes above take effect on Apply or OK. Set a limit or use a local disk."
             ),
             &[("path", &dir)],
         );
@@ -2229,7 +2229,7 @@ fn scratch_folder_row(
 fn scratch_launch_hint(ui: &mut egui::Ui) {
     Row::new().show(ui, |ui, _| {
         Icon::new(IconSpec::svg(IconId::new("info"))).label(tl!("Info")).show(ui);
-        Text::new(tl!("You can also change your scratch disks by holding control-alt when launching PhotoCraft.")).show(ui);
+        Text::new(tl!("You can also change your scratch disks by holding control-alt when launching MOGA Foto.")).show(ui);
     });
 }
 

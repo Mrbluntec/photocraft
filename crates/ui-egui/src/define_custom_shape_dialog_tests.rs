@@ -1,4 +1,4 @@
-//! #14287: the existing PhotoCraft naming form opens ready for keyboard input.
+//! #14287: the existing MOGA Foto naming form opens ready for keyboard input.
 //! Path resolution, thumbnail rendering and name validation have independent coverage.
 use craft::keymap::Mods;
 use craft::ui::dialog::DialogId;

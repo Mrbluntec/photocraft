@@ -40,7 +40,7 @@ pub(crate) fn merge_or_ask(app: &mut PhotocraftApp, channel: usize) {
         return;
     }
     let prompt = StandardPrompt::custom(tl!("Flatten layers?").to_owned())
-        .title(tl!("PhotoCraft").to_owned())
+        .title(tl!("MOGA Foto").to_owned())
         .button(PromptChoice::Proceed, tl!("OK").to_owned())
         .button(PromptChoice::Cancel, tl!("Cancel").to_owned())
         .tag(MergeSpot { asked, channel });

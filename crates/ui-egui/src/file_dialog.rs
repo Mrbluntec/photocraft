@@ -11,8 +11,8 @@
 //! another event arrives (#673).
 //!
 //! One dialog at a time: asking while one is open is refused. On Linux, the user can move the
-//! pending request into PhotoCraft if the system dialog is out of sight. A later request made while
-//! that system dialog is still up goes straight to PhotoCraft's picker instead of waiting behind it.
+//! pending request into MOGA Foto if the system dialog is out of sight. A later request made while
+//! that system dialog is still up goes straight to MOGA Foto's picker instead of waiting behind it.
 
 use std::path::{Path, PathBuf};
 
@@ -260,10 +260,10 @@ impl PhotocraftApp {
             return;
         }
         let prompt = StandardPrompt::custom(tl!(
-            "If you can't see the system file picker, you can continue in PhotoCraft. Its file picker shows only folders PhotoCraft already has access to."
+            "If you can't see the system file picker, you can continue in MOGA Foto. Its file picker shows only folders MOGA Foto already has access to."
         ))
         .title(tl!("File Picker"))
-        .button(PromptChoice::Proceed, tl!("Use PhotoCraft File Picker"))
+        .button(PromptChoice::Proceed, tl!("Use MOGA Foto File Picker"))
         .button(PromptChoice::Cancel, tl!("Keep Waiting"))
         .instance(("file-dialog-recovery", pending.id.0));
         pending.recovery = dialogs.open_unless_open(prompt).ok();
@@ -1151,7 +1151,7 @@ fn flat_reads_lone(mode: ColorMode, depth: SampleType) -> bool {
 
 /// Whether the flat type `id` keeps a flat document of `mode` and `depth` whose lone layer is
 /// `lone`, with alpha channels when `alpha`; `None` for a mode and depth #26060 did not measure,
-/// which keep every type. The reference application's lists, with PhotoCraft's own DDS, FITS and
+/// which keep every type. The reference application's lists, with MOGA Foto's own DDS, FITS and
 /// ICO where they keep the image. The lone layer and the alpha channels were measured on RGB/8.
 pub(crate) fn flat_keeps(mode: ColorMode, depth: SampleType, lone: LoneLayer, alpha: bool, id: &str) -> Option<bool> {
     let types: &[&str] = match (mode, depth) {

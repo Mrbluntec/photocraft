@@ -705,7 +705,7 @@ fn arrange_blocks(app: &crate::PhotocraftApp, id: &str) -> bool {
 
 /// The Layer menu rows and submenus the reference application greys while text is being edited (#32918). New, Layer
 /// Style, Create Clipping Mask, Rasterize and New Layer Based Slice stay live there; the rows below Distribute were not
-/// measured and keep their own rules. New Filter Layer, which only PhotoCraft has, goes with the other New … Layer menus.
+/// measured and keep their own rules. New Filter Layer, which only MOGA Foto has, goes with the other New … Layer menus.
 const GREYED_WHILE_TYPING: [&str; 25] = [
     "layer.copyCSS",
     "layer.copySvg",

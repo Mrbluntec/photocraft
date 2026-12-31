@@ -7,7 +7,7 @@ use super::{Action, AtnAction, AtnEvent, AtnFile, AtnItem, D, DEFAULT_SET, Descr
 
 // ------------------------------------------------------------------ import
 
-/// A step with no PhotoCraft equivalent.
+/// A step with no MOGA Foto equivalent.
 #[derive(Clone, Debug, PartialEq, serde::Serialize)]
 pub struct Unsupported {
     pub action: String,
@@ -46,7 +46,7 @@ fn photoshop_step(item: &AtnItem, label: String) -> (String, Value) {
     (PHOTOSHOP_STEP.into(), params)
 }
 
-/// PhotoCraft's event preserves a command step the reference application cannot play. Keep this
+/// MOGA Foto's event preserves a command step the reference application cannot play. Keep this
 /// deliberately separate from the normal event table: it is library metadata, not a Photoshop
 /// command and must never be treated as one of the executable Photoshop event adapters.
 const PHOTOCRAFT_COMMAND_EVENT: &str = "photocraftCommand";
@@ -86,7 +86,7 @@ fn portable_command(id: &str, params: Option<&Value>) -> bool {
     portable_native(id) || params.is_some_and(|params| crate::actions_cmds::browse_file_step(id, params).is_some())
 }
 
-/// Deepest nesting of a PhotoCraft command event's parameters. The library file adds levels of
+/// Deepest nesting of a MOGA Foto command event's parameters. The library file adds levels of
 /// its own around a step and cannot be read back past a fixed depth, so a file may not fill it.
 pub(super) const MAX_NATIVE_PARAMS_DEPTH: usize = 32;
 
@@ -160,9 +160,9 @@ fn read_native(item: &AtnItem) -> std::result::Result<Option<(String, Value)>, S
     if !item.event.is(PHOTOCRAFT_COMMAND_EVENT) {
         return Ok(None);
     }
-    let descriptor = item.descriptor.as_ref().ok_or_else(|| "invalid PhotoCraft command event: missing descriptor".to_string())?;
+    let descriptor = item.descriptor.as_ref().ok_or_else(|| "invalid MOGA Foto command event: missing descriptor".to_string())?;
     if !descriptor.class_id.is("null") || descriptor.items.len() != 2 {
-        return Err("invalid PhotoCraft command event descriptor".into());
+        return Err("invalid MOGA Foto command event descriptor".into());
     }
     let mut command = None;
     let mut params_text = None;
@@ -170,19 +170,19 @@ fn read_native(item: &AtnItem) -> std::result::Result<Option<(String, Value)>, S
         match (key.as_bytes(), value) {
             (b"command", D::Text(text)) if command.is_none() => command = Some(strict_text(text)),
             (b"params", D::Text(text)) if params_text.is_none() => params_text = Some(strict_text(text)),
-            _ => return Err("invalid PhotoCraft command event fields".into()),
+            _ => return Err("invalid MOGA Foto command event fields".into()),
         }
     }
     let command =
-        command.flatten().filter(|command| !command.is_empty() && !command.contains('\0')).ok_or_else(|| "invalid PhotoCraft command ID".to_string())?;
-    let params_text = params_text.flatten().ok_or_else(|| "invalid PhotoCraft command parameters text".to_string())?;
-    let params: Value = serde_json::from_str(&params_text).map_err(|_| "invalid PhotoCraft command parameters JSON".to_string())?;
+        command.flatten().filter(|command| !command.is_empty() && !command.contains('\0')).ok_or_else(|| "invalid MOGA Foto command ID".to_string())?;
+    let params_text = params_text.flatten().ok_or_else(|| "invalid MOGA Foto command parameters text".to_string())?;
+    let params: Value = serde_json::from_str(&params_text).map_err(|_| "invalid MOGA Foto command parameters JSON".to_string())?;
     if !params.is_object()
         || !within_depth(&params, MAX_NATIVE_PARAMS_DEPTH)
         || !portable_command(&command, Some(&params))
         || !portable_native_contents(&command, &params)
     {
-        return Err("PhotoCraft command event is not permitted in a portable Actions file".into());
+        return Err("MOGA Foto command event is not permitted in a portable Actions file".into());
     }
     Ok(Some((command, params)))
 }
@@ -415,7 +415,7 @@ pub(super) fn export_item(id: &str, params: &Value, set: &str) -> Option<AtnItem
             Some(Value::String(kind)) if kind == "code" => AtnEvent::Code(event.as_bytes().try_into().ok()?),
             Some(Value::String(kind)) if kind == "name" => AtnEvent::name(event),
             Some(_) => return None,
-            // Older PhotoCraft action data did not retain the event kind. Keep its previous
+            // Older MOGA Foto action data did not retain the event kind. Keep its previous
             // best-effort export behavior for compatibility.
             None => match event.as_bytes() {
                 [a, b, c, d] => AtnEvent::Code([*a, *b, *c, *d]),
@@ -452,7 +452,7 @@ pub(super) fn export_item(id: &str, params: &Value, set: &str) -> Option<AtnItem
 /// list must not replay on the active layer alone (#7246). The list is split into one-target
 /// params before the step maps, so the keyed check that refuses the keys the `.atn` adapters
 /// cannot write (#7196) sees a mapped one. A step unable to represent the whole list exactly
-/// (an id beyond `Idnt`'s u32; a rename of several layers, which PhotoCraft itself refuses)
+/// (an id beyond `Idnt`'s u32; a rename of several layers, which MOGA Foto itself refuses)
 /// comes back as `None`, to refuse or skip the source step. `"selectedNonBackground"` (the
 /// opacity keys with several layers selected) writes the Set of the target layers, the step
 /// Photoshop records for that keystroke and applies to every selected layer.
@@ -589,7 +589,7 @@ fn export_targeted_items(id: &str, params: &Value, set: &str, targets: &ExportTa
 
 /// The `.atn` bytes of `actions` as the set `set`. `function_keys` gives an action's key by its
 /// index in `actions` (`F1`…`F15`, with `Shift+` and `Cmd+` as [`function_key_name`] writes them). Steps with no
-/// Photoshop equivalent are kept as PhotoCraft library events unless `skip_unsupported`.
+/// Photoshop equivalent are kept as MOGA Foto library events unless `skip_unsupported`.
 pub fn export(
     set: &str,
     actions: &[&Action],
@@ -618,9 +618,9 @@ pub fn export(
                         continue;
                     }
                     // A known adapter refusing these parameters means it cannot express the step
-                    // faithfully. Keep that error contract; only PhotoCraft-only command IDs use the
+                    // faithfully. Keep that error contract; only MOGA Foto-only command IDs use the
                     // library event as a portable representation.
-                    // A Flame step its recorded text can't hold keeps PhotoCraft's own event (#30317).
+                    // A Flame step its recorded text can't hold keeps MOGA Foto's own event (#30317).
                     // So does a Save Selection the Photoshop events can't hold (a custom overlay, another
                     // document, a channel by index): it saved as that event before they were mapped.
                     if has_photoshop_adapter(id) && !super::steps_flame::refused_stays_native(id) && id != "select.saveSelection" {
@@ -639,7 +639,7 @@ pub fn export(
                             "native action command `{id}` is not permitted in a portable Actions file; pass \"skipUnsupported\": true to leave it out"
                         ));
                     }
-                    vec![native_item(id, params).ok_or_else(|| format!("step {} of `{}` cannot be stored as a PhotoCraft library event", i + 1, a.name))?]
+                    vec![native_item(id, params).ok_or_else(|| format!("step {} of `{}` cannot be stored as a MOGA Foto library event", i + 1, a.name))?]
                 }
             };
             if let Some(error) = items.iter().find_map(|item| read_native(item).err()) {

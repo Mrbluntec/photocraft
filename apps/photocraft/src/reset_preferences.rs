@@ -1,16 +1,16 @@
-//! Resetting the preferences while PhotoCraft starts (#29434): `--reset-preferences`, or
+//! Resetting the preferences while MOGA Foto starts (#29434): `--reset-preferences`, or
 //! Ctrl+Alt+Shift (⌘⌥⇧ on macOS) held during the start, for settings that keep somebody from
 //! reaching Preferences › General › Reset Preferences On Quit.
 //!
 //! Both ask first, so a flag that stays saved in a shortcut or a launcher resets nothing by itself.
-//! After the answer PhotoCraft starts again in a fresh process: the settings are read all over the
+//! After the answer MOGA Foto starts again in a fresh process: the settings are read all over the
 //! start (the graphics backend, the window frame, the language), and on macOS the native question
 //! creates AppKit's shared application, which winit must create itself.
 //!
 //! People press the keys just after the click, so they are watched until the window opens. Native
 //! Wayland has no way to ask for held keys; the flag works there.
 //!
-//! A running PhotoCraft would save its own settings over a reset, so nothing is reset while one
+//! A running MOGA Foto would save its own settings over a reset, so nothing is reset while one
 //! holds the instance lock, and this process holds it until the new one starts.
 
 use std::process::Command;
@@ -88,11 +88,11 @@ impl Drop for Request {
     }
 }
 
-/// Asks, resets the saved preferences after a Yes, and starts PhotoCraft again with the same
+/// Asks, resets the saved preferences after a Yes, and starts MOGA Foto again with the same
 /// arguments plus `files`, the documents that reached this process another way. `more_files` is
 /// asked once more after the answer, for documents that arrived while the question was up and that
 /// `primary` does not receive (the Apple events on macOS). `primary` is given up just before that
-/// start. This process must end afterwards. When another PhotoCraft is running it only says so and
+/// start. This process must end afterwards. When another MOGA Foto is running it only says so and
 /// starts nothing.
 pub fn ask_and_restart(language: &str, primary: Option<&Primary>, mut files: Vec<String>, more_files: &dyn Fn() -> Vec<String>) {
     i18n::set_current(i18n::Lang::from_pref(language));
@@ -105,7 +105,7 @@ pub fn ask_and_restart(language: &str, primary: Option<&Primary>, mut files: Vec
         return;
     }
     if let Some(Err(error)) = &lock {
-        log::warn!("could not check for a running PhotoCraft: {error}");
+        log::warn!("could not check for a running MOGA Foto: {error}");
     }
     match ask_while_receiving(primary, &mut files) {
         rfd::MessageDialogResult::Yes => match reset() {
@@ -123,14 +123,14 @@ pub fn ask_and_restart(language: &str, primary: Option<&Primary>, mut files: Vec
     drop(lock);
     let started = std::env::current_exe().and_then(|exe| Command::new(exe).args(std::env::args_os().skip(1)).args(files).env(ANSWERED_ENV, "1").spawn());
     if let Err(error) = started {
-        tell(&i18n::fmt(i18n::t("PhotoCraft could not start again: {error}"), &[("error", &error.to_string())]));
+        tell(&i18n::fmt(i18n::t("MOGA Foto could not start again: {error}"), &[("error", &error.to_string())]));
     }
 }
 
-/// A reset asked for while PhotoCraft is running: the running one keeps its settings.
+/// A reset asked for while MOGA Foto is running: the running one keeps its settings.
 pub fn tell_already_running(language: &str) {
     i18n::set_current(i18n::Lang::from_pref(language));
-    tell(i18n::t("PhotoCraft is already running, so its preferences were not reset. Quit it, then try again."));
+    tell(i18n::t("MOGA Foto is already running, so its preferences were not reset. Quit it, then try again."));
 }
 
 /// Asks the question. Meanwhile later launches hand their files to `primary`; they are added to
@@ -159,8 +159,8 @@ fn ask_while_receiving(primary: Option<&Primary>, files: &mut Vec<String>) -> rf
 
 fn ask() -> rfd::MessageDialogResult {
     rfd::MessageDialog::new()
-        .set_title("PhotoCraft")
-        .set_description(i18n::t("Reset all PhotoCraft preferences to their defaults? Recent files, presets and saved shortcut sets are kept."))
+        .set_title("MOGA Foto")
+        .set_description(i18n::t("Reset all MOGA Foto preferences to their defaults? Recent files, presets and saved shortcut sets are kept."))
         .set_level(rfd::MessageLevel::Warning)
         .set_buttons(rfd::MessageButtons::YesNo)
         .show()
@@ -172,7 +172,7 @@ fn tell(message: &str) {
     let _ = writeln!(std::io::stderr(), "{message}");
     if crate::startup_report::needs_dialog(false) {
         let _ = rfd::MessageDialog::new()
-            .set_title("PhotoCraft")
+            .set_title("MOGA Foto")
             .set_description(message)
             .set_level(rfd::MessageLevel::Warning)
             .set_buttons(rfd::MessageButtons::Ok)

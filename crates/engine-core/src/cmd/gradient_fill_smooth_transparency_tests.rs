@@ -203,7 +203,7 @@ fn a_layer_saved_with_the_straight_ramp_keeps_it_until_its_gradient_is_edited() 
 }
 
 /// A document saved before the curve existed holds the straight ramp beside the file's own block. Without an edit an export
-/// writes that block as it came, with the entries PhotoCraft doesn't know.
+/// writes that block as it came, with the entries MOGA Foto doesn't know.
 #[test]
 fn an_older_document_exports_its_own_fill_block_until_the_gradient_is_edited() {
     let (mut s, id) = faded(8);

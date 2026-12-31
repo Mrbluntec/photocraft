@@ -4,7 +4,7 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 default-run = "photocraft"
-description = "PhotoCraft: an open-source, native image editor"
+description = "MOGA Foto: an open-source, native image editor"
 build = "build.rs"
 
 [features]
@@ -104,7 +104,7 @@ plist = { version = "=1.10.3", features = ["enable_unstable_features_that_may_br
 craft = { workspace = true, features = ["window-wayland"] }
 craft-cms = { workspace = true }
 # craft-tablet's Wayland reader (craft-wayland) uses libwayland-client; `dlopen` loads it at run time, so the app
-# still starts (and builds) without it, as it did with PhotoCraft's own tablet crate. winit's own `wayland-dlopen`
+# still starts (and builds) without it, as it did with MOGA Foto's own tablet crate. winit's own `wayland-dlopen`
 # feature is off in the app's build. The version winit 0.30 already uses (Cargo.lock), pinned exactly.
 wayland-backend = { version = "=0.3.17", default-features = false, features = ["client_system", "dlopen"] }
 # The print portal's PDF: a private (0600) temporary file, removed when the dialog is done.

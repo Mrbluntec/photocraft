@@ -1,4 +1,4 @@
-//! Scale down glyphs and Scale up glyphs in the Glyphs panel as PhotoCraft shows it (#30332).
+//! Scale down glyphs and Scale up glyphs in the Glyphs panel as MOGA Foto shows it (#30332).
 
 use egui_kittest::Harness;
 use egui_kittest::kittest::{NodeT, Queryable};

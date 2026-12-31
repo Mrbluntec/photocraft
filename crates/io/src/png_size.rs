@@ -20,7 +20,7 @@ pub(crate) fn refusal(bytes: &[u8], limits: &codecs::Limits, e: IoError) -> IoEr
         } else {
             format!("{} × {} px", grouped(u64::from(limits.max_width)), grouped(u64::from(limits.max_height)))
         };
-        return IoError::Unsupported(format!("this PNG is {size}; PhotoCraft opens PNGs up to {side}"));
+        return IoError::Unsupported(format!("this PNG is {size}; MOGA Foto opens PNGs up to {side}"));
     }
     let pixels = u64::from(w).saturating_mul(u64::from(h));
     if pixels <= limits.max_pixels {
@@ -33,7 +33,7 @@ pub(crate) fn refusal(bytes: &[u8], limits: &codecs::Limits, e: IoError) -> IoEr
     let example =
         if square.saturating_mul(square) == limits.max_pixels { format!(", for example {} × {} px", grouped(square), grouped(square)) } else { String::new() };
     IoError::Unsupported(format!(
-        "this PNG is {size}, {} pixels in total ({}); PhotoCraft opens PNGs of up to {} pixels in total ({}{example})",
+        "this PNG is {size}, {} pixels in total ({}); MOGA Foto opens PNGs of up to {} pixels in total ({}{example})",
         grouped(pixels),
         amount(pixels),
         grouped(limits.max_pixels),

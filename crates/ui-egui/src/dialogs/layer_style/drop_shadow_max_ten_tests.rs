@@ -1,6 +1,6 @@
 //! #14891: the Layer Style dialog adds at most ten Drop Shadows to a layer, as in Photoshop. The
 //! limit is craft-libs' (`EffectSpec::max_instances`, used by the hosted dialog's `+`, `+` key and
-//! row clicks). These tests guard PhotoCraft's side: the specs it hands the dialog keep the limit,
+//! row clicks). These tests guard MOGA Foto's side: the specs it hands the dialog keep the limit,
 //! its fx menu path adds no eleventh, and a layer that already has more keeps them all.
 use serde_json::json;
 
@@ -32,7 +32,7 @@ fn layer_shadows(app: &PhotocraftApp) -> usize {
     st.doc.layer(st.active_layer.unwrap()).unwrap().effects.items.iter().filter(|e| matches!(e, Effect::DropShadow(_))).count()
 }
 
-/// The spec of `kind` the dialog opens with: PhotoCraft's own, after its blend keys, user defaults
+/// The spec of `kind` the dialog opens with: MOGA Foto's own, after its blend keys, user defaults
 /// and last committed values.
 fn spec_of(app: &PhotocraftApp, kind: EffectKind) -> EffectSpec {
     let light = app.session.active().unwrap().doc.global_light.angle;
@@ -50,7 +50,7 @@ fn fx_menu_adds_no_eleventh_drop_shadow() {
     assert_eq!(layer_shadows(&app), 10);
 }
 
-/// The Drop Shadow spec PhotoCraft builds keeps the framework's limit of ten, so the dialog's `+`
+/// The Drop Shadow spec MOGA Foto builds keeps the framework's limit of ten, so the dialog's `+`
 /// is greyed at ten and adds nothing.
 #[test]
 fn photocraft_drop_shadow_spec_stops_at_ten() {

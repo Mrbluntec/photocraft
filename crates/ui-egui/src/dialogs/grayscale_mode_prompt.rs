@@ -28,7 +28,7 @@ pub const CHANNELS_PREF: &str = "image.mode.grayscale.discardChannels";
 
 pub(super) const COMMAND: &str = "image.mode.grayscale";
 
-/// PhotoCraft's own wording of the reference application's questions.
+/// MOGA Foto's own wording of the reference application's questions.
 const FLATTEN_QUESTION: &str = "Changing the mode can change how the layers look. Flatten the image before changing the mode?";
 const DISCARD_RGB_QUESTION: &str = "Discard the color information? Image > Adjustments > Black & White gives more control over the conversion.";
 const DISCARD_QUESTION: &str = "Discard the color information?";
@@ -82,7 +82,7 @@ pub(crate) fn ask(app: &mut PhotocraftApp) -> Option<Result<DialogId, String>> {
     }
     if layered(&state.doc) {
         let prompt = StandardPrompt::custom(tl!(FLATTEN_QUESTION))
-            .title(tl!("PhotoCraft"))
+            .title(tl!("MOGA Foto"))
             .icon(IconId::new("warning"))
             .button(PromptChoice::Proceed, tl!("Flatten"))
             .button(PromptChoice::Cancel, tl!("Cancel"))
@@ -106,7 +106,7 @@ pub(crate) fn ask_channel(app: &mut PhotocraftApp, conditional: Option<Value>) -
         return ask_discard_channels(app, document, revision, false, conditional);
     }
     let prompt = StandardPrompt::custom(tl!(CHANNEL_FLATTEN_QUESTION))
-        .title(tl!("PhotoCraft"))
+        .title(tl!("MOGA Foto"))
         .icon(IconId::new("warning"))
         .button(PromptChoice::Proceed, tl!("Flatten"))
         .button(PromptChoice::Cancel, tl!("Cancel"))
@@ -125,7 +125,7 @@ fn ask_discard(app: &mut PhotocraftApp, document: DocId, revision: u64, flatten:
     } else {
         StandardPrompt::custom(tl!(DISCARD_QUESTION)).icon(IconId::new("warning")).button(PromptChoice::Proceed, tl!("OK"))
     };
-    let prompt = prompt.title(tl!("PhotoCraft")).button(PromptChoice::Cancel, tl!("Cancel")).dont_show_again().tag(GrayscaleAsk {
+    let prompt = prompt.title(tl!("MOGA Foto")).button(PromptChoice::Cancel, tl!("Cancel")).dont_show_again().tag(GrayscaleAsk {
         document,
         revision: Cell::new(revision),
         step: Step::Discard { flatten },
@@ -146,7 +146,7 @@ fn ask_discard_channels(
         return None;
     }
     let prompt = StandardPrompt::custom(tl!(CHANNEL_DISCARD_QUESTION))
-        .title(tl!("PhotoCraft"))
+        .title(tl!("MOGA Foto"))
         .icon(IconId::new("warning"))
         .button(PromptChoice::Proceed, tl!("Discard"))
         .button(PromptChoice::Cancel, tl!("Cancel"))

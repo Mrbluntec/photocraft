@@ -240,7 +240,7 @@ fn auto_measures_the_pixels_below_it_in_the_stack() {
     assert_strips(&s, &inverted, "over Invert");
 }
 
-/// Saving edited contents draws the object again, without a filter PhotoCraft can't run: it says so, once for all copies.
+/// Saving edited contents draws the object again, without a filter MOGA Foto can't run: it says so, once for all copies.
 #[test]
 fn saving_the_contents_names_the_flag_it_could_not_apply() {
     for (flags, told) in [(&["autoBlackWhite"][..], vec!["the Levels... smart filter is not supported, so it was not applied"]), (&["auto"], vec![])] {

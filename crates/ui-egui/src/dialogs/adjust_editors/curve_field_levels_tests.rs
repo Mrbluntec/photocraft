@@ -1,7 +1,7 @@
 //! The Curves Input and Output in a 16-bit document's own levels (#4657): Image › Adjustments › Curves and a Curves
 //! layer's Properties show and take 0..=32768 over the curve's 0..=255 in a 16-bit document, and keep 0..=255 in 8-bit
 //! and 32-bit documents. The scaling itself is the framework's (`CurvesPanel::field_levels`, craft-libs
-//! `curve_field_levels`); these check that PhotoCraft turns it on for 16-bit documents only, in both places.
+//! `curve_field_levels`); these check that MOGA Foto turns it on for 16-bit documents only, in both places.
 
 use egui::{Key, Modifiers};
 use egui_kittest::Harness;

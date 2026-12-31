@@ -27,7 +27,7 @@ fn doc_open_applies_global_and_camera_presets_in_a_scoped_session() {
     let dir = temp.path();
     let (w, h) = (48, 32);
     let mut raw = DngSpec::cfa(w, h, mosaic(&scene(w, h), w, [0, 1, 1, 2], 0, 65535));
-    raw.make = "PhotoCraft Test".into();
+    raw.make = "MOGA Foto Test".into();
     raw.model = "Studio".into();
     std::fs::write(dir.join("studio.dng"), raw.build()).unwrap();
     raw.model = "Travel".into();
@@ -55,7 +55,7 @@ fn doc_open_applies_global_and_camera_presets_in_a_scoped_session() {
                     "rawDefaults.openingDefault": "preset:Bright",
                     "rawDefaults.overrideOpeningByCamera": true,
                     "rawDefaults.cameraOpeningDefaults": [
-                        {"camera": {"make": "PhotoCraft Test", "model": "Studio"}, "default": "preset:Dark"}
+                        {"camera": {"make": "MOGA Foto Test", "model": "Studio"}, "default": "preset:Dark"}
                     ],
                     "rawDefaults.developPresets": [
                         {"name": "Bright", "settings": {"exposure": 0.75, "contrast": 10.0}},

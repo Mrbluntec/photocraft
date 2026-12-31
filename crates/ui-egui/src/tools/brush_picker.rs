@@ -658,7 +658,7 @@ pub(crate) fn close(app: &mut PhotocraftApp) {
     }
 }
 
-/// PhotoCraft's view before the user changes it: name and stroke shown, tip hidden, search bar on, scale 1.
+/// MOGA Foto's view before the user changes it: name and stroke shown, tip hidden, search bar on, scale 1.
 fn default_settings() -> BrushPickerSettings {
     BrushPickerSettings::new(BrushCardParts::ALL.set(BrushCardPart::Tip, false), 1.0)
 }
@@ -689,7 +689,7 @@ fn remember_folders(app: &mut PhotocraftApp, ui: &egui::Ui) {
     }
 }
 
-/// Restores the picker's remembered view and closed folders at launch. A missing or malformed key keeps PhotoCraft's
+/// Restores the picker's remembered view and closed folders at launch. A missing or malformed key keeps MOGA Foto's
 /// default; the framework clamps the scale and turns the parts on when none is.
 pub fn restore(app: &mut PhotocraftApp) {
     app.ui.brush_picker_state.browser.toggled = saved_folders(app);

@@ -5,16 +5,16 @@
 //! bar says so; one with unsaved changes asks first, once it is in front, and Cancel keeps the
 //! changes until the file changes again.
 //!
-//! - **Off**, no file is watched and none is read: only the size and times of a version PhotoCraft
+//! - **Off**, no file is watched and none is read: only the size and times of a version MOGA Foto
 //!   itself read or wrote are kept, so a version another app wrote meanwhile is found once the
 //!   setting is turned on. A question that waits for its document keeps waiting until then.
-//! - **PhotoCraft's own reads and writes** (open, save, a reload) are recorded with the watcher
+//! - **MOGA Foto's own reads and writes** (open, save, a reload) are recorded with the watcher
 //!   ([`PhotocraftApp::remember_stamp`]), so they never count as a change.
 //! - **A version with the same contents** (`touch`, a sync tool's attributes, a checkout of
 //!   identical bytes) is not a change: the watcher compares the file with the digest it keeps of
-//!   the bytes PhotoCraft last read or wrote ([`FileWatch::check_disk`], off the UI thread).
+//!   the bytes MOGA Foto last read or wrote ([`FileWatch::check_disk`], off the UI thread).
 //! - **A version that is no longer the file's** when its turn comes (a newer one was written, or
-//!   PhotoCraft saved over it or to another file meanwhile) is dropped.
+//!   MOGA Foto saved over it or to another file meanwhile) is dropped.
 //! - **A half-written file** that can't be read leaves the document as it is and says why; the
 //!   writer's next version is read in its turn.
 //! - **Not while busy:** nothing is applied while a dialog or a file picker is open, a pointer
@@ -63,7 +63,7 @@ pub(crate) struct DocWatch {
     /// moment): the watcher's thread passes over it until it is back.
     listed: Vec<(u64, String)>,
     files: Vec<(u64, PathBuf)>,
-    /// PhotoCraft read or wrote a document's file since the watcher's thread was last told: the
+    /// MOGA Foto read or wrote a document's file since the watcher's thread was last told: the
     /// thread learns of that version with the next list it is handed, changed or not.
     untold: bool,
     /// New versions being compared with the bytes their document came from.
@@ -112,7 +112,7 @@ struct Automation {
     /// The hash of the bytes the document was last read from or saved as; `None` when the file
     /// couldn't be read through the authority after a save.
     loaded: Option<u64>,
-    /// The version of its file PhotoCraft last wrote: found again, it is not a change.
+    /// The version of its file MOGA Foto last wrote: found again, it is not a change.
     own: Option<FileStamp>,
 }
 
@@ -224,7 +224,7 @@ impl DocWatch {
         self.known_as(doc, path, read);
     }
 
-    /// PhotoCraft read or wrote the version `read` of `doc`'s file at `path`, or without it the one
+    /// MOGA Foto read or wrote the version `read` of `doc`'s file at `path`, or without it the one
     /// the file has now: that version is not a change. A path that is not a full one is not looked
     /// at. For a document automation opened only the file's stamp is kept: the watcher takes no
     /// digest of its bytes.
@@ -250,7 +250,7 @@ impl DocWatch {
         self.untold = true;
     }
 
-    /// The setting is off: nothing is watched. The versions PhotoCraft knows stay recorded, and so
+    /// The setting is off: nothing is watched. The versions MOGA Foto knows stay recorded, and so
     /// do the changes found but not answered yet: the watcher does not report them again, so they
     /// go on once the setting is back on.
     fn turn_off(&mut self) {
@@ -357,7 +357,7 @@ impl PhotocraftApp {
             self.doc_watch.turn_on();
             self.note_saved_while_off();
         }
-        // When the list changed, and when PhotoCraft read or wrote a file since: handing the
+        // When the list changed, and when MOGA Foto read or wrote a file since: handing the
         // list over is also how the watcher's thread learns of that version. Without it the
         // thread goes on comparing with the version before, and what it finds is dropped as stale.
         if relist || std::mem::take(&mut self.doc_watch.untold) {
@@ -367,7 +367,7 @@ impl PhotocraftApp {
         // Not while a dialog or a picker may be working on a document, during a drag or a stroke
         // (until the frame after the button is let go: the canvas commits the stroke later in the
         // release frame, and that makes the document one with unsaved changes), while text is
-        // edited, or while a job runs (a background save's file is PhotoCraft's own version, which
+        // edited, or while a job runs (a background save's file is MOGA Foto's own version, which
         // the watcher learns of when the save ends); the changes wait in the watcher.
         if self.dialog_open()
             || self.file_dialog_open()
@@ -412,7 +412,7 @@ impl PhotocraftApp {
 
     /// Whether `change` is still the version of its document's file: the document still uses that
     /// file (no Save As since), and the file hasn't been written since, by another app (the
-    /// watcher reports that version next) or by a save of PhotoCraft's.
+    /// watcher reports that version next) or by a save of MOGA Foto's.
     fn still_the_files(&self, change: &Changed<u64>) -> bool {
         let uses = self.session.documents().iter().any(|d| d.doc.id.0 == change.key && d.path.as_deref().map(Path::new) == Some(change.path.as_path()));
         uses && FileStamp::at(&change.path) == Some(change.stamp)
@@ -423,7 +423,7 @@ impl PhotocraftApp {
     /// file the authority refuses is not read.
     fn automation_file_changed(&mut self, change: Changed<u64>) {
         let Some(automation) = self.doc_watch.automation.get(&change.key) else { return };
-        // PhotoCraft's own save of it.
+        // MOGA Foto's own save of it.
         if automation.own == Some(change.stamp) || !self.still_the_files(&change) {
             return;
         }
@@ -496,7 +496,7 @@ impl PhotocraftApp {
         }
     }
 
-    /// PhotoCraft saved `doc` to its own file. For a document automation opened, the saved
+    /// MOGA Foto saved `doc` to its own file. For a document automation opened, the saved
     /// bytes are what the same bytes again are compared with: they are read back through the
     /// read authority (the save's own bytes don't come this way), and only count while the file
     /// still has the version the save wrote. While the setting is off nothing is read.

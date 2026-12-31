@@ -28,7 +28,7 @@ use crate::adjust_params;
 use crate::commands::{CommandSpec, layer_param};
 use crate::{EngineError, Result, Session};
 
-/// The extension of PhotoCraft's Levels preset file.
+/// The extension of MOGA Foto's Levels preset file.
 pub const EXT: &str = "plvl";
 /// The file format this reads and writes.
 const VERSION: u32 = 1;

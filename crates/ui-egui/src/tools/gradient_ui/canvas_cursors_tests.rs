@@ -1,4 +1,4 @@
-//! Cursor feedback over the live gradient through PhotoCraft's native canvas input.
+//! Cursor feedback over the live gradient through MOGA Foto's native canvas input.
 
 use craft::behavior::{Cursor, CursorBadge, CursorIcon, PaintedCursor, PointerGlyph};
 use craft::ui::runtime::cursor;

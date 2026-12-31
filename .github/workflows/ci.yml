@@ -3,7 +3,7 @@ name: CI
 # Quality gates for every push to main and every pull request. The Linux tests run through the
 # suite's shared gate workflow in craft-common-actions (`cargo xtask ci`, split over the gate's
 # jobs); the Windows tests and Clippy run through windows-xwin-gate.yml in this repository; the test
-# variant, web and fuzz jobs are PhotoCraft's own. Every night
+# variant, web and fuzz jobs are MOGA Foto's own. Every night
 # the Linux gate alone runs a cold build: the safety net for the workspace crates it keeps between
 # runs (`cache-workspace-crates`), and a fresh start for that cache entry.
 #

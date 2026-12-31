@@ -17,7 +17,7 @@ use crate::PhotocraftApp;
 /// Its "Don't show again", under `Preferences::dialogs`.
 pub(crate) const PREF: &str = "edit.transform.warpGrid.discard";
 
-/// PhotoCraft's own wording of the reference application's warning.
+/// MOGA Foto's own wording of the reference application's warning.
 const QUESTION: &str = "The new grid starts flat, so the changes you made to the warp are lost. Continue?";
 
 /// The tag of the open question: the grid it asked about, which OK applies only to the warp it was asked for.

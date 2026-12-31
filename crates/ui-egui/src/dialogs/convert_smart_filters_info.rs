@@ -43,7 +43,7 @@ pub(crate) fn open(app: &mut PhotocraftApp) -> Option<DialogId> {
         tl!("The selected layer will become a smart object, so you can change its filters later.")
     };
     let prompt = StandardPrompt::custom(message.to_owned())
-        .title(tl!("PhotoCraft").to_owned())
+        .title(tl!("MOGA Foto").to_owned())
         .icon(IconId::new("info"))
         .button(PromptChoice::Proceed, tl!("OK").to_owned())
         .escape(PromptChoice::Proceed)

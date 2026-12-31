@@ -1,4 +1,4 @@
-//! The commands PhotoCraft binds keys to, as craft-keymap's catalog, and the conversion between a
+//! The commands MOGA Foto binds keys to, as craft-keymap's catalog, and the conversion between a
 //! keymap's overrides and the preferences' `shortcuts` / `alternateShortcuts` maps.
 //!
 //! It lives in the engine because the engine's headless `edit.keyboardShortcuts {"importKys": …}`
@@ -85,7 +85,7 @@ pub fn command_defs() -> Vec<CommandDef> {
             match kind {
                 BindKind::Command if !menu.is_empty() => def = def.with_path(path()),
                 BindKind::Command => {}
-                // Foreign sets file a tool under "Tools" although PhotoCraft's menus do not list it.
+                // Foreign sets file a tool under "Tools" although MOGA Foto's menus do not list it.
                 BindKind::Tool => {
                     def = def.with_kind(CommandKind::Tool { group: default.map(str::to_owned) }).with_import_path(path());
                 }
@@ -289,7 +289,7 @@ mod tests {
 
         crate::install().unwrap();
         let mut km = keymap(&Preferences::default(), Platform::Linux);
-        assert!(km.shares_tool_keys(), "PhotoCraft lets tools across groups share a key");
+        assert!(km.shares_tool_keys(), "MOGA Foto lets tools across groups share a key");
         let assigned = km.set_bindings(&CommandRef::new("tools.select.blur"), vec![Binding::parse("B").unwrap()], Policy::Steal).unwrap();
         assert!(assigned.taken_from.is_empty(), "assigning B to Blur must keep B on the brush tools: {:?}", assigned.taken_from);
         assert!(km.conflicts().is_empty(), "shared tool keys are not conflicts: {:?}", km.conflicts());

@@ -938,7 +938,7 @@ fn shape_burst_stroke_gradient_roundtrips() {
 }
 
 /// #17243: a generative layer keeps its prompt and every variation through a PSD, and shows the
-/// one it showed; a reader that doesn't know PhotoCraft's block sees the pixel layer it shows.
+/// one it showed; a reader that doesn't know MOGA Foto's block sees the pixel layer it shows.
 #[test]
 fn a_generative_layer_keeps_its_prompt_and_variations() {
     use photocraft_doc::{Document, Generative, Layer, Size};
@@ -1071,7 +1071,7 @@ fn too_many_variations_are_not_saved_silently() {
     assert!(file.layers().iter().all(|rec| rec.block(b"pcGn").is_none()), "no block is written");
 }
 
-/// #17243: a `pcGn` block of a later version, which this PhotoCraft can't read, stays in the
+/// #17243: a `pcGn` block of a later version, which this MOGA Foto can't read, stays in the
 /// layer's blocks through open and save, as any block it doesn't know does.
 #[test]
 fn a_later_generative_block_survives_a_round_trip() {

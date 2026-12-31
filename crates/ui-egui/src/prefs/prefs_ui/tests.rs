@@ -530,7 +530,7 @@ fn theme_star_saves_favorite_and_menu_groups_it() {
         .filter(|choice| matches!(choice, ThemeChoice::Theme { .. }))
         .collect();
     let light_gray = ThemeChoice::theme(ThemeId::parse("craft.pro-light-gray").unwrap(), false);
-    assert_eq!(listed, vec![light_gray], "the one favourite, in the one mode PhotoCraft offers it in");
+    assert_eq!(listed, vec![light_gray], "the one favourite, in the one mode MOGA Foto offers it in");
 }
 
 /// #17096: Comfortable picked in the Appearance page's Size row stays picked, is saved and goes to the suite; before,
@@ -2589,7 +2589,7 @@ fn self_labelled_performance_rows_show_their_label_once() {
     let count = |wanted: &dyn Fn(&str) -> bool| texts.iter().filter(|text| wanted(text)).count();
     assert_eq!(count(&|t| t.starts_with("graphics processor settings")), 1, "Graphics Processor Settings is labelled once: {texts:?}");
     assert_eq!(count(&|t| t.starts_with("memory usage")), 1, "Memory Usage is labelled once: {texts:?}");
-    assert_eq!(count(&|t| t == "let photocraft use"), 1, "Let PhotoCraft Use is labelled once: {texts:?}");
+    assert_eq!(count(&|t| t == "let photocraft use"), 1, "Let MOGA Foto Use is labelled once: {texts:?}");
 }
 
 #[test]
@@ -2769,8 +2769,8 @@ fn the_memory_setting_keeps_its_label_whole_in_a_wider_window() {
     let texts = painted_texts(&h);
     let rect = |name: &str| texts.iter().find(|(text, _)| text == name).map(|(_, rect)| *rect).unwrap_or_else(|| panic!("{name:?} is painted"));
     let line = rect("History States").height();
-    let label = rect("Let PhotoCraft Use");
-    assert!(label.height() < line * 1.5, "Let PhotoCraft Use: stays on one line: {label:?}, a line is {line}");
+    let label = rect("Let MOGA Foto Use");
+    assert!(label.height() < line * 1.5, "Let MOGA Foto Use: stays on one line: {label:?}, a line is {line}");
 }
 
 /// #21967: Preferences › General shows the Color picker choice only on Windows, where the system Color Picker is.

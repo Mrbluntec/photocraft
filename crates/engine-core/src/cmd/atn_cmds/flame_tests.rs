@@ -153,7 +153,7 @@ fn default_flame_step_imports_as_flame_with_the_same_settings() {
     );
 }
 
-/// Done when 2: `mFlameType` counts in the reference order and maps by name, not by PhotoCraft's list position.
+/// Done when 2: `mFlameType` counts in the reference order and maps by name, not by MOGA Foto's list position.
 #[test]
 fn flame_type_numbers_pick_the_type_by_name() {
     for (n, id) in [
@@ -286,7 +286,7 @@ fn malformed_texts_stay_unsupported_and_save_unchanged() {
     }
 }
 
-/// Other fixed values than the measured ones are not Flame settings PhotoCraft can play.
+/// Other fixed values than the measured ones are not Flame settings MOGA Foto can play.
 #[test]
 fn unmeasured_fixed_values_stay_unsupported() {
     let base = || flame(PATH, DEFAULT_TEXT);
@@ -394,10 +394,10 @@ fn defaults_the_settings_dialog_adds_do_not_stop_an_edited_step_saving_as_flame(
 /// Done when 7: a Flame step that can't be written exactly saves as it does today.
 #[test]
 fn flame_steps_that_cant_be_written_exactly_save_as_today() {
-    // Saving PhotoCraft's own event checks the command against the installed registry, so this
+    // Saving MOGA Foto's own event checks the command against the installed registry, so this
     // test installs it rather than rely on another test in the process having done so.
     crate::install().unwrap();
-    // A step recorded in PhotoCraft has no recorded script path: PhotoCraft's own event, as before.
+    // A step recorded in MOGA Foto has no recorded script path: MOGA Foto's own event, as before.
     for p in [json!({}), json!({"length": 200, "flameType": "candleLight"})] {
         let action = Action::new("Native", vec![ActionStep::new("filter.render.flame", p.clone())]);
         let bytes = export("S", &[&action], &[], false).unwrap().0;
@@ -407,7 +407,7 @@ fn flame_steps_that_cant_be_written_exactly_save_as_today() {
     }
 }
 
-/// An imported step given a seed its text can't hold also saves as PhotoCraft's own event, not as an error.
+/// An imported step given a seed its text can't hold also saves as MOGA Foto's own event, not as an error.
 #[test]
 fn an_imported_step_with_a_seed_saves_as_photocraft_event() {
     crate::install().unwrap();

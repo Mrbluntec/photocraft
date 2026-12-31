@@ -1,6 +1,6 @@
 #![cfg(not(target_arch = "wasm32"))]
 //! Window › Agent (`agent_panel`): behind the suite's AI-MCP flag, off while agents may not use
-//! PhotoCraft, and Ask's rules. The tools' path to the window has its trial in photocraft-automation
+//! MOGA Foto, and Ask's rules. The tools' path to the window has its trial in photocraft-automation
 //! (`tests/it/mcp_live.rs`), the panel itself in craft-agent.
 
 use super::*;
@@ -26,7 +26,7 @@ fn launched(switch: AgentSwitch, dir: &std::path::Path, saved: Option<Value>) ->
             crate::panel_docking::load_at_launch(&mut app, saved);
         }
         app.services.agent_switch = Some(switch);
-        app.services.agent_link = Some(AgentLink::new(Some(dir), "PhotoCraft test").jobs(std::sync::Arc::new(craft::host::InlineJobs)));
+        app.services.agent_link = Some(AgentLink::new(Some(dir), "MOGA Foto test").jobs(std::sync::Arc::new(craft::host::InlineJobs)));
         app.services.agent_automation = Some(Box::new(|_: &AgentSettings| (crate::AutomationServices::default(), None)));
         // The tools are never reached here: no request is sent.
         app.services.agent_tools = Some(crate::AgentToolsService { serve: Box::new(|_, _| {}), instructions: "" });
@@ -47,7 +47,7 @@ fn open_panel(h: &mut Harness<'static, Box<PhotocraftApp>>) -> Result<Value, Str
     opened
 }
 
-const OFF: &str = "AI agents may not use PhotoCraft now";
+const OFF: &str = "AI agents may not use MOGA Foto now";
 
 #[test]
 fn without_the_flag_window_has_no_agent_item_and_the_command_is_refused() {
@@ -92,7 +92,7 @@ fn a_launch_restores_the_open_panel_only_with_the_flag() {
     assert!(!crate::panel_docking::is_shown(off.state(), PANEL), "the flag off");
 }
 
-/// While the person does not let agents use PhotoCraft the panel says so, starts nothing and opens Preferences › AI
+/// While the person does not let agents use MOGA Foto the panel says so, starts nothing and opens Preferences › AI
 /// Integrations; once the launcher's switch lets them in (the agent link listens), the conversation shows instead.
 #[test]
 fn the_panel_is_off_until_agents_may_use_photocraft() {

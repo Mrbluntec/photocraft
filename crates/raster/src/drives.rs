@@ -6,8 +6,8 @@ use std::sync::{Mutex, PoisonError, mpsc};
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 
-/// The folder PhotoCraft keeps its scratch file in on a drive picked as a scratch disk.
-pub const SCRATCH_FOLDER: &str = "PhotoCraft Scratch";
+/// The folder MOGA Foto keeps its scratch file in on a drive picked as a scratch disk.
+pub const SCRATCH_FOLDER: &str = "MOGA Foto Scratch";
 
 /// How long [`survey`] waits for the system's list of drives, and then again for the drives themselves.
 const WAIT: Duration = Duration::from_secs(1);
@@ -220,7 +220,7 @@ mod system {
         }
     }
 
-    /// The user may write PhotoCraft's folder on `mount`, or create it there.
+    /// The user may write MOGA Foto's folder on `mount`, or create it there.
     pub(super) fn takes_scratch(mount: &Path) -> bool {
         let folder = mount.join(super::SCRATCH_FOLDER);
         let target = if folder.is_dir() { folder.as_path() } else { mount };

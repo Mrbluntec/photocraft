@@ -13,7 +13,7 @@
 //! With the Ellipse tool in Path mode the box goes round the Work Path's last component instead, when that is an upright
 //! ellipse.
 //!
-//! Neither control keeps a drag in PhotoCraft: the box's id salt carries the document, its revision,
+//! Neither control keeps a drag in MOGA Foto: the box's id salt carries the document, its revision,
 //! the tool and the selected layers (the Work Path's box: no layers), so a switch, an Undo or a tool change makes a new control and the library cancels
 //! the press of the one that is gone.
 

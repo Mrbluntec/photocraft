@@ -39,7 +39,7 @@ impl Computer {
         self.dir.path().join(name.trim_start_matches('/')).display().to_string()
     }
 
-    /// PhotoCraft's folder on the drive `name`, as ticking it stores it.
+    /// MOGA Foto's folder on the drive `name`, as ticking it stores it.
     fn folder(&self, name: &str) -> String {
         std::path::Path::new(&self.path(name)).join(SCRATCH_FOLDER).display().to_string()
     }

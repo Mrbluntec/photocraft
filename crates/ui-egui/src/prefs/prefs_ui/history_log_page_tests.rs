@@ -1,7 +1,7 @@
 //! #25940: Preferences › History Log is one group titled by the History Log check box (off by default). Inside it,
 //! "Save Log Items To:" with the Metadata (default) / Text File / Both radios, Choose… right of them with the chosen
 //! path, and Edit Log Items below. Off greys the body, Metadata greys Choose…; Text File or Both with no path opens the
-//! save dialog for "PhotoCraft Edit Log.txt" at once, Cancel puts the radio back to Metadata, and Save shows the path
+//! save dialog for "MOGA Foto Edit Log.txt" at once, Cancel puts the radio back to Metadata, and Save shows the path
 //! and leaves the file there and empty. With a path set the radios open no dialog; only Choose… does. A host that
 //! can't pick paths (the web build) offers Metadata only.
 
@@ -160,7 +160,7 @@ fn text_file_without_a_path_asks_for_the_file_and_cancel_returns_to_metadata() {
     let asked = files.requests();
     assert_eq!(asked.len(), 1, "Text File with no path opens the save dialog at once");
     assert_eq!(asked[0].kind, PickKind::Save);
-    assert_eq!(asked[0].file_name.as_deref(), Some("PhotoCraft Edit Log.txt"));
+    assert_eq!(asked[0].file_name.as_deref(), Some("MOGA Foto Edit Log.txt"));
     assert!(asked[0].filters.iter().any(|filter| filter.extensions == ["txt"]), "the dialog offers Log (*.txt): {:?}", asked[0].filters);
 
     files.answer(Picked::Cancelled).expect("the dialog is open");
@@ -172,7 +172,7 @@ fn text_file_without_a_path_asks_for_the_file_and_cancel_returns_to_metadata() {
 
 #[test]
 fn save_shows_the_path_empties_the_file_and_ok_stores_it_as_chosen() {
-    let path = "/logs/PhotoCraft Edit Log.txt";
+    let path = "/logs/MOGA Foto Edit Log.txt";
     let files = Arc::new(ScriptedFiles::held().with_file(path, b"an older log".to_vec()));
     let mut h = page(files.clone(), on_with(LogDestination::Metadata, ""));
     click(&mut h, Role::RadioButton, "Both");
@@ -293,7 +293,7 @@ fn the_window_waits_for_the_save_dialog_before_ok_or_apply() {
 
 #[test]
 fn closing_preferences_drops_the_save_dialog_and_writes_no_file() {
-    let path = "/logs/PhotoCraft Edit Log.txt";
+    let path = "/logs/MOGA Foto Edit Log.txt";
     let files = Arc::new(ScriptedFiles::held().with_file(path, b"an older log".to_vec()));
     let mut h = page(files.clone(), on_with(LogDestination::Metadata, ""));
     click(&mut h, Role::RadioButton, "Text File");
@@ -311,7 +311,7 @@ fn closing_preferences_drops_the_save_dialog_and_writes_no_file() {
 /// it does not wait for it, and its draft takes no path it never asked for.
 #[test]
 fn a_reopened_window_does_not_inherit_the_closed_windows_save_dialog() {
-    let path = "/logs/PhotoCraft Edit Log.txt";
+    let path = "/logs/MOGA Foto Edit Log.txt";
     let files = Arc::new(ScriptedFiles::held().with_file(path, b"an older log".to_vec()));
     let mut h = page(files.clone(), on_with(LogDestination::Metadata, ""));
     click(&mut h, Role::RadioButton, "Text File");
@@ -336,7 +336,7 @@ fn a_reopened_window_does_not_inherit_the_closed_windows_save_dialog() {
 /// dropped with the pass that shows the other page, before an answer can empty the file.
 #[test]
 fn showing_another_page_drops_the_save_dialog_and_writes_no_file() {
-    let path = "/logs/PhotoCraft Edit Log.txt";
+    let path = "/logs/MOGA Foto Edit Log.txt";
     let files = Arc::new(ScriptedFiles::held().with_file(path, b"an older log".to_vec()));
     let mut h = page(files.clone(), on_with(LogDestination::Metadata, ""));
     click(&mut h, Role::RadioButton, "Text File");
@@ -405,7 +405,7 @@ fn the_save_dialog_stays_out_on_history_log_shown_by_a_search() {
 /// The draft waits for the save dialog as the window does: a control client cannot change it under the answer.
 #[test]
 fn automation_cannot_write_the_draft_while_the_save_dialog_is_out() {
-    let path = "/logs/PhotoCraft Edit Log.txt";
+    let path = "/logs/MOGA Foto Edit Log.txt";
     let files = Arc::new(ScriptedFiles::held());
     let mut h = page(files.clone(), on_with(LogDestination::Metadata, ""));
     click(&mut h, Role::RadioButton, "Text File");

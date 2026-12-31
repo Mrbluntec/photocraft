@@ -7,7 +7,7 @@ use serde_json::json;
 /// The rating and label of the sidecar bytes `bytes`.
 fn marks_of(bytes: &[u8]) -> photocraft_io::camera_raw_xmp::Marks {
     let mut settings = CameraRaw::default();
-    photocraft_io::camera_raw_xmp::load(&mut settings, bytes).expect("a sidecar PhotoCraft reads").marks
+    photocraft_io::camera_raw_xmp::load(&mut settings, bytes).expect("a sidecar MOGA Foto reads").marks
 }
 
 /// The trash calls the app made, and the app with a trash that records them.
@@ -115,7 +115,7 @@ fn open_keeps_a_rating_given_without_changing_any_setting() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// PhotoCraft's sidecar text for contrast `contrast`, rating `rating` and label `label`.
+/// MOGA Foto's sidecar text for contrast `contrast`, rating `rating` and label `label`.
 fn own_sidecar(contrast: f32, rating: u8, label: Option<&str>) -> String {
     let mut settings = CameraRaw::default();
     settings.contrast = contrast;
@@ -138,7 +138,7 @@ fn open_without_changes_keeps_a_sidecar_saved_meanwhile() {
     let (mut app, dng, dir, raw_path, written) = raw_with_sidecar("open-saved-meanwhile", Some(&own_sidecar(10.0, 2, None)));
     let ctx = app.ctx().clone();
     open_dialog_at(&mut app, &ctx, &dng, &raw_path);
-    // Another PhotoCraft saves newer settings and marks while this dialog shows.
+    // Another MOGA Foto saves newer settings and marks while this dialog shows.
     std::fs::write(sidecar_path(&raw_path), own_sidecar(20.0, 4, None)).unwrap();
     menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"commit": true}})).unwrap().unwrap();
     assert!(written.lock().unwrap().is_empty(), "nothing changed in this dialog: the newer sidecar is not overwritten");
@@ -153,7 +153,7 @@ fn open_without_changes_keeps_a_sidecar_saved_before_a_queued_raw_is_shown() {
     let raw = take_queued(&mut app).unwrap();
     // Queued with the sidecar's rating 2: its filmstrip tile shows that.
     super::super::open::queue_open_dialog(&mut app, raw.document, &raw.name, Some(&raw_path), raw.bytes.as_ref(), &[]).unwrap();
-    // Another PhotoCraft saves rating 4 before the raw is shown.
+    // Another MOGA Foto saves rating 4 before the raw is shown.
     std::fs::write(sidecar_path(&raw_path), own_sidecar(10.0, 4, None)).unwrap();
     super::super::filmstrip::open_held(&mut app, &ctx, 0).unwrap();
     menu(&mut app, &ctx, "filter.cameraRaw", &json!({"ui": {"commit": true}})).unwrap().unwrap();

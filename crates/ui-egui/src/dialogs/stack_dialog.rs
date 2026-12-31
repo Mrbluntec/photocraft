@@ -76,7 +76,7 @@ fn open_for(app: &mut PhotocraftApp, command: &'static str, title: &str, statist
     })
 }
 
-/// Files PhotoCraft can't open as images leave the list silently, by Folder mode's rule, once the list holds an image
+/// Files MOGA Foto can't open as images leave the list silently, by Folder mode's rule, once the list holds an image
 /// (#14005). A list with no image at all is kept as it is (not measured).
 fn drop_non_images(fields: &mut DialogFields) {
     let Some(list) = fields.list("files") else { return };

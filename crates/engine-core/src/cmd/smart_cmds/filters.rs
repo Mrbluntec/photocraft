@@ -279,7 +279,7 @@ pub(super) fn refuse_kept_filter(sm: &SmartObject, removed: Option<usize>) -> Re
 /// imported-effect protection in [`refuse_kept_filter`]. Hidden and disabled records stay editable.
 fn refuse_unrenderable_filters(filters: &[photocraft_doc::SmartFilter], enabled: bool) -> Result<()> {
     if let Some(name) = unapplied_filter_names(filters, enabled).next() {
-        return Err(other(format!("the {name} smart filter is not supported, so PhotoCraft cannot render it when enabled")));
+        return Err(other(format!("the {name} smart filter is not supported, so MOGA Foto cannot render it when enabled")));
     }
     Ok(())
 }
@@ -419,7 +419,7 @@ pub(super) fn set_filter_params(s: &mut Session, p: &Value) -> Result<Value> {
             let i = filter_index(CMD, p, sm)?;
             let f = &mut sm.smart_filters[i];
             if crate::commands::find(&f.command).is_none() {
-                return Err(bad(CMD, "this smart filter isn't implemented in PhotoCraft: it is kept as is (it can only be deleted)"));
+                return Err(bad(CMD, "this smart filter isn't implemented in MOGA Foto: it is kept as is (it can only be deleted)"));
             }
             let old = f.params.clone();
             if let Some(params) = edited_params {

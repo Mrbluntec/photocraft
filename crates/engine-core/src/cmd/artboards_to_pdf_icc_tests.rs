@@ -2,7 +2,7 @@
 //! resources map its DeviceRGB image to the profile through a `DefaultRGB` ICCBased colour space;
 //! unticked, or with a profile that can't describe RGB, no page has a ColorSpace resource.
 
-// ICC writer/test foundation adapted from rmsff's released PhotoCraft PR #16029.
+// ICC writer/test foundation adapted from rmsff's released MOGA Foto PR #16029.
 use super::{PdfRgbProfile, Session, raster_pdf_masked};
 use crate::Result;
 use serde_json::{Value, json};

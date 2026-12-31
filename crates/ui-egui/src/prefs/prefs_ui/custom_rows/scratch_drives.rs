@@ -1,7 +1,7 @@
 //! The drives of Preferences › Scratch Disks (#25980): the computer's drives as they were when the page first opened,
 //! how they go together with the stored disks, and the table that shows them.
 //!
-//! A stored disk is a folder. The startup drive's is the system's temporary folder, every other drive's PhotoCraft's
+//! A stored disk is a folder. The startup drive's is the system's temporary folder, every other drive's MOGA Foto's
 //! own folder on it; any other folder is one the user chose, which the page lists below the table.
 use std::sync::Arc;
 

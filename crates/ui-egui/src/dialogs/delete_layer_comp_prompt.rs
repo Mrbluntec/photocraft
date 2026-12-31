@@ -38,7 +38,7 @@ pub(crate) fn delete(app: &mut PhotocraftApp, comp: u32) {
         return report(app, deleted);
     }
     let prompt = StandardPrompt::custom(crate::i18n::fmt(tl!("Delete the comp \"{name}\"?"), &[("name", &name)]))
-        .title(tl!("PhotoCraft").to_owned())
+        .title(tl!("MOGA Foto").to_owned())
         .icon(IconId::new("info"))
         .button(PromptChoice::Proceed, tl!("Yes").to_owned())
         .button(PromptChoice::Cancel, tl!("No").to_owned())

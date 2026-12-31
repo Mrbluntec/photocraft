@@ -241,7 +241,7 @@ pub fn preview_release(app: &mut PhotocraftApp, version: &str, url: &str) {
     updater.offer(craft::update::Release {
         tag: format!("v{version}"),
         version: craft::update::parse_version(version),
-        name: format!("PhotoCraft {version}"),
+        name: format!("MOGA Foto {version}"),
         html_url: url.into(),
         ..Default::default()
     });
@@ -318,7 +318,7 @@ mod tests {
         let release = craft::update::Release {
             tag: "v99.0.0".into(),
             version: craft::update::parse_version("99.0.0"),
-            name: "PhotoCraft 99.0.0".into(),
+            name: "MOGA Foto 99.0.0".into(),
             html_url: "https://example.invalid/release".into(),
             ..Default::default()
         };

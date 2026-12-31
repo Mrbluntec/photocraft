@@ -546,7 +546,7 @@ fn display_box(doc: &Document, sm: &SmartObject, name: &str, bytes: &[u8]) -> Op
 }
 
 /// The exact source-pixel box of a native AI/PDF/EPS source's vector preview, without Stack Mode:
-/// the frame PhotoCraft writes as the placed size, which can be fractional where
+/// the frame MOGA Foto writes as the placed size, which can be fractional where
 /// [`source_box`]'s display canvas is rounded to whole pixels. `None` without a valid preview.
 pub(crate) fn preview_frame_box(doc: &Document, sm: &SmartObject) -> Option<[f64; 4]> {
     if sm.vector_preview.is_none() || sm.stack_mode.is_some() {

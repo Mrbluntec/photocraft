@@ -226,7 +226,7 @@ fn lone_surface<'a>(st: &'a photocraft_engine::DocState, target_params: &serde_j
 
 /// Shows the locked-layer alert `message` with its error icon, and returns the message as the refusal.
 pub(crate) fn refuse_locked(app: &mut PhotocraftApp, message: &'static str) -> String {
-    let alert = craft::ui::dialog::Alert::new(tl!("PhotoCraft"), tl!(message)).tone(craft::theme::variant::Tone::Bad, tl!("Error"));
+    let alert = craft::ui::dialog::Alert::new(tl!("MOGA Foto"), tl!(message)).tone(craft::theme::variant::Tone::Bad, tl!("Error"));
     crate::dialogs::alerts::show(app, alert);
     message.into()
 }

@@ -1,5 +1,5 @@
 //! #26530: Script Events Manager's Script control is a dropdown whose last entry, Browse…, opens a file picker for the
-//! script files PhotoCraft runs. A picked file shows by its file name and OK carries its full path; a cancelled picker
+//! script files MOGA Foto runs. A picked file shows by its file name and OK carries its full path; a cancelled picker
 //! changes nothing. A read-only description box sits under the dropdown, and automation still sets the path directly.
 
 use std::sync::Arc;

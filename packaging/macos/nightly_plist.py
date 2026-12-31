@@ -17,7 +17,7 @@ from nightly_paths import OwnedBuildRoot
 
 MAX_TEMPLATE_BYTES = 256 * 1024
 
-IDENTIFIER = "ai.storyteller.photocraft.nightly"
+IDENTIFIER = "ec.moga.foto.nightly"
 ASSOCIATIONS = ("CFBundleDocumentTypes", "CFBundleURLTypes", "UTExportedTypeDeclarations", "UTImportedTypeDeclarations")
 VERSION = re.compile(r"([0-9]+\.[0-9]+\.[0-9]+)-nightly\.([0-9]{8})\.[0-9]+\.[0-9]+\.g([0-9a-f]{12})\Z")
 
@@ -33,10 +33,10 @@ def render(template: bytes, version: str, commit: str) -> bytes:
     for key in ASSOCIATIONS:
         data.pop(key, None)
     data.update(
-        CFBundleDisplayName="PhotoCraft Nightly",
-        CFBundleName="PhotoCraft Nightly",
+        CFBundleDisplayName="MOGA Foto Nightly",
+        CFBundleName="MOGA Foto Nightly",
         CFBundleIdentifier=IDENTIFIER,
-        CFBundleExecutable="PhotoCraft",
+        CFBundleExecutable="MOGA Foto",
         CFBundleIconFile="photocraft-nightly",
         CFBundleShortVersionString=match[1],
         CFBundleVersion=match[1],

@@ -414,7 +414,7 @@ fn a_raw_smart_object_keeps_its_camera_for_the_opening_defaults() {
     use photocraft_raw::testgen::{DngSpec, mosaic, scene};
     let (w, h) = (48, 32);
     let mut spec = DngSpec::cfa(w, h, mosaic(&scene(w, h), w, [0, 1, 1, 2], 0, 65535));
-    spec.make = "PhotoCraft Test".into();
+    spec.make = "MOGA Foto Test".into();
     spec.model = "Studio".into();
     let dir = tmp("raw-camera");
     let path = join(&dir, "studio.dng");
@@ -426,7 +426,7 @@ fn a_raw_smart_object_keeps_its_camera_for_the_opening_defaults() {
             "rawDefaults.openingDefault": "preset:Bright",
             "rawDefaults.overrideOpeningByCamera": true,
             "rawDefaults.cameraOpeningDefaults": [
-                {"camera": {"make": "PhotoCraft Test", "model": "Studio"}, "default": "preset:Dark"}
+                {"camera": {"make": "MOGA Foto Test", "model": "Studio"}, "default": "preset:Dark"}
             ],
             "rawDefaults.developPresets": [
                 {"name": "Bright", "settings": {"exposure": 0.75}},

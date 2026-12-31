@@ -41,8 +41,8 @@ class NightlyMetadata(unittest.TestCase):
         for key in POLICY.ASSOCIATIONS:
             self.assertNotIn(key, rendered)
         self.assertNotEqual(rendered["CFBundleIdentifier"], stable["CFBundleIdentifier"])
-        self.assertEqual(rendered["CFBundleIdentifier"], "ai.storyteller.photocraft.nightly")
-        self.assertEqual(rendered["CFBundleExecutable"], "PhotoCraft")
+        self.assertEqual(rendered["CFBundleIdentifier"], "ec.moga.foto.nightly")
+        self.assertEqual(rendered["CFBundleExecutable"], "MOGA Foto")
         self.assertEqual(rendered["PhotoCraftVersion"], VERSION)
         self.assertEqual(rendered["PhotoCraftBuildCommit"], COMMIT)
         self.assertTrue(VERSION.startswith(rendered["CFBundleVersion"] + "-nightly."))

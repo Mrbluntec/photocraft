@@ -1,6 +1,6 @@
 # Feature naming
 
-PhotoCraft names its own raw-processing workspace **RAW Develop**, the adjustment **RAW Develop Filter**, and its raw preferences **RAW Defaults**. All 34 shipped non-English catalogs use the new keys and localized labels.
+MOGA Foto names its own raw-processing workspace **RAW Develop**, the adjustment **RAW Develop Filter**, and its raw preferences **RAW Defaults**. All 34 shipped non-English catalogs use the new keys and localized labels.
 
 ## Compatibility boundary
 
@@ -8,13 +8,13 @@ The `filter.cameraRaw` command, raw preference IDs, Rust type names and serializ
 
 Adobe Camera Raw PSD/action descriptor class names, XMP namespaces and the settings-file compatibility descriptions are unchanged. Import/export mapping code and attribution are unchanged.
 
-A Photoshop action's step name is stored in the action file, so a saved Camera Raw step keeps Photoshop's "Camera Raw Filter" wording and a loaded action round-trips unchanged. Only PhotoCraft's own step labels, menus and windows say RAW Develop Filter.
+A Photoshop action's step name is stored in the action file, so a saved Camera Raw step keeps Photoshop's "Camera Raw Filter" wording and a loaded action round-trips unchanged. Only MOGA Foto's own step labels, menus and windows say RAW Develop Filter.
 
 ## Validation before readiness
 
 Review menu and dialog layout in the supported interfaces, run the engine/UI tests and the existing PSD/action/XMP round-trip tests, and complete the normal platform gates. This is a feature naming change, not a legal determination.
 
-The catalog cleanup removes 136 dormant rows for branded composer labels, PDF presets, old Photoshop defaults and the unused raw-opening label. No active non-localization call sites use those keys. Current PhotoCraft defaults and required compatibility descriptions remain intact. Regression guards cover production Rust display literals and catalog keys; explicit exceptions document interchange descriptions and identifiers.
+The catalog cleanup removes 136 dormant rows for branded composer labels, PDF presets, old Photoshop defaults and the unused raw-opening label. No active non-localization call sites use those keys. Current MOGA Foto defaults and required compatibility descriptions remain intact. Regression guards cover production Rust display literals and catalog keys; explicit exceptions document interchange descriptions and identifiers.
 
 ## Outline Fill (paint.outlineFill)
 
@@ -36,7 +36,7 @@ plain words and uses no other product's name for it.
 ## Agent (window.panel.agent)
 
 Window › Agent is the panel where the person's own command-line agent works on the open document
-with PhotoCraft's tools. The label is the shared panel's (craft-libs `craft-agent`), which FigCraft
+with MOGA Foto's tools. The label is the shared panel's (craft-libs `craft-agent`), which FigCraft
 uses too.
 
 Check of 2026-12-20 (standards/naming.md rule 4): "Agent" is an ordinary descriptive word for a
@@ -60,7 +60,7 @@ No trademark list or register was searched for these words. This is a naming rec
 
 Layer › New Adjustment Layer › Grain… (#1748) and its Properties rows (Amount, Size, Roughness) use plain descriptive words for the film grain the layer adds.
 
-Check of 2026-12-02 (standards/naming.md rule 4): no mark named or containing "Grain" on the reference application owner's published trademark list. Several unrelated photo editors use the word for the same effect, and PhotoCraft already uses it for a Filter Gallery filter. The USPTO, EUIPO/TMview and WIPO registers were not searched. This is a naming record, not a legal determination.
+Check of 2026-12-02 (standards/naming.md rule 4): no mark named or containing "Grain" on the reference application owner's published trademark list. Several unrelated photo editors use the word for the same effect, and MOGA Foto already uses it for a Filter Gallery filter. The USPTO, EUIPO/TMview and WIPO registers were not searched. This is a naming record, not a legal determination.
 
 ## Dynamic Text (type.dynamicText)
 
@@ -114,7 +114,7 @@ No trademark list or register was searched for these words. This is a naming rec
 
 ## Performance Report (help.performanceReport)
 
-Help › Performance Report… times PhotoCraft on the user's computer and writes the result to a file. The name is a plain
+Help › Performance Report… times MOGA Foto on the user's computer and writes the result to a file. The name is a plain
 description of what it makes.
 
 No trademark list or register was searched for these words. This is a naming record, not a legal determination.

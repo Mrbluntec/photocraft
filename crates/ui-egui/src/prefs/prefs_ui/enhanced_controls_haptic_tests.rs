@@ -1,5 +1,5 @@
 //! #25897: Preferences › Enhanced Controls starts with the reference application's Haptic Response box: the device
-//! requirement line and the Enable Haptic Feedback check box over the one stored haptic setting. PhotoCraft's own rows
+//! requirement line and the Enable Haptic Feedback check box over the one stored haptic setting. MOGA Foto's own rows
 //! follow below it.
 
 use egui::accesskit::Role;

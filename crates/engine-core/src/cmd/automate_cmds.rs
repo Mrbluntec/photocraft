@@ -2,7 +2,7 @@
 //! and Script Events Manager, plus the session state the File-menu commands share
 //! ([`FileMenuState`]).
 //!
-//! "Scripts" are PhotoCraft action scripts: JSON (`[[id, params], …]`, `{"steps": …}` or a
+//! "Scripts" are MOGA Foto action scripts: JSON (`[[id, params], …]`, `{"steps": …}` or a
 //! droplet) or a plain-text list with one `command.id {json params}` per line (`#` comments).
 //! Droplets are JSON files (`.pcdroplet`) holding an action plus batch options; `photocraft-cli
 //! droplet <file> <inputs…>` runs one, and on macOS a `.command` shim makes it
@@ -28,7 +28,7 @@ fn bad(cmd: &str, msg: impl Into<String>) -> EngineError {
     EngineError::BadParams { cmd: cmd.into(), msg: msg.into() }
 }
 
-/// Photoshop ExtendScript / UXP script suffixes — not PhotoCraft JSON or command lists.
+/// Photoshop ExtendScript / UXP script suffixes — not MOGA Foto JSON or command lists.
 fn extendscript_ext(path: &str) -> Option<&str> {
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
     let dot = name.rfind('.')?;
@@ -39,7 +39,7 @@ fn extendscript_ext(path: &str) -> Option<&str> {
 
 fn reject_extendscript(cmd: &str, path: &str) -> Result<()> {
     match extendscript_ext(path) {
-        Some(_) => Err(bad(cmd, "PhotoCraft scripts are JSON or command lists (one command.id {json} per line), not Photoshop ExtendScript (.js/.jsx)")),
+        Some(_) => Err(bad(cmd, "MOGA Foto scripts are JSON or command lists (one command.id {json} per line), not Photoshop ExtendScript (.js/.jsx)")),
         None => Ok(()),
     }
 }
@@ -579,7 +579,7 @@ const SHELL_LINK_HEADER: [u8; 20] = [0x4C, 0, 0, 0, 0x01, 0x14, 0x02, 0, 0, 0, 0
 /// What `write_shim` puts on the second line of every launcher it writes, and what a run looks for
 /// before it protects a `.command` name. The writer and the reader name the same line so they cannot
 /// drift apart.
-const SHIM_MARKER: &str = "# PhotoCraft droplet: runs the action on the files given (or dropped).";
+const SHIM_MARKER: &str = "# MOGA Foto droplet: runs the action on the files given (or dropped).";
 
 /// Is the file at this path a launcher? A launcher announces itself: `write_shim`'s marker line, or the
 /// `#!` first line that a launcher from an earlier build, or one a person wrote by hand, always
@@ -614,10 +614,10 @@ fn write_shim(droplet: &str) -> Result<(String, Option<String>)> {
 {SHIM_MARKER}
 if [ -n "${{PHOTOCRAFT_CLI:-}}" ]; then
   cli="$PHOTOCRAFT_CLI"
-elif [ -x /Applications/PhotoCraft.app/Contents/MacOS/photocraft-cli ]; then
-  cli=/Applications/PhotoCraft.app/Contents/MacOS/photocraft-cli
-elif [ -x "$HOME/Applications/PhotoCraft.app/Contents/MacOS/photocraft-cli" ]; then
-  cli="$HOME/Applications/PhotoCraft.app/Contents/MacOS/photocraft-cli"
+elif [ -x /Applications/MOGA Foto.app/Contents/MacOS/photocraft-cli ]; then
+  cli=/Applications/MOGA Foto.app/Contents/MacOS/photocraft-cli
+elif [ -x "$HOME/Applications/MOGA Foto.app/Contents/MacOS/photocraft-cli" ]; then
+  cli="$HOME/Applications/MOGA Foto.app/Contents/MacOS/photocraft-cli"
 else
   cli=photocraft-cli
 fi
@@ -718,7 +718,7 @@ fn write_desktop_launcher(droplet: &str, cli: &UnixCli) -> Result<String> {
         exec.push("%F".into());
     }
     let body = format!(
-        "{SHIM_MARKER}\n[Desktop Entry]\nType=Application\nName={}\nIcon=ai.storyteller.photocraft\nExec={}\nTerminal=false\n",
+        "{SHIM_MARKER}\n[Desktop Entry]\nType=Application\nName={}\nIcon=ec.moga.foto\nExec={}\nTerminal=false\n",
         desktop_value(&name),
         exec.join(" ")
     );
@@ -791,8 +791,8 @@ fn write_windows_shortcut(droplet: &str, cli: &std::path::Path) -> Result<String
 
 /// The `photocraft-cli.exe` a droplet shortcut starts, the first that exists of: `PHOTOCRAFT_CLI`,
 /// the folder of the running program `beside` (an installed app has both exes side by side), the
-/// per-user install folder (`%LOCALAPPDATA%\Programs\ArtCraft\PhotoCraft`), the per-machine ones
-/// (`%ProgramFiles%` and `%ProgramFiles(x86)%`, each with `ArtCraft\PhotoCraft`; the 64-bit MSI's
+/// per-user install folder (`%LOCALAPPDATA%\Programs\ArtCraft\MOGA Foto`), the per-machine ones
+/// (`%ProgramFiles%` and `%ProgramFiles(x86)%`, each with `ArtCraft\MOGA Foto`; the 64-bit MSI's
 /// default machine folder is the x86 one, `packaging/windows/install-policy.wxi`), then PATH. The
 /// installer does not add its folder to PATH, so PATH alone misses a default install.
 #[cfg(windows)]
@@ -804,9 +804,9 @@ fn windows_cli(var: &dyn Fn(&str) -> Option<std::ffi::OsString>, beside: Option<
     let path = set("PATH");
     let mut candidates: Vec<PathBuf> = set("PHOTOCRAFT_CLI").map(PathBuf::from).into_iter().collect();
     candidates.extend(beside.map(|dir| dir.join(EXE)));
-    candidates.extend(install("LOCALAPPDATA", r"Programs\ArtCraft\PhotoCraft"));
-    candidates.extend(install("ProgramFiles", r"ArtCraft\PhotoCraft"));
-    candidates.extend(install("ProgramFiles(x86)", r"ArtCraft\PhotoCraft"));
+    candidates.extend(install("LOCALAPPDATA", r"Programs\ArtCraft\MOGA Foto"));
+    candidates.extend(install("ProgramFiles", r"ArtCraft\MOGA Foto"));
+    candidates.extend(install("ProgramFiles(x86)", r"ArtCraft\MOGA Foto"));
     candidates.extend(path.iter().flat_map(std::env::split_paths).map(|dir| dir.join(EXE)));
     candidates.into_iter().find(|candidate| candidate.is_file())
 }
@@ -878,7 +878,7 @@ fn run_droplet(s: &mut Session, p: &Value) -> Result<Value> {
     let path = p.get("droplet").or_else(|| p.get("path")).and_then(Value::as_str).ok_or_else(|| bad(cmd, "missing \"droplet\""))?;
     let v: Value = serde_json::from_slice(&read_file(path)?).map_err(|e| bad(cmd, format!("{path}: {e}")))?;
     if v.get("photocraftDroplet").is_none() {
-        return Err(bad(cmd, format!("{path} is not a PhotoCraft droplet")));
+        return Err(bad(cmd, format!("{path} is not a MOGA Foto droplet")));
     }
     let steps = v.get("action").and_then(|a| a.get("steps")).cloned().ok_or_else(|| bad(cmd, "droplet has no action"))?;
     let opts = v.get("options").cloned().unwrap_or(json!({}));

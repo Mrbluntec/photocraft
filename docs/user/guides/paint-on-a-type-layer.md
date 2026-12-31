@@ -1,6 +1,6 @@
 ---
 title: Paint on a type layer
-description: Why painting tools can't change the pixels of a type layer in PhotoCraft, and two ways to paint on your text anyway.
+description: Why painting tools can't change the pixels of a type layer in MOGA Foto, and two ways to paint on your text anyway.
 order: 70
 ---
 

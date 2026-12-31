@@ -104,7 +104,7 @@ impl StackDialog for ManagePlugins {
                 });
             });
             Text::new(tl!(
-                "Remove unloads the plug-in and deletes its file if it is in PhotoCraft's own plug-in folder. A file in another folder, such as the Additional Plug-ins Folder, stays and can load again the next time PhotoCraft starts."
+                "Remove unloads the plug-in and deletes its file if it is in MOGA Foto's own plug-in folder. A file in another folder, such as the Additional Plug-ins Folder, stays and can load again the next time MOGA Foto starts."
             ))
             .show(ui);
         });

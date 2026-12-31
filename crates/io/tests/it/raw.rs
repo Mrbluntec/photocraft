@@ -532,7 +532,7 @@ fn camera_matching_replaces_calibrated_color_and_survives_redevelopment() {
     let camera = patches(w, h);
     let preview = camera_rendering(&camera, w, h);
     let mut raw = DngSpec::cfa(w, h, mosaic(&camera, w, [0, 1, 1, 2], 0, 65535));
-    raw.make = "PhotoCraft Test".into();
+    raw.make = "MOGA Foto Test".into();
     raw.model = "Studio".into();
     raw.as_shot_neutral = Some([1.0; 3]);
     raw.color_matrix1 = Some((21, [1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0]));

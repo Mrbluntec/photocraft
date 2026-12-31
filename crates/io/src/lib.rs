@@ -161,7 +161,7 @@ pub enum IoError {
     /// this machine has no memory for it.
     #[error("not enough memory: {0}")]
     OutOfMemory(String),
-    /// A file over one of PhotoCraft's size limits; the message names the limit.
+    /// A file over one of MOGA Foto's size limits; the message names the limit.
     #[error("{0}")]
     OverLimit(String),
     /// Codec failure.
@@ -1519,10 +1519,10 @@ fn checked_stages(
 }
 
 /// The warning of a document save ([`ExportOptions::document_save`]) whose document has Content Credentials on
-/// (#16838): PhotoCraft cannot write the C2PA manifest yet (#1050), so the file is written without them and the save
+/// (#16838): MOGA Foto cannot write the C2PA manifest yet (#1050), so the file is written without them and the save
 /// says so. A `.pcraft` file keeps the document's flag itself and gets no warning; exports get none either.
 pub const CONTENT_CREDENTIALS_NOT_ATTACHED: &str =
-    "Content Credentials could not be attached: PhotoCraft cannot write them yet, so the file was saved without them.";
+    "Content Credentials could not be attached: MOGA Foto cannot write them yet, so the file was saved without them.";
 
 /// Run `f` with an interrupt whose progress `0..=1` fills `lo..=hi` of `ctl`'s (same cancellation).
 pub(crate) fn with_span<R>(ctl: &photocraft_raster::Interrupt, lo: f32, hi: f32, f: impl FnOnce(&photocraft_raster::Interrupt) -> R) -> R {
@@ -1567,7 +1567,7 @@ fn export_stages_with_renderer(
     }
     if ext == "xcf" {
         return Err(IoError::Unsupported(
-            "XCF is GIMP's own format and PhotoCraft only opens it; save as .pcraft to keep the layers, or export a flat image".into(),
+            "XCF is GIMP's own format and MOGA Foto only opens it; save as .pcraft to keep the layers, or export a flat image".into(),
         ));
     }
     if ext == "ora" {
@@ -1689,24 +1689,24 @@ fn export_stages_with_renderer(
     flat::export_flat_with_renderer(doc, format, opts, ctl, renderer).map(EncodedExport::from)
 }
 
-/// Warns when the saved PSD/PSB's preflight pixel memory estimate exceeds PhotoCraft's import
+/// Warns when the saved PSD/PSB's preflight pixel memory estimate exceeds MOGA Foto's import
 /// admission budget on this machine (#11697), so a caller is told before a later reopen asks for
 /// high-memory approval or refuses the file.
 fn psd_reopen_memory_warning(file: &craft_psd::PsdFile) -> Option<String> {
     let kind = if file.written_version().is_psb() { "PSB" } else { "PSD" };
     let Ok(est) = psd_budget::estimate_reopen(file) else {
-        return Some(format!("reopening this {kind} may exceed PhotoCraft's pixel memory limit"));
+        return Some(format!("reopening this {kind} may exceed MOGA Foto's pixel memory limit"));
     };
     let budget = memory::resolve_budget_with_scratch(memory::MemorySnapshot::current(), None, est.tile_bytes.min(est.total_bytes));
     match budget.decide(est.total_bytes) {
         memory::BudgetDecision::Automatic => None,
         memory::BudgetDecision::RequiresApproval => Some(format!(
-            "reopening this {kind} needs an estimated {} of pixel memory, over PhotoCraft's {} automatic limit (reopening will require high-memory approval)",
+            "reopening this {kind} needs an estimated {} of pixel memory, over MOGA Foto's {} automatic limit (reopening will require high-memory approval)",
             memory::size_text(est.total_bytes),
             memory::size_text(budget.soft_limit),
         )),
         memory::BudgetDecision::Refused => Some(format!(
-            "reopening this {kind} needs an estimated {} of pixel memory, over PhotoCraft's {} import limit on this machine",
+            "reopening this {kind} needs an estimated {} of pixel memory, over MOGA Foto's {} import limit on this machine",
             memory::size_text(est.total_bytes),
             memory::size_text(budget.hard_limit),
         )),
@@ -2215,7 +2215,7 @@ mod tests {
     }
 
     /// Saving a PSD/PSB whose reopening estimate crosses the automatic or hard import memory
-    /// limit warns the caller instead of silently writing a file PhotoCraft cannot immediately
+    /// limit warns the caller instead of silently writing a file MOGA Foto cannot immediately
     /// reopen (#11697).
     #[cfg(not(any(target_arch = "wasm32", target_pointer_width = "32")))]
     #[test]

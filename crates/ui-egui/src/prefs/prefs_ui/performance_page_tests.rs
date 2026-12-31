@@ -1,6 +1,6 @@
 //! #25956: Preferences › Performance is laid out as the reference application's page: the Memory Usage and Graphics
 //! Processor Settings boxes side by side, the History & Cache box under them with a popup slider on both of its number
-//! fields, and PhotoCraft's own settings below.
+//! fields, and MOGA Foto's own settings below.
 
 use std::sync::Arc;
 
@@ -57,8 +57,8 @@ fn the_groups_stand_as_in_the_reference_application() {
         assert!(frame.contains_rect(rect), "{label} {rect:?} is in its box {frame:?}");
         rect
     };
-    inside(Role::SpinButton, "Let PhotoCraft Use:", memory);
-    inside(Role::Slider, "Let PhotoCraft Use:", memory);
+    inside(Role::SpinButton, "Let MOGA Foto Use:", memory);
+    inside(Role::Slider, "Let MOGA Foto Use:", memory);
     inside(Role::CheckBox, USE_GRAPHICS, graphics);
     inside(Role::Button, "Advanced Settings…", graphics);
     let button = inside(Role::Button, "Huge Pixel Dimensions", history);
@@ -231,7 +231,7 @@ fn the_popup_sliders_run_over_the_whole_range() {
             click(&mut h, Role::Button, &format!("{label} slider"));
             let track = h
                 .query_all_by_role(Role::Slider)
-                .find(|n| n.accesskit_node().label().as_deref() != Some("Let PhotoCraft Use:"))
+                .find(|n| n.accesskit_node().label().as_deref() != Some("Let MOGA Foto Use:"))
                 .expect("the popup slider")
                 .rect();
             let (from, to) = (track.center(), egui::pos2(if at_end { track.right() + 20.0 } else { track.left() - 20.0 }, track.center().y));
@@ -256,8 +256,8 @@ fn the_popup_sliders_run_over_the_whole_range() {
 #[test]
 fn search_finds_every_setting_under_its_label() {
     for (query, role, label) in [
-        ("Memory Usage", Role::SpinButton, "Let PhotoCraft Use:"),
-        ("Available RAM", Role::SpinButton, "Let PhotoCraft Use:"),
+        ("Memory Usage", Role::SpinButton, "Let MOGA Foto Use:"),
+        ("Available RAM", Role::SpinButton, "Let MOGA Foto Use:"),
         ("Graphics Processor", Role::CheckBox, USE_GRAPHICS),
         ("GPU Backend", Role::Button, "Advanced Settings…"),
         ("Advanced Settings", Role::Button, "Advanced Settings…"),

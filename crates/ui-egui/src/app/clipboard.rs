@@ -100,13 +100,13 @@ impl PhotocraftApp {
     }
 
     /// Whether the OS clipboard holds vector art another app copied (#11158): SVG read now, with no
-    /// newer copy made in PhotoCraft on the session clipboard. Edit › Paste then asks how to paste
+    /// newer copy made in MOGA Foto on the session clipboard. Edit › Paste then asks how to paste
     /// it. Called after [`Self::import_os_clipboard`], which imports a bitmap that came with the SVG
     /// but leaves an SVG-only clipboard (and an unchanged bitmap's newer SVG) unread, so the SVG is
     /// read here rather than taken from what the bitmap import remembered. A failed read asks
     /// nothing, and Paste takes the bitmap as before.
     ///
-    /// A copy made in PhotoCraft is newer than the SVG last seen on the OS clipboard (`os_clip_svg`),
+    /// A copy made in MOGA Foto is newer than the SVG last seen on the OS clipboard (`os_clip_svg`),
     /// so any other SVG there was copied since, and that asks. A copy that reached the OS clipboard
     /// replaced its SVG (`os_clip_svg` is then none), so SVG there now came later, even beside a
     /// bitmap with the same pixels as ours. One that didn't (Export Clipboard off, or still

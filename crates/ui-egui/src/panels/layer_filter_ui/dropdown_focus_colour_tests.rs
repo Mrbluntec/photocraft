@@ -1,6 +1,6 @@
-//! #18650: the focus edge in PhotoCraft's grey themes starts from the blue measured in the reference application. The
+//! #18650: the focus edge in MOGA Foto's grey themes starts from the blue measured in the reference application. The
 //! edge a pick in the filter-type dropdown draws and its contrast are checked in craft-layers
-//! (`src/ui/filter/dropdown_focus_colour_tests.rs`); here PhotoCraft must run as the app those blues are kept for.
+//! (`src/ui/filter/dropdown_focus_colour_tests.rs`); here MOGA Foto must run as the app those blues are kept for.
 
 use craft::theme::{Appearance, Contrast, Mode, Rgba, Size, TextSize, builtins, resolve};
 use craft::ui::runtime::env::Env;
@@ -16,7 +16,7 @@ fn distance(a: Rgba, b: Rgba) -> u32 {
     a.0.iter().zip(b.0.iter()).take(3).map(|(x, y)| u32::from(x.abs_diff(*y))).sum()
 }
 
-/// The focus colour the suite gives `theme` for apps without PhotoCraft's own measurements.
+/// The focus colour the suite gives `theme` for apps without MOGA Foto's own measurements.
 fn suite_focus(theme: &AppTheme) -> Rgba {
     let def = builtins().iter().find(|def| def.id == *theme.id()).expect("a built-in theme");
     let mode = if theme.is_dark() { Mode::Dark } else { Mode::Light };
@@ -28,7 +28,7 @@ fn suite_focus(theme: &AppTheme) -> Rgba {
 fn the_focus_edge_starts_from_the_measured_blue() {
     let mut app = PhotocraftApp::new(photocraft_engine::Session::new(), crate::Services::default());
     let ctx = app.ctx().clone();
-    // PhotoCraft's own blue, or the suite's where that one is as near; Light's blue already reaches 3:1, so it must be the
+    // MOGA Foto's own blue, or the suite's where that one is as near; Light's blue already reaches 3:1, so it must be the
     // measured one to within a few levels per channel.
     for (theme, measured, own, exact) in [
         (AppTheme::pro(), "#0f64d2", true, false),

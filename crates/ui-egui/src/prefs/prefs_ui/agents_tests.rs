@@ -39,7 +39,7 @@ fn linked_app(switch: AgentSwitch) -> (Box<PhotocraftApp>, tempfile::TempDir, Ar
 
 /// A link over `dir` whose file work runs inside each upkeep pass, so a check reads its result at once.
 fn link_over(dir: &std::path::Path) -> AgentLink {
-    AgentLink::new(Some(dir.to_path_buf()), "PhotoCraft test").jobs(Arc::new(craft::host::InlineJobs))
+    AgentLink::new(Some(dir.to_path_buf()), "MOGA Foto test").jobs(Arc::new(craft::host::InlineJobs))
 }
 
 /// How many starts a check that expects the link to listen allows.

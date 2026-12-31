@@ -38,7 +38,7 @@ fn cursor(h: &mut Harness<'static, Box<PhotocraftApp>>, at: [f32; 2], mods: Modi
 
 /// Where the knife drawing puts its blade tip: the start of the blade's outline, read from the drawing itself.
 fn drawn_tip() -> egui::Vec2 {
-    let (_, svg) = crate::icon_data::ICONS.iter().find(|(name, _)| *name == crate::icons::SLICE_KNIFE_CURSOR).expect("the knife is PhotoCraft's own drawing");
+    let (_, svg) = crate::icon_data::ICONS.iter().find(|(name, _)| *name == crate::icons::SLICE_KNIFE_CURSOR).expect("the knife is MOGA Foto's own drawing");
     let svg = std::str::from_utf8(svg).expect("an SVG document is text");
     let blade = svg.split_once("d=\"M").expect("the blade is the drawing's first path").1;
     let mut start = blade.split(|c: char| !c.is_ascii_digit() && c != '.').filter(|n| !n.is_empty()).map(|n| n.parse::<f32>().expect("a coordinate"));

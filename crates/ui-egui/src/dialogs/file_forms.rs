@@ -334,7 +334,7 @@ fn script_label(path: &str) -> String {
 
 /// The Script Events Manager's Script dropdown (#26530): the picked file by its name with extension, a separator, then
 /// Browse…, which opens the file picker. The row holds the picked file's full path, which OK sends as `script`;
-/// Browse… itself never becomes the value, so a cancelled picker leaves the dropdown as it was. PhotoCraft bundles no
+/// Browse… itself never becomes the value, so a cancelled picker leaves the dropdown as it was. MOGA Foto bundles no
 /// event scripts yet, so nothing else is listed. Nothing is remembered between openings.
 fn script_events_script_row() -> Param {
     let label = Label::from(tl!("Script"));

@@ -12,7 +12,7 @@ use super::super::{apply_window, tests as window_tests};
 use super::{MEMORY_MB, MEMORY_PERCENT, forget_memory_amount, memory_usage_rows};
 use crate::PhotocraftApp;
 
-const AMOUNT: &str = "Let PhotoCraft Use:";
+const AMOUNT: &str = "Let MOGA Foto Use:";
 const LESS: &str = "Use Less Memory";
 const MORE: &str = "Use More Memory";
 
@@ -185,7 +185,7 @@ fn without_a_known_memory_size_the_page_keeps_the_field_in_mb() {
     assert_eq!(h.state().get::<u32>(MEMORY_MB), Some(1024));
 }
 
-/// The memory PhotoCraft can reach here in MB, where the page shows a share of it.
+/// The memory MOGA Foto can reach here in MB, where the page shows a share of it.
 fn machine_mb() -> Option<u64> {
     photocraft_engine::memory::reachable_memory().map(|ram| ram >> 20).filter(|ram| *ram as f64 > super::MEMORY_LEAST_MB)
 }

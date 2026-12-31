@@ -1,11 +1,11 @@
 //! Window › Agent: the person's own command-line agent (Claude Code, Codex or OpenCode, with their own
 //! sign-in) works on the open document from a panel docked on the right. The panel is the shared one
-//! (`craft::agent`); its tools are PhotoCraft's MCP tool set, which the app answers on a thread of
+//! (`craft::agent`); its tools are MOGA Foto's MCP tool set, which the app answers on a thread of
 //! their own (`Services::agent_tools`) through the agent link's control server: the same tools,
 //! consent and agent folders as an outside agent's `photocraft-cli mcp`.
 //!
 //! Behind the suite's `AI-MCP` flag: without it the Window menu has no Agent item and the command is
-//! refused. While the person does not let agents use PhotoCraft (Preferences › AI Integrations and
+//! refused. While the person does not let agents use MOGA Foto (Preferences › AI Integrations and
 //! the ArtCraft Launcher's switch), the panel says so and starts nothing; a turn running then is
 //! stopped. On the web it says agent programs run only in the desktop app.
 
@@ -50,7 +50,7 @@ pub(crate) fn offered(app: &PhotocraftApp) -> bool {
     }
 }
 
-/// Whether the agent may work now: the panel is offered, the person lets agents use PhotoCraft and
+/// Whether the agent may work now: the panel is offered, the person lets agents use MOGA Foto and
 /// the agent link listens, and the app has the tools.
 pub(crate) fn allowed(app: &PhotocraftApp) -> bool {
     #[cfg(not(target_arch = "wasm32"))]
@@ -115,11 +115,11 @@ pub(crate) fn body(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
     let _ = AgentPanel::new(state).show(ui, &mut Document(&app.session));
 }
 
-/// The panel while agents may not use PhotoCraft: why, and the way to Preferences › AI Integrations.
+/// The panel while agents may not use MOGA Foto: why, and the way to Preferences › AI Integrations.
 fn off(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
     let mut open = false;
     Stack::new().fill().show(ui, |ui, _| {
-        let _ = Notice::new(Tone::Neutral, tl!("AI agents may not use PhotoCraft now. Let them in Preferences › AI Integrations, then ask the agent here."))
+        let _ = Notice::new(Tone::Neutral, tl!("AI agents may not use MOGA Foto now. Let them in Preferences › AI Integrations, then ask the agent here."))
             .layout(NoticeLayout::Inline)
             .show(ui);
         open = Button::new(tl!("Open AI Integrations")).show(ui).clicked();
@@ -173,7 +173,7 @@ impl AgentTools for Document<'_> {
 
 /// The open document as the agent is told about it.
 fn summary(session: &photocraft_engine::Session) -> String {
-    let Some(st) = session.active() else { return "No document is open in PhotoCraft.".into() };
+    let Some(st) = session.active() else { return "No document is open in MOGA Foto.".into() };
     let doc = &st.doc;
     let mut lines = vec![format!(
         "Active document: \"{}\", {} x {} px, {} layers (document {} of {}).",
@@ -196,7 +196,7 @@ fn summary(session: &photocraft_engine::Session) -> String {
     lines.join("\n")
 }
 
-/// What the agent thread knows about PhotoCraft.
+/// What the agent thread knows about MOGA Foto.
 struct Context {
     mcp_instructions: Option<String>,
 }
@@ -240,15 +240,15 @@ impl AgentContext for Context {
     }
 
     fn app_name(&self) -> &str {
-        "PhotoCraft"
+        "MOGA Foto"
     }
 
     fn instructions(&self) -> String {
-        "You work in PhotoCraft, an image editor, on the documents open in its window, through PhotoCraft's tools only. \
+        "You work in MOGA Foto, an image editor, on the documents open in its window, through MOGA Foto's tools only. \
          Each request starts with a summary of the active document. Look before you change: doc_inspect for the layers \
          and the selection, command_list for command ids and their parameters. Make changes with command_run or \
          command_batch, and check them with render_preview. Files open from and save to the agent folders only \
-         (agent_folders names them). Each change is a step in PhotoCraft's history, which the person can undo. \
+         (agent_folders names them). Each change is a step in MOGA Foto's history, which the person can undo. \
          Answer briefly and say what you changed."
             .into()
     }

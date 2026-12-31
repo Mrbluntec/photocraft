@@ -164,7 +164,7 @@ fn reset_tool_and_a_damaged_file_give_back_the_starting_guides() {
         ..ToolOptions::default()
     };
     crate::tool_reset::reset_options(&mut o, Tool::Move);
-    assert_eq!(o.warp_guides, WarpGuideOptions::default(), "Reset Tool restores the guides PhotoCraft starts with");
+    assert_eq!(o.warp_guides, WarpGuideOptions::default(), "Reset Tool restores the guides MOGA Foto starts with");
     let mut o = ToolOptions {
         warp_guides: WarpGuideOptions {
             color: WarpGuideColor::Black,

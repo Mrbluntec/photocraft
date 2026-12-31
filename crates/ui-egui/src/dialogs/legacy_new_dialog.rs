@@ -187,7 +187,7 @@ impl DocumentType {
     fn label(self, words: &NewDocumentWords) -> Label {
         match self {
             Self::Clipboard => words.clipboard.clone(),
-            Self::Default => Label::from(words.default_size_named.fill(&[("app", "PhotoCraft")])),
+            Self::Default => Label::from(words.default_size_named.fill(&[("app", "MOGA Foto")])),
             Self::UsPaper => Label::from(tl!("U.S. Paper")),
             Self::InternationalPaper => Label::from(tl!("International Paper")),
             Self::Photo => words.photo.clone(),

@@ -258,7 +258,7 @@ fn bar_range_alert(kind: ShapeKind, range: RangeAlert, ppi: f64, env: &Env) -> A
         ShapeKind::Polygon | ShapeKind::Star => range.whole,
         _ => false,
     };
-    if is_geometry { Alert::range(range_title(kind), &star_range(kind, range), env) } else { Alert::range(tl!("PhotoCraft"), &range, env) }
+    if is_geometry { Alert::range(range_title(kind), &star_range(kind, range), env) } else { Alert::range(tl!("MOGA Foto"), &range, env) }
 }
 
 /// The title of the alert for a geometry field typed outside its range.

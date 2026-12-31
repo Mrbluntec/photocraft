@@ -252,9 +252,9 @@ pub(super) fn reworded_range_alert(ctx: &egui::Context, command: &str, alert: Al
         let fields = HostedAlert::new(alert).json_fields();
         fields.as_ref().and_then(|fields| fields.get("message")).and_then(Value::as_str).unwrap_or_default().to_owned()
     };
-    let worded = |range| message(Alert::range(tl!("PhotoCraft"), range, &env));
+    let worded = |range| message(Alert::range(tl!("MOGA Foto"), range, &env));
     let raised = message(alert);
-    Alert::new(tl!("PhotoCraft"), if raised == worded(&percent) { worded(&plain) } else { raised })
+    Alert::new(tl!("MOGA Foto"), if raised == worded(&percent) { worded(&plain) } else { raised })
 }
 
 /// [`is_pixel_param`] for `key` of `command`. Some commands use those names for relative values:
@@ -1760,7 +1760,7 @@ fn builder(
             } else if key == "filter.stylize.traceContour" {
                 Label::from(tl!("Trace Contour"))
             } else {
-                Label::from(tl!("PhotoCraft"))
+                Label::from(tl!("MOGA Foto"))
             });
         if key == "edit.defineCustomShape" {
             dialog = dialog.opens_on_field(true);
@@ -3560,7 +3560,7 @@ pub(crate) fn report_file_errors(app: &mut PhotocraftApp, command: &str, r: &Val
 }
 
 /// Filter › Distort › Displace confirmed with no map: no open document picked and no path typed
-/// (#5806). Photoshop asks for the displacement map file after OK; so does PhotoCraft.
+/// (#5806). Photoshop asks for the displacement map file after OK; so does MOGA Foto.
 pub(crate) fn needs_displace_map(command: &str, params: &Value) -> bool {
     command == "filter.distort.displace"
         && params.get("mapPath").and_then(Value::as_str).is_none_or(|p| p.trim().is_empty())

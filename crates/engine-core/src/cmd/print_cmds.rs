@@ -466,12 +466,12 @@ fn cups_server(named: Option<&str>) -> std::result::Result<craft_print::cups::Se
         }
         return Ok(ep);
     }
-    // Keep PhotoCraft's local route preference; the shared transport owns connection and wire IO.
+    // Keep MOGA Foto's local route preference; the shared transport owns connection and wire IO.
     first_local_cups(reachable)
         .ok_or_else(|| SpoolError::NoRoute("no print server: CUPS is not running, or not reachable from this sandbox; print to PDF instead".into()))
 }
 
-/// The first local CUPS route, in PhotoCraft's preference order, that `is_reachable` accepts.
+/// The first local CUPS route, in MOGA Foto's preference order, that `is_reachable` accepts.
 #[cfg(all(not(target_arch = "wasm32"), not(target_os = "windows")))]
 fn first_local_cups(is_reachable: impl Fn(&craft_print::cups::Server) -> bool) -> Option<craft_print::cups::Server> {
     LOCAL_CUPS_CANDIDATES.into_iter().filter_map(|candidate| craft_print::cups::Server::parse(candidate).ok()).find(|server| is_reachable(server))
@@ -1483,7 +1483,7 @@ fn render_and_spool(doc: &Document, p: &Value, cmd: &str, spooler: Option<&Spool
         printer: p.get("printer").and_then(Value::as_str).filter(|v| !v.is_empty()).map(str::to_string),
         copies,
         title: doc.name.clone(),
-        // PhotoCraft already placed and scaled the image on its physical sheet. Scaling again
+        // MOGA Foto already placed and scaled the image on its physical sheet. Scaling again
         // in the driver would change the preview, print resolution and crop-mark positions.
         scaling: craft_print::Scaling::Exact,
         ..Default::default()
@@ -1649,11 +1649,11 @@ pub fn last_print(s: &Session) -> Option<Value> {
     s.file_menu.last_print.clone().or_else(|| s.prefs().dialogs.get(REMEMBERED).filter(|v| v.is_object()).cloned())
 }
 
-/// The printer profile the Print dialog offers first for PhotoCraft Manages Colors.
+/// The printer profile the Print dialog offers first for MOGA Foto Manages Colors.
 pub const DEFAULT_PRINTER_PROFILE: &str = "coated-cmyk";
 
 /// Separations print only a CMYK document. Remembered settings that chose them fall back to
-/// PhotoCraft Manages Colors on any other document, for Print One Copy as for the Print dialog
+/// MOGA Foto Manages Colors on any other document, for Print One Copy as for the Print dialog
 /// (#23552), with the dialog's default printer profile when none (or no usable name) was
 /// remembered: separations ignore the profile, so it may have been null or empty.
 pub fn fit_color_handling(settings: &mut Value, cmyk: bool) {
@@ -2111,7 +2111,7 @@ impl Links<'_> {
             self.miss(path);
             return Ok(None);
         }
-        // Only a file PhotoCraft can place is copied; anything else is packaged as missing.
+        // Only a file MOGA Foto can place is copied; anything else is packaged as missing.
         match read_file(&file.to_string_lossy()).ok().filter(|bytes| crate::file_cmds::import(&fname, bytes).is_ok()) {
             Some(bytes) => {
                 write_file(&join(build_links, &fname), &bytes)?;
@@ -2600,7 +2600,7 @@ pub fn paths_to_ai_titled_with(
         }
     }
     let mut s = String::new();
-    s.push_str("%!PS-Adobe-2.0\n%%Creator: PhotoCraft\n");
+    s.push_str("%!PS-Adobe-2.0\n%%Creator: MOGA Foto\n");
     s.push_str(&format!("%%Title: ({})\n", ps_comment_text(title.unwrap_or(&doc.name)).replace([')', '(', '\\'], "_")));
     s.push_str("%%DocumentNeededResources: procset Adobe_packedarray 2.0 0\n%%+ procset Adobe_IllustratorA_AI3 1.0 1\n%%ColorUsage: Black&White\n");
     let (hw, hh) = (ai_points(w), ai_points(h));

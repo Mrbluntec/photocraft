@@ -29,7 +29,7 @@ let
   root = ../.;
   version = (builtins.fromTOML (builtins.readFile (root + "/Cargo.toml"))).workspace.package.version;
   isLinux = stdenv.hostPlatform.isLinux;
-  appId = "ai.storyteller.photocraft";
+  appId = "ec.moga.foto";
   # winit, wgpu and rfd load libraries dynamically; ELF NEEDED entries alone are insufficient.
   runtimeLibs = lib.optionals isLinux [
     wayland
@@ -135,11 +135,11 @@ rustPlatform.buildRustPackage {
     done
   ''
   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-    app=$out/Applications/PhotoCraft.app/Contents
+    app=$out/Applications/MOGA Foto.app/Contents
     mkdir -p "$app/MacOS" "$app/Resources"
-    mv $out/bin/photocraft "$app/MacOS/PhotoCraft"
-    ln -s ../Applications/PhotoCraft.app/Contents/MacOS/PhotoCraft $out/bin/photocraft
-    cp assets/app-icon/photocraft.icns "$app/Resources/PhotoCraft.icns"
+    mv $out/bin/photocraft "$app/MacOS/MOGA Foto"
+    ln -s ../Applications/MOGA Foto.app/Contents/MacOS/MOGA Foto $out/bin/photocraft
+    cp assets/app-icon/photocraft.icns "$app/Resources/MOGA Foto.icns"
     substitute packaging/macos/Info.plist.in "$app/Info.plist" \
       --subst-var-by VERSION ${version} --subst-var-by SHORT_VERSION ${lib.head (lib.splitString "-" version)} \
       --subst-var-by BUILD_SHA unknown \

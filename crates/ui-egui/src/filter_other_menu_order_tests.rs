@@ -1,5 +1,5 @@
 //! #30328: Filter › Other lists Custom, High Pass, HSB/HSL, Maximum, Minimum and Offset, as in the reference
-//! application, with PhotoCraft's own Color to Alpha still last; every entry runs the same command.
+//! application, with MOGA Foto's own Color to Alpha still last; every entry runs the same command.
 
 use crate::PhotocraftApp;
 use crate::menus::menu_rows;

@@ -1389,7 +1389,7 @@ fn toggle(s: &mut Session, p: &Value) -> Result<Value> {
     Ok(result)
 }
 
-/// Prefix of the shortcut keys PhotoCraft files of the Actions library commands era stored per
+/// Prefix of the shortcut keys MOGA Foto files of the Actions library commands era stored per
 /// action id (`actions.playById:<id>`); [`name_id_shortcuts`] moves them to names on load.
 const PLAY_BY_ID_PREFIX: &str = "actions.playById:";
 
@@ -1461,7 +1461,7 @@ fn id_names(ids: &[(String, String)]) -> std::collections::HashMap<&str, &str> {
     ids.iter().map(|(id, name)| (id.as_str(), name.as_str())).collect()
 }
 
-/// The calls a loaded PhotoCraft file made by stored action id (`actionId`, a Conditional's
+/// The calls a loaded MOGA Foto file made by stored action id (`actionId`, a Conditional's
 /// `thenActionId` / `elseActionId`) name the action [`ActionList::load`] gave that id (`rows`:
 /// stored id, row) instead: by its name, with its set when it has one, or by its row where an
 /// earlier action of that name in the same set would take the call (names may repeat, #26172). A
@@ -1517,7 +1517,7 @@ pub(crate) fn name_id_calls(list: &mut ActionList, rows: &[(String, usize)]) {
     }
 }
 
-/// The `actions.playById:<id>` shortcut keys (primary and alternate) of a loaded PhotoCraft file's
+/// The `actions.playById:<id>` shortcut keys (primary and alternate) of a loaded MOGA Foto file's
 /// actions move to the function-key ids ([`play_shortcut_id`]) of the actions [`ActionList::load`]
 /// gave the ids (`ids`: stored id, function-key id); a key whose id no action has goes.
 pub(crate) fn name_id_shortcuts(s: &mut Session, ids: &[(String, String)]) {

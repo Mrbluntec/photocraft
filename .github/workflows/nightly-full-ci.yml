@@ -7,7 +7,7 @@ name: Nightly full CI
 # of what a pull request's part selection left out, and it renews main's build caches.
 on:
   workflow_run:
-    workflows: [PhotoCraft unsigned nightly]
+    workflows: [MOGA Foto unsigned nightly]
     types: [requested]
     branches: [main]
 

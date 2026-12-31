@@ -11,7 +11,7 @@ use super::*;
 use photocraft_doc::VectorPreview;
 use photocraft_geom::warp::{BezierMesh, Warp, WarpStyle};
 
-/// `.ai` contents as PSD import keeps them: bytes for the external editor, which PhotoCraft
+/// `.ai` contents as PSD import keeps them: bytes for the external editor, which MOGA Foto
 /// stores but can't draw itself.
 const AI: &[u8] = b"%PDF-1.7\nillustrator artwork";
 /// The vector's source frame, in source pixels: 20 × 10.
@@ -407,7 +407,7 @@ fn a_stretched_fit_keeps_the_warp_bending_the_same_way() {
 }
 
 /// The report's other complaint: an `.ai` file edited elsewhere is refused with
-/// `codec: unrecognized image format`, which says nothing about what to do instead. PhotoCraft
+/// `codec: unrecognized image format`, which says nothing about what to do instead. MOGA Foto
 /// has no AI, PDF or EPS importer, so the refusal names the way out and leaves the document alone.
 #[test]
 fn an_edited_ai_replacement_is_refused_with_the_way_out() {
@@ -660,7 +660,7 @@ fn a_preset_warp_box_smaller_than_the_frame_follows_the_contents() {
 }
 
 /// A Photoshop PSD places a vector (`.ai`/`.eps`/`.pdf`) smart object using `SoLd`'s `Sz` in
-/// points (72 dpi), so `parse_smart` builds `transform` over `[0..Sz]`. PhotoCraft now decodes
+/// points (72 dpi), so `parse_smart` builds `transform` over `[0..Sz]`. MOGA Foto now decodes
 /// `.ai`/`.eps` at 300 dpi, so `source_box` is ~4.17× larger than `Sz`; Replace Contents must fit
 /// against the `SoLd` frame (`placed_frame`) that `transform` maps onto the canvas, not the
 /// higher-DPI decoded source box (#11529).

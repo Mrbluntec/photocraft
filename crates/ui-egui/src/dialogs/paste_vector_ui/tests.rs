@@ -146,7 +146,7 @@ fn a_choice_the_art_refuses_keeps_the_dialog_open() {
     assert_eq!(layer_count(&app), layers + 1, "another choice pastes");
 }
 
-/// A bitmap from another app, and a copy made in PhotoCraft, paste at once as before.
+/// A bitmap from another app, and a copy made in MOGA Foto, paste at once as before.
 #[test]
 fn pixels_without_svg_and_internal_copies_paste_without_asking() {
     let mut app = setup(false);
@@ -408,7 +408,7 @@ fn a_background_smart_paste_is_remembered_only_when_it_lands() {
     assert_eq!(chosen(&h, id).as_deref(), Some(SMART), "a paste that landed is remembered");
 }
 
-/// A copy made in PhotoCraft that stays off the OS clipboard (Export Clipboard off) is newer than the SVG there when
+/// A copy made in MOGA Foto that stays off the OS clipboard (Export Clipboard off) is newer than the SVG there when
 /// Paste first looks (Copy doesn't read the OS clipboard, so its age is unknown): the copy pastes at once. Vector art
 /// another app copies after that read asks.
 #[test]
@@ -441,7 +441,7 @@ fn svg_copied_after_an_unexported_copy_asks() {
     }
 }
 
-/// Vector art already on the OS clipboard, never pasted, is older than a copy made in PhotoCraft that stays off the
+/// Vector art already on the OS clipboard, never pasted, is older than a copy made in MOGA Foto that stays off the
 /// OS clipboard (Export Clipboard off): Paste takes the copy at once and doesn't offer the older SVG.
 #[test]
 fn unseen_svg_from_before_an_unexported_copy_does_not_ask() {
@@ -457,7 +457,7 @@ fn unseen_svg_from_before_an_unexported_copy_does_not_ask() {
     assert!(matches!(active_content(&app), LayerContent::Raster(_)), "made {:?}", active_content(&app));
 }
 
-/// A copy made in PhotoCraft that reached the OS clipboard replaced its SVG there; vector art another app copies
+/// A copy made in MOGA Foto that reached the OS clipboard replaced its SVG there; vector art another app copies
 /// after it asks, even when the bitmap beside it has the same pixels as the copy.
 #[test]
 fn svg_copied_after_a_mirrored_copy_asks_even_with_the_same_pixels() {

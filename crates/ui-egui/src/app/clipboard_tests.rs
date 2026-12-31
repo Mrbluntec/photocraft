@@ -1128,7 +1128,7 @@ fn a_failed_inline_mirror_keeps_the_copy_over_older_svg() {
     app.background_jobs = false;
     copy_blue(&mut app);
     assert!(!app.clip_unmirrored, "the first copy reached the OS clipboard");
-    // Another app copies vector art X; then a copy in PhotoCraft fails to reach the OS clipboard.
+    // Another app copies vector art X; then a copy in MOGA Foto fails to reach the OS clipboard.
     *svg.lock().unwrap() = Ok(Some(CLIP_SVG.as_bytes().to_vec()));
     *ok.lock().unwrap() = false;
     app.run("edit.copy", json!({})).unwrap();

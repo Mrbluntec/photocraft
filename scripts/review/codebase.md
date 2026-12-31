@@ -1,4 +1,4 @@
-# PhotoCraft reviewer's map
+# MOGA Foto reviewer's map
 
 How the code connects, where state lives, and what to check when a PR touches each area. Built 2026-11-16, every
 fact re-checked in code on 2026-12-25 at origin/main 25d9a58c068 and craft-libs 1e872cb47a. Code moves (a fifth of the
@@ -578,7 +578,7 @@ place.
 - `.atn` (`cmd/atn_cmds/`): import maps events through `ev!` tables (`F(key, param, Kind)`); keys not in the table are
   dropped silently; `Mapped::Unsupported { harmless }` becomes `actions.photoshopStep`. `Descriptor::get` returns the first
   item with a key. Export: an adapter that refuses the params fails the save (or is skipped with `skipUnsupported`);
-  commands without an adapter are kept as PhotoCraft library events when allowed. `fields_to` omits params not in the table,
+  commands without an adapter are kept as MOGA Foto library events when allowed. `fields_to` omits params not in the table,
   so a setting the event cannot hold belongs in `UNHOLDABLE` or `unless`.
 Review: rename/delete/move rewriting every reference kind (`actions.play`, conditional `then`/`else` and their sets, Batch
 and droplet `action`)? Same name in two sets? Continuations re-validated against the snapshot? Completed-step counts carried

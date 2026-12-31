@@ -78,7 +78,7 @@ fn set_effect(app: &mut PhotocraftApp, id: DialogId, page: &str, value: &Value) 
     let state = app.session.active();
     let light = state.map_or(0.0, |st| st.doc.global_light.angle);
     let modes = state.and_then(|st| st.doc.layer(layer)).map(blend_modes).unwrap_or_default();
-    // The page as the dialog draws it: PhotoCraft's ranges and rows over the base tables (#14893, #16766).
+    // The page as the dialog draws it: MOGA Foto's ranges and rows over the base tables (#14893, #16766).
     let spec = dialog_specs(app, light).into_iter().find(|spec| spec.kind == kind).unwrap_or_else(|| EffectSpec::photoshop(kind));
     let mut turn = None;
     let mut params = Map::new();

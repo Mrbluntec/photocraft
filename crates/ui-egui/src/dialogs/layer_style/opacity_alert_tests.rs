@@ -1,4 +1,4 @@
-//! #14854: Opacity on the Layer Style dialog's Blending Options page, typed and left with Tab, as PhotoCraft hosts the
+//! #14854: Opacity on the Layer Style dialog's Blending Options page, typed and left with Tab, as MOGA Foto hosts the
 //! dialog. A value past 0..=100 takes the closest end and shows the reference's "Closest value inserted" alert, and OK
 //! stores that end; a fraction rounds to a whole percent. The other entries (emptied, below the range, no number, Fill
 //! Opacity) are craft-libs' own trials (layer_style_opacity_alert).

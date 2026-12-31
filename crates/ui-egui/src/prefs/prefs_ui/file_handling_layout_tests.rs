@@ -1,5 +1,5 @@
 //! #25903: Preferences › File Handling is the reference application's page: a File Saving Options box and a File
-//! Compatibility box with its labels and dropdowns, the Recent File List row below them, and PhotoCraft's own rows in a
+//! Compatibility box with its labels and dropdowns, the Recent File List row below them, and MOGA Foto's own rows in a
 //! group after them. File Extension is a dropdown over the stored lower-case check box.
 
 use craft::ui::patterns::preferences::{PreferencesModel, RowKind, SettingsDocument};
@@ -68,14 +68,14 @@ fn the_two_boxes_hold_the_reference_rows_in_order_and_the_other_rows_follow() {
     let recent = h.get_by_role_and_label(Role::SpinButton, "Recent File List Contains").rect();
     assert!(recent.top() >= compatibility.bottom(), "the row is below the boxes: {recent:?} vs {compatibility:?}");
     let more = h.get_by_role_and_label(Role::Group, "More Options");
-    assert!(more.rect().top() >= recent.bottom(), "PhotoCraft's own rows come after the reference rows");
+    assert!(more.rect().top() >= recent.bottom(), "MOGA Foto's own rows come after the reference rows");
     let own: Vec<String> = rows_in(&more).into_iter().map(|(name, _)| name).collect();
     for name in ["Open color-less EXR as ACEScg", "Save Full-Size Composite in .pcraft Files"] {
-        assert!(own.contains(&name.to_string()), "{name} is in PhotoCraft's group: {own:?}");
+        assert!(own.contains(&name.to_string()), "{name} is in MOGA Foto's group: {own:?}");
     }
     // A row left out of the list in `file_handling_page` has no group, which the window draws above the boxes.
     let scripts = more.query_all_by_role(Role::TextInput).any(|node| label(&node).to_lowercase().contains("scripts"));
-    assert!(scripts, "the Scripts Folder field is in PhotoCraft's group");
+    assert!(scripts, "the Scripts Folder field is in MOGA Foto's group");
 }
 
 /// The entries of the dropdown at `key`, and its value, as the window builds them from the default preferences.

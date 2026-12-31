@@ -71,7 +71,7 @@ fn makes_light(mode: ColorMode, depth: SampleType) -> bool {
         || matches!((mode, depth), (ColorMode::Rgb, SampleType::F32) | (ColorMode::Grayscale | ColorMode::Cmyk | ColorMode::Lab, _))
 }
 
-/// Is `kind` an entry that can't make its layer in this document because PhotoCraft lacks it? Only Light is, in part.
+/// Is `kind` an entry that can't make its layer in this document because MOGA Foto lacks it? Only Light is, in part.
 fn not_available_yet(kind: &str, mode: ColorMode, depth: SampleType) -> bool {
     kind == "light" && !makes_light(mode, depth)
 }

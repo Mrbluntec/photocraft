@@ -2,7 +2,7 @@
 //! ⌥-click on a segment selects the subpath and records nothing; an ⌥-drag on a segment copies the
 //! subpath and moves the copy (one step, Drag Path), and so does one on an anchor (#33085, Duplicate
 //! Paths). ⌥ never turns the tool into Delete Anchor Point.
-//! The overlay reports these edits (craft-libs#2284, #11584); these tests check what PhotoCraft makes of them.
+//! The overlay reports these edits (craft-libs#2284, #11584); these tests check what MOGA Foto makes of them.
 
 use egui::Modifiers;
 use photocraft_doc::vector::Path;

@@ -1,4 +1,4 @@
-//! The Eyedropper tool and the Alt stand-in that samples with a painting tool: PhotoCraft's two
+//! The Eyedropper tool and the Alt stand-in that samples with a painting tool: MOGA Foto's two
 //! uses of the framework's `EyedropperTool`.
 //!
 //! As the Eyedropper tool, a press and each drag sample the foreground (Alt at the press: the background), and a
@@ -213,7 +213,7 @@ struct Carry {
     revision: u64,
 }
 
-/// The Eyedropper over PhotoCraft's sampling, options and colours. A pick applies only in the
+/// The Eyedropper over MOGA Foto's sampling, options and colours. A pick applies only in the
 /// `press` or `drag` call that took it, so a second pass in a frame, which gets no new pointer
 /// input, picks nothing again.
 pub(crate) struct PcEyedropper<'a> {

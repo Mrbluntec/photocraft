@@ -61,7 +61,7 @@ fn sync_with_system_menu_keeps_saved_slots_and_its_checkmark() {
 }
 
 /// The Appearance menu's Light and Dark rows fix the mode as the preferences hold it, Import Theme… is greyed and
-/// refused (PhotoCraft has no theme import), and Appearance Settings… opens Preferences.
+/// refused (MOGA Foto has no theme import), and Appearance Settings… opens Preferences.
 #[test]
 fn appearance_mode_import_and_settings_rows_do_what_they_say() {
     use craft::theme::ModeChoice;

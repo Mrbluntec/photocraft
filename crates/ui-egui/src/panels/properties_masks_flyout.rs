@@ -69,7 +69,7 @@ pub(super) fn levels_layer(app: &PhotocraftApp) -> Option<LevelsFacts> {
 }
 
 /// Each Levels row's command with its label and state. Auto-Select Parameter, Delete Current Preset and Show
-/// Clipping for Black/White Points are listed greyed: PhotoCraft has no parameter auto-select, no user Levels preset
+/// Clipping for Black/White Points are listed greyed: MOGA Foto has no parameter auto-select, no user Levels preset
 /// list (so the current preset is never one the user could delete) and no clipping display for the menu to switch yet.
 fn levels_commands(facts: LevelsFacts) -> [(CommandRef, CommandState); 7] {
     let row = |id: &str, label: &'static str, enabled: bool| (CommandRef::new(id), CommandState::new().enabled(enabled).title(label));

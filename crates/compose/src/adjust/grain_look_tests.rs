@@ -1,4 +1,4 @@
-//! Qualitative invariants for Grain. The fixtures are generated inside PhotoCraft.
+//! Qualitative invariants for Grain. The fixtures are generated inside MOGA Foto.
 
 use super::{GrainParams, grain_px};
 use crate::{ReducedStats, render, render_reduced, render_reduced_with, render_tiled};

@@ -465,7 +465,7 @@
 28102	crates/engine-core/src/cmd/transform_cmds.rs	Price the Background lift area before warping it.
 28139	crates/ui-egui/src/menus/enable_rules.rs	Grey Edit › Transform › Again under Lock image pixels with a selection.
 28122	crates/ui-egui/src/tools/type_tool/font_picker_recent_tests.rs	Recent-fonts test: `== 1` loosened to `<= 1`, so it no longer catches an older recent left in the section
-28122	crates/ui-egui/src/panels/layer_filter_ui/switch_tests.rs	'Every type' leaves out the Objects type, which PhotoCraft's type select offers
+28122	crates/ui-egui/src/panels/layer_filter_ui/switch_tests.rs	'Every type' leaves out the Objects type, which MOGA Foto's type select offers
 28116	crates/engine-core/src/cmd/transform_cmds.rs	Keep the open-box exemption out of caller-controlled parameters.
 28116	crates/ui-egui/src/menus/enable_rules.rs	Judge the hidden-layer refusal on the layer the call names.
 27558	crates/engine-core/src/adjust_params.rs	Scope the first-edit seed cache to the session and its lifetime.
@@ -926,7 +926,7 @@
 29437	apps/photocraft/src/main.rs	Check for a running instance independently of forwarding policy.
 29437	apps/photocraft/src/main.rs	Release primary ownership after the reset is written, not before the dialog.
 29437	apps/photocraft/src/reset_preferences.rs	Replay the requested documents before the replacement process starts.
-29437	apps/photocraft/src/main.rs	The 'already running, nothing reset' guard only covers launches that hand off to a running PhotoCraft
+29437	apps/photocraft/src/main.rs	The 'already running, nothing reset' guard only covers launches that hand off to a running MOGA Foto
 29437	apps/photocraft/src/main.rs	The single-instance lock is released before the question, so a launch during the question becomes primary and the reset lands under it
 29437	apps/photocraft/src/reset_preferences.rs	A question that could not be shown is treated as a silent 'No'
 29437	apps/photocraft/src/reset_preferences.rs	On Windows, AltGr+Shift typed anywhere during startup asks the reset question
@@ -1172,7 +1172,7 @@
 30051	crates/engine-paint/src/pencil_mask_level_rgb_tests.rs	RGB Pencil mask-level tests read the layer's pixels, not the mask, channel or Quick Mask
 30051	crates/engine-paint/src/cmd/brush_cmds.rs	32-bit CMYK and Lab masks also switch to linear gray, which nobody measured
 30064	crates/ui-egui/src/tools/shape_options.rs	W and H show the last kept unit ("0 in") once no line is selected, not 0 px
-30064	crates/ui-egui/src/tools/shape_options.rs	A Radius typed past its range in a unit other than px gets the "PhotoCraft" alert instead of "Radius"
+30064	crates/ui-egui/src/tools/shape_options.rs	A Radius typed past its range in a unit other than px gets the "MOGA Foto" alert instead of "Radius"
 30064	crates/ui-egui/src/tools/shape_options.rs	Units outside the bar's menus (ft, m, yd) are applied to W and H but not kept
 30043	crates/ui-egui/src/canvas/channel_view_alpha_only_tests.rs	The description lists a redraw test that was removed and omits the exception for a targeted alpha channel
 30028	crates/ui-egui/src/panels/dock_bottom_row_above_tests.rs	Moving a lower bottom row up to the boundary makes the row below it grow

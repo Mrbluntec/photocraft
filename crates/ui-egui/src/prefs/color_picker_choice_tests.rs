@@ -1,4 +1,4 @@
-//! #25920: Preferences › General › Color Picker lists the system's picker first and PhotoCraft's own second, under our
+//! #25920: Preferences › General › Color Picker lists the system's picker first and MOGA Foto's own second, under our
 //! names, with the stored ids and the default unchanged.
 
 use craft::ui::patterns::preferences::{PreferencesModel, RowKind, SettingsDocument};
@@ -29,7 +29,7 @@ fn the_system_picker_comes_first_and_ours_second_under_our_name() {
     assert_eq!(ids, ["system", "adobe"], "the system's picker first, our own second; the stored ids stay");
     assert_eq!(value, "adobe", "our own picker is still the default");
     let ours = &entries[1].1;
-    assert_eq!(ours, "PhotoCraft", "our own picker is named after the application");
+    assert_eq!(ours, "MOGA Foto", "our own picker is named after the application");
     let system = &entries[0].1;
     if cfg!(target_os = "windows") {
         assert_eq!(system, "Windows");

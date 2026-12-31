@@ -60,7 +60,7 @@ pub(crate) fn open(app: &mut PhotocraftApp) -> DialogId {
             .profiles(profiles.clone())
             .unmanaged_profile(UNMANAGED)
             .custom_pixel_aspects(custom.clone())
-            .app_name("PhotoCraft")
+            .app_name("MOGA Foto")
             .print_resolution_unit(print_unit)
             .screen_resolution_unit(screen_unit)
             // Saved is the second tab, and Create (Enter too) is greyed while it holds no presets (#14037).

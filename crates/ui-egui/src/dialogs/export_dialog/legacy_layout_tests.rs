@@ -1,4 +1,4 @@
-//! PhotoCraft #13800. Every image and metadata packet below is generated here in memory.
+//! MOGA Foto #13800. Every image and metadata packet below is generated here in memory.
 
 use super::*;
 use craft::ui::dialog::StackDialog as _;

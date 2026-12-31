@@ -99,7 +99,7 @@ fn the_cli_is_looked_up_where_the_linux_builds_put_it() {
         file
     };
     let named = put("named", "photocraft-cli", 0o755);
-    let image = put("img", "PhotoCraft.AppImage", 0o755);
+    let image = put("img", "MOGA Foto.AppImage", 0o755);
     let beside = put("app", "photocraft-cli", 0o755);
     put("plain", "photocraft-cli", 0o644);
     let on_path = put("bin", "photocraft-cli", 0o755);
@@ -110,9 +110,9 @@ fn the_cli_is_looked_up_where_the_linux_builds_put_it() {
     };
     let env = [("PHOTOCRAFT_CLI", named.clone()), ("APPIMAGE", image.clone()), ("PATH", format!("{dir}/nowhere:{dir}/plain:{dir}/bin"))];
     assert_eq!(found(&env), Some((vec![named.clone()], false)));
-    let flatpak = [("FLATPAK_ID", "ai.storyteller.photocraft".to_string()), ("APPIMAGE", image.clone())];
+    let flatpak = [("FLATPAK_ID", "ec.moga.foto".to_string()), ("APPIMAGE", image.clone())];
     let (argv, forward) = found(&flatpak).unwrap();
-    assert!(forward && argv.first().is_some_and(|p| p == "flatpak") && argv.last().is_some_and(|id| id == "ai.storyteller.photocraft"), "{argv:?}");
+    assert!(forward && argv.first().is_some_and(|p| p == "flatpak") && argv.last().is_some_and(|id| id == "ec.moga.foto"), "{argv:?}");
     std::fs::remove_file(&named).unwrap();
     assert_eq!(found(&env), Some((vec![image.clone(), "--cli".to_string()], false)), "without the named CLI the AppImage starts its own");
     std::fs::remove_file(&image).unwrap();

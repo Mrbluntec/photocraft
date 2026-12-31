@@ -420,7 +420,7 @@ pub(crate) fn panel(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
             }
             BrushesEvent::OutOfRange(alert) => crate::tools::option_cells::range_alert(app, ui, &alert),
             BrushesEvent::NotANumber => {
-                let _ = crate::dialogs::alerts::show(app, Alert::new(tl!("PhotoCraft"), tl!("The value entered is not a valid number.")));
+                let _ = crate::dialogs::alerts::show(app, Alert::new(tl!("MOGA Foto"), tl!("The value entered is not a valid number.")));
             }
         }
     }

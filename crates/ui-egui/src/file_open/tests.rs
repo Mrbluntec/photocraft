@@ -2174,7 +2174,7 @@ fn open_as_smart_object_dialog_opens_one_document_per_selected_file() {
     assert!(app.session.documents().iter().all(|d| d.path.is_none() && d.doc.layers.len() == 1));
     assert_eq!(
         open_error_messages(&app),
-        ["Could not open \"bad.png\" because PhotoCraft does not recognize this type of file."],
+        ["Could not open \"bad.png\" because MOGA Foto does not recognize this type of file."],
         "the unreadable file has one exact modal alert; status: {}",
         app.ui.status
     );
@@ -2201,7 +2201,7 @@ fn open_as_smart_object_opens_in_the_background_in_the_order_picked() {
     assert!(app.session.documents().iter().all(|d| d.path.is_none() && d.doc.layers.len() == 1));
     assert_eq!(
         open_error_messages(&app),
-        ["Could not open \"bad.png\" because PhotoCraft does not recognize this type of file."],
+        ["Could not open \"bad.png\" because MOGA Foto does not recognize this type of file."],
         "the unreadable file has one exact modal alert; status: {}",
         app.ui.status
     );

@@ -14,8 +14,8 @@ use super::filters::SAVE_FILTERS;
 use super::{LoneLayer, flat_keeps, save_as_keeps};
 use crate::{PhotocraftApp, Services, menus};
 
-/// The flat types of the reference application's measured lists that PhotoCraft writes, by save
-/// type id, for each measured document state (the bracketed entries, which PhotoCraft has no
+/// The flat types of the reference application's measured lists that MOGA Foto writes, by save
+/// type id, for each measured document state (the bracketed entries, which MOGA Foto has no
 /// writer for, are left out; "Cineon (also DPX)" is both of ours).
 const MEASURED: &[(ColorMode, SampleType, LoneLayer, bool, &[&str])] = &[
     (ColorMode::Rgb, SampleType::U8, LoneLayer::Background, true, &["bmp", "iff", "pdf", "tga", "tif"]),
@@ -31,7 +31,7 @@ const MEASURED: &[(ColorMode, SampleType, LoneLayer, bool, &[&str])] = &[
     (ColorMode::Indexed, SampleType::U8, LoneLayer::Background, false, &["bmp", "gif", "iff", "pdf", "png", "tga", "tif"]),
 ];
 
-/// PhotoCraft's own types the reference application lacks: their place in a list follows the rule,
+/// MOGA Foto's own types the reference application lacks: their place in a list follows the rule,
 /// not the measurements, so the table check skips them.
 const OWN: &[&str] = &["pcraft", "ora", "dds", "fits", "ico"];
 
@@ -56,7 +56,7 @@ fn unmeasured_modes_keep_every_type() {
     }
 }
 
-/// FITS is PhotoCraft's own type, so it follows the rule: an opaque layer has the pixels a FITS
+/// FITS is MOGA Foto's own type, so it follows the rule: an opaque layer has the pixels a FITS
 /// file keeps for a Background, a transparent one has alpha it drops.
 #[test]
 fn an_opaque_lone_layer_keeps_fits_and_a_transparent_one_drops_it() {

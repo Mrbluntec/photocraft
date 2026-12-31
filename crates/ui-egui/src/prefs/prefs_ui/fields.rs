@@ -96,7 +96,7 @@ const GENERAL_KEY_ORDER: &[&str] = &[
 ];
 
 /// The Options box of General (#25918): its left column, then its right one, with the reference application's labels.
-/// Settings PhotoCraft lacks leave their slot out.
+/// Settings MOGA Foto lacks leave their slot out.
 const GENERAL_OPTIONS_LEFT: [(&str, &str); 5] = [
     ("autoUpdateOpenDocuments", "Auto-Update Open File-based Documents"),
     ("autoShowHomeScreen", "Auto show the Home Screen"),
@@ -187,7 +187,7 @@ impl Serialize for ToolsPage {
 }
 
 /// The File Handling page (#25903): the reference application's File Saving Options and File Compatibility boxes, the
-/// Recent File List row below them, then PhotoCraft's own rows. File Extension shows `fileHandling.lowercaseExtension`
+/// Recent File List row below them, then MOGA Foto's own rows. File Extension shows `fileHandling.lowercaseExtension`
 /// as a dropdown (`lower` / `upper`); its edit goes there, and the stored check box is not shown.
 #[derive(Deserialize, Clone, PartialEq)]
 #[serde(default, rename_all = "camelCase")]
@@ -322,7 +322,7 @@ impl Default for NotificationsPage {
 }
 
 /// The Enhanced Controls page (#25897), in its order: the Haptic Response box's requirement line and its check box, then
-/// PhotoCraft's own rows. The line is a placeholder the window draws as its own row and never writes back; the other
+/// MOGA Foto's own rows. The line is a placeholder the window draws as its own row and never writes back; the other
 /// fields are `prefs::EnhancedControls`' own.
 #[derive(Serialize, Deserialize, Clone, PartialEq)]
 #[serde(default, rename_all = "camelCase")]
@@ -367,7 +367,7 @@ pub(super) const OPTIMIZE_CACHE: &str = "performance.optimizeCache";
 pub(super) const GRAPHICS_PROCESSOR: &str = "performance.graphicsProcessor";
 /// Performance › the line under Cache Tile Size (#25956); no setting behind it.
 pub(super) const CACHE_LEVELS_NOTE: &str = "performance.cacheLevelsNote";
-/// Preferences › Performance: the hover tip of each row the window draws from its rule (#25968). The rows PhotoCraft
+/// Preferences › Performance: the hover tip of each row the window draws from its rule (#25968). The rows MOGA Foto
 /// draws itself carry theirs in `custom_rows.rs`.
 const PERFORMANCE_HELP: [(&str, &str); 6] = [
     ("cacheTileSize", "The size of the tiles the GPU canvas draws the image in: larger tiles suit large images, smaller ones small images with many layers."),
@@ -673,7 +673,7 @@ pub(super) fn rules(ctx: &egui::Context) -> Vec<SettingRule> {
     ] {
         tweak(&mut rules, path, |r| r.hidden());
     }
-    // The web build has no Agents page (`custom_rows::AGENTS_PAGE`): it shows the settings PhotoCraft had before the
+    // The web build has no Agents page (`custom_rows::AGENTS_PAGE`): it shows the settings MOGA Foto had before the
     // ArtCraft Launcher's switch.
     if cfg!(target_arch = "wasm32") {
         for key in ["connectAgents", "readRoot", "writeRoot", "whenAppClosed"] {
@@ -702,7 +702,7 @@ pub(super) fn rules(ctx: &egui::Context) -> Vec<SettingRule> {
     tools_page(&mut rules);
     file_handling_page(&mut rules);
     // Preferences › Type (#17392): the reference application's labels in its order (the field order of
-    // `prefs::TypePrefs`) inside Type Options, each with its hover text; PhotoCraft's own font menu rows after them,
+    // `prefs::TypePrefs`) inside Type Options, each with its hover text; MOGA Foto's own font menu rows after them,
     // and the display-only text engine note last.
     for (key, label, text) in TYPE_OPTIONS {
         tweak(&mut rules, &format!("type.{key}"), |r| r.label(label).help(text).group(TYPE_OPTIONS_GROUP));
@@ -712,7 +712,7 @@ pub(super) fn rules(ctx: &egui::Context) -> Vec<SettingRule> {
     for key in ["type.fontPreview", "type.favoriteFonts"] {
         tweak(&mut rules, key, |r| r.group("Font Menu"));
     }
-    // PhotoCraft's own spelling row (#8204), after the font menu rows.
+    // MOGA Foto's own spelling row (#8204), after the font menu rows.
     tweak(&mut rules, "type.checkSpellingAsYouType", |r| {
         r.label("Check Spelling as You Type").help("Underlines misspelled words while you edit a type layer, without changing the image").group("Spelling")
     });
@@ -892,7 +892,7 @@ fn plugins_page(rules: &mut BTreeMap<String, SettingRule>) {
 }
 
 /// Preferences › Workspace (#26014): the panel, tab and menu alignment settings in Options, the narrow options bar in More Options, as in
-/// the reference application, and PhotoCraft's own Remember workspace changes untitled below both. Groups show in the
+/// the reference application, and MOGA Foto's own Remember workspace changes untitled below both. Groups show in the
 /// order of their first row, so `prefs::Workspace` lists its fields in this order. Each renamed row keeps its old label
 /// as a search word: Search matches one run of text, and "Auto collapse icon panels" is not inside the new label.
 fn workspace_page(rules: &mut BTreeMap<String, SettingRule>) {
@@ -912,7 +912,7 @@ fn workspace_page(rules: &mut BTreeMap<String, SettingRule>) {
 }
 
 /// Preferences › Enhanced Controls (#25897): the Haptic Response box with its requirement line and check box, then
-/// PhotoCraft's own rows below it. The line's row carries the box's title as its label, which the window doesn't draw,
+/// MOGA Foto's own rows below it. The line's row carries the box's title as its label, which the window doesn't draw,
 /// so the search offers Haptic Response.
 fn enhanced_controls_page(rules: &mut BTreeMap<String, SettingRule>) {
     const HAPTIC_GROUP: &str = "Haptic Response";
@@ -962,7 +962,7 @@ fn tools_page(rules: &mut BTreeMap<String, SettingRule>) {
     // Preferences › Tools (#18997): the reference application's Options box with its labels, the rows in the field
     // order of `prefs::Tools` down the left column, and General's Zoom with Scroll Wheel, Animated Zoom and Zoom Resizes
     // Windows (#25918) above Zoom Clicked Point to Center in the right one. Show Transformation Values stands below
-    // the box, and PhotoCraft's own rows follow in a group of their own.
+    // the box, and MOGA Foto's own rows follow in a group of their own.
     for (key, label) in TOOLS_OPTIONS {
         tweak(rules, &format!("tools.{key}"), |r| r.label(label).group(TOOLS_OPTIONS_GROUP));
     }
@@ -983,7 +983,7 @@ fn tools_page(rules: &mut BTreeMap<String, SettingRule>) {
 }
 
 /// Preferences › File Handling's rows (#25903): the reference application's two boxes with its labels and dropdowns,
-/// the Recent File List row below them, and PhotoCraft's own rows in a group of their own.
+/// the Recent File List row below them, and MOGA Foto's own rows in a group of their own.
 fn file_handling_page(rules: &mut BTreeMap<String, SettingRule>) {
     const SAVING: &str = "File Saving Options";
     const COMPATIBILITY: &str = "File Compatibility";
@@ -1022,13 +1022,13 @@ fn file_handling_page(rules: &mut BTreeMap<String, SettingRule>) {
     }
 }
 
-/// The group of PhotoCraft's own File Handling rows, under the reference rows (#25903).
+/// The group of MOGA Foto's own File Handling rows, under the reference rows (#25903).
 const FILE_HANDLING_OWN_GROUP: &str = "More Options";
 
 /// The group of the Tools page's reference rows (#18997).
 const TOOLS_OPTIONS_GROUP: &str = "Options";
 
-/// The group of PhotoCraft's own Tools rows, under the reference rows (#18997).
+/// The group of MOGA Foto's own Tools rows, under the reference rows (#18997).
 const TOOLS_OWN_GROUP: &str = "More Options";
 
 /// The Tools page's Options box (#18997): key and the reference application's label, in the field order the rows show
@@ -1060,7 +1060,7 @@ fn performance_page(rules: &mut BTreeMap<String, SettingRule>) {
     const TOP: &str = "memory and graphics";
     const HISTORY: &str = "History & Cache";
     const OTHERS: &str = "more performance settings";
-    tweak(rules, "performance.memoryUsageMb", |r| r.label("Memory Usage: Let PhotoCraft Use, Available RAM and Ideal Range").untitled_group(TOP).custom_rows());
+    tweak(rules, "performance.memoryUsageMb", |r| r.label("Memory Usage: Let MOGA Foto Use, Available RAM and Ideal Range").untitled_group(TOP).custom_rows());
     let graphics = if cfg!(target_arch = "wasm32") {
         "Graphics Processor Settings: Use Graphics Processor"
     } else if prefs::is_hidden("performance.gpuAdapter") {
@@ -1100,7 +1100,7 @@ fn performance_page(rules: &mut BTreeMap<String, SettingRule>) {
     }
 }
 
-/// PhotoCraft's own Tools rows (#18997), in the group under the reference rows.
+/// MOGA Foto's own Tools rows (#18997), in the group under the reference rows.
 const TOOLS_OWN: [&str; 8] = [
     "showTooltips",
     "showHighlightOnRollover",
@@ -1121,7 +1121,7 @@ const TOOLS_HELP: [(&str, &str); 22] = [
     ("enableGestures", "Lets touch gestures on a touch screen or trackpad pan and zoom the document."),
     (
         "useWinTab",
-        "Reads the pen through the tablet driver's WinTab instead of Windows Ink; turn off Windows Ink in the tablet's utility first. Takes effect after PhotoCraft restarts.",
+        "Reads the pen through the tablet driver's WinTab instead of Windows Ink; turn off Windows Ink in the tablet's utility first. Takes effect after MOGA Foto restarts.",
     ),
     ("showTooltips", "Shows a short explanation when the pointer rests on a control."),
     ("useShiftKeyForToolSwitch", "Pressing a tool's shortcut again moves to the next tool of its group only while Shift is held."),
@@ -1151,7 +1151,7 @@ const TOOLS_HELP: [(&str, &str); 22] = [
 /// English hover text of the General rows the window draws, which the search's results panel shows under their labels
 /// (#25898).
 const GENERAL_HELP: [(&str, &str); 11] = [
-    ("colorPicker", "Which color picker opens when you click a color: the system's or PhotoCraft's own."),
+    ("colorPicker", "Which color picker opens when you click a color: the system's or MOGA Foto's own."),
     ("imageInterpolation", "How Image Size and transforms work out new pixels, unless you choose another way there."),
     ("autoShowHomeScreen", "Shows the Home screen whenever no document is open."),
     ("skipTransformWhenPlacing", "Places a file at once, without the transform box to size and turn it first."),
@@ -1160,8 +1160,8 @@ const GENERAL_HELP: [(&str, &str); 11] = [
     ("exportClipboard", "Copied pixels can be pasted into other apps too."),
     ("resizeImageDuringPlace", "Fits a placed image that is larger than the document to the document's size."),
     ("alwaysCreateSmartObjectsWhenPlacing", "Placed files become Smart Objects; off, they become pixel layers."),
-    ("createNewLayerWhenBrushing", "Painting on a Smart Object or type layer goes into a new layer above it; off, PhotoCraft asks to rasterize it."),
-    ("automaticallyCheckUpdates", "Looks for a newer release once each time PhotoCraft starts."),
+    ("createNewLayerWhenBrushing", "Painting on a Smart Object or type layer goes into a new layer above it; off, MOGA Foto asks to rasterize it."),
+    ("automaticallyCheckUpdates", "Looks for a newer release once each time MOGA Foto starts."),
 ];
 
 /// English hover text of the Workspace rows the window draws.
@@ -1208,7 +1208,7 @@ const INTERFACE_HELP: [(&str, &str); 16] = [
     ("simplifiedLayerMenus", "Shortens the Layers panel's menus for a pixel layer; off, they list every entry."),
     ("clipThumbnailsToLayerBounds", "Layer thumbnails frame the layer's own pixels instead of the whole canvas."),
     ("showBoundingBoxWhenDraggingLayer", "While dragging a layer with the Move tool, shows only its outline until you let go."),
-    ("systemTitleBar", "Uses the system's title bar and window buttons instead of PhotoCraft's own."),
+    ("systemTitleBar", "Uses the system's title bar and window buttons instead of MOGA Foto's own."),
     ("showFileNameInTitle", "Shows the active document's file name in the window title."),
     ("notificationAutoHide", "Notices in the corner of the window close by themselves unless the pointer rests on them."),
     ("notificationDurationSeconds", "How long a notice stays on screen before it closes by itself."),
@@ -1349,7 +1349,7 @@ pub(super) fn choice_label(v: &str) -> String {
         // General › Color Picker (#25920): the system's picker under the system's name on Windows (elsewhere not
         // measured, so it keeps "System"), and our own picker under ours.
         "system" if cfg!(target_os = "windows") => "Windows".into(),
-        "adobe" => "PhotoCraft".into(),
+        "adobe" => "MOGA Foto".into(),
         // General › HUD Color Picker (#25923).
         "hueStripSmall" => "Hue Strip (Small)".into(),
         "hueStripMedium" => "Hue Strip (Medium)".into(),

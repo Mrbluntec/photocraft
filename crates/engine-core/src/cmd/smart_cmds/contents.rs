@@ -266,7 +266,7 @@ pub(super) fn convert_to_embedded_layers(s: &mut Session, ids: &[LayerId]) -> Re
 const SHAPE_SLACK: f64 = 1e-3;
 
 /// The contents' box in source pixels: what the placement maps into the document, so the frame
-/// the art stands in. Contents PhotoCraft can't decode itself (a native AI, PDF or EPS vector
+/// the art stands in. Contents MOGA Foto can't decode itself (a native AI, PDF or EPS vector
 /// with no display preview, #11529) keep the frame their PSD placed layer recorded.
 ///
 /// This is also why the frame needs no extra state on the object: it is the placement of the current
@@ -497,11 +497,11 @@ pub(super) fn compose_fit(sm: &mut SmartObject, m: &Affine, rebase: Option<&Affi
 /// showed it in instead of being scaled by the two sizes' ratio and shifted off it (#10553).
 ///
 /// `None` when there is nothing to restate: no `SoLd` record, contents that can't be measured, or
-/// a stored size that already is the contents' pixel size (every file PhotoCraft writes), so the
+/// a stored size that already is the contents' pixel size (every file MOGA Foto writes), so the
 /// placement stays exactly as it was.
 pub(super) fn psd_units_fit(doc: &Document, sm: &SmartObject) -> Option<(Affine, [f64; 4])> {
     units_fit(sm, || {
-        // A native vector's preview frame is the exact (possibly fractional) size PhotoCraft stores;
+        // A native vector's preview frame is the exact (possibly fractional) size MOGA Foto stores;
         // its rounded display canvas must not stand in for it.
         preview_frame_box(doc, sm).or_else(|| source_box(doc, sm))
     })
@@ -820,7 +820,7 @@ fn parent_frame(doc: &Document, sm: &SmartObject, opened_size: photocraft_geom::
 }
 
 /// The file name and new bytes of an embedded PNG whose edited contents `child` a PNG still holds (#27006); `None` for
-/// any other contents, which are stored in PhotoCraft's own format so that nothing in them is lost.
+/// any other contents, which are stored in MOGA Foto's own format so that nothing in them is lost.
 fn png_contents(parent: &Document, contents_id: SmartContentsId, child: &Document) -> Option<(String, Vec<u8>)> {
     let first = *instances(parent, contents_id).first()?;
     let (name, bytes) = match &smart(parent, first).ok()?.source {

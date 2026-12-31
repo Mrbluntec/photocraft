@@ -1,5 +1,5 @@
 //! #27084: Alt-dragging the only layer in the Layers panel copies it, above or below by where it is released, and a
-//! copy of a Background goes above it. The drop place is craft-layers'; these drive it through PhotoCraft's Layers
+//! copy of a Background goes above it. The drop place is craft-layers'; these drive it through MOGA Foto's Layers
 //! panel, its drop rules and `layer.moveTo`.
 
 use egui::{Modifiers, Pos2};

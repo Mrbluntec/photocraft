@@ -198,7 +198,7 @@ pub fn invoke(app: &mut PhotocraftApp, ctx: &egui::Context, id: &str, params: &V
 /// its answer: OK and Escape only close it.
 fn open_nothing_to_migrate(app: &mut PhotocraftApp) -> Result<DialogId, String> {
     let prompt = StandardPrompt::custom(tl!("There are no presets to migrate from an earlier version."))
-        .title(tl!("PhotoCraft"))
+        .title(tl!("MOGA Foto"))
         .icon(IconId::new("info"))
         .button(PromptChoice::Proceed, tl!("OK"));
     crate::dialogs::alerts::open_prompt(app, prompt).map_err(|_| tl!("Another question is open.").to_owned())
@@ -978,7 +978,7 @@ mod find_replace_empty_tests {
 #[path = "grid_live_preview_tests.rs"]
 mod grid_live_preview_tests;
 
-/// The framework's page, under the title PhotoCraft gives it: History Log is History & Content Credentials, as the
+/// The framework's page, under the title MOGA Foto gives it: History Log is History & Content Credentials, as the
 /// page also holds the Content Credentials settings (#16838). Translated under the same `settingsPage.<id>` key.
 fn page_info(page: StandardPage) -> PageInfo {
     let mut info = page.info();

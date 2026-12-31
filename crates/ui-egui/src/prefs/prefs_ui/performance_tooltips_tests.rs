@@ -11,8 +11,8 @@ type H = Harness<'static, Box<PhotocraftApp>>;
 /// The page's controls by role and label, as the accessibility tree names them. GPU Backend is in the dialog of Advanced
 /// Settings….
 const CONTROLS: &[(Role, &str)] = &[
-    (Role::SpinButton, "Let PhotoCraft Use:"),
-    (Role::Slider, "Let PhotoCraft Use:"),
+    (Role::SpinButton, "Let MOGA Foto Use:"),
+    (Role::Slider, "Let MOGA Foto Use:"),
     (Role::Button, "Use Less Memory"),
     (Role::Button, "Use More Memory"),
     (Role::SpinButton, "History States:"),
@@ -96,7 +96,7 @@ fn every_performance_control_has_a_tooltip_and_no_caption_line() {
             seen.push(tip);
         }
     }
-    // One control the window draws from its rule and one PhotoCraft draws itself.
+    // One control the window draws from its rule and one MOGA Foto draws itself.
     for which in [(Role::ComboBox, "Cache Tile Size:"), (Role::Button, "Advanced Settings…")] {
         let (description, shown) = hover(&mut h, which);
         assert_eq!(shown.len(), 1, "{which:?} shows one tooltip: {shown:?}");

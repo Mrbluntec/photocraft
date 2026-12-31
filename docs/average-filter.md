@@ -18,7 +18,7 @@ save a PNG copy. Inspect the file's RGBA values, including invisible colours.
 An opaque control produces `(128,0,128,255)` throughout. Thus transparency is
 neither a weight in this colour average nor a channel to replace with its mean.
 
-PhotoCraft previously alpha-weighted the RGB mean and replaced alpha with its
+MOGA Foto previously alpha-weighted the RGB mean and replaced alpha with its
 mean. On the first case that predicts translucent red throughout, rather than
 purple pixels with their original transparency. The fix uses selection coverage
 for the existing mean and leaves each pixel's alpha alone. Selection mixing is
@@ -36,7 +36,7 @@ were not measured; they follow the same rule here.
 The engine tests construct their own pixels; no Photoshop binary, proprietary
 code, or reference image is included. They cover transparent and partially
 transparent pixels, selection boundaries, one history step, undo and redo at
-8/16/32-bit storage. The higher-depth tests establish PhotoCraft invariants;
+8/16/32-bit storage. The higher-depth tests establish MOGA Foto invariants;
 the external reference measurements of transparency above are RGB8 only; the
 CMYK and Lab measurements are 8-bit, without transparency or a selection.
 

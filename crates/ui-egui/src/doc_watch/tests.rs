@@ -128,7 +128,7 @@ fn unsaved_changes_ask_first_and_reload_reads_the_new_version() {
     testing::confirm(&mut app, id).unwrap();
     assert!(width(&app) > 16, "Reload reads the file again");
     assert!(!app.session.active().unwrap().is_dirty());
-    // Read by PhotoCraft: no question about that version afterwards.
+    // Read by MOGA Foto: no question about that version afterwards.
     frames(&mut app);
     assert!(asking(&app).is_none());
 }
@@ -291,7 +291,7 @@ fn a_document_automation_opened_asks_and_ignores_the_same_bytes() {
     assert_eq!(width(&app), 40, "Reload reads through the authority");
 }
 
-// After PhotoCraft saves a document automation opened, the saved bytes are what the same bytes
+// After MOGA Foto saves a document automation opened, the saved bytes are what the same bytes
 // again are compared with (here the save's bookkeeping is run as a save runs it).
 #[test]
 fn the_same_bytes_after_a_save_of_a_document_automation_opened_are_not_a_change() {
@@ -344,7 +344,7 @@ fn a_document_automation_opened_and_saved_under_another_spelling_is_still_watche
     assert_eq!(width(&app), 40);
 }
 
-// Another app writes the file between PhotoCraft's save and the read that takes the saved bytes:
+// Another app writes the file between MOGA Foto's save and the read that takes the saved bytes:
 // that version is a change, not the document's own.
 #[test]
 fn a_version_written_right_after_a_save_of_a_document_automation_opened_is_a_change() {

@@ -1,4 +1,4 @@
-//! #25954: every row the window draws on Preferences › Interface has a one-line hover tip in PhotoCraft's own words,
+//! #25954: every row the window draws on Preferences › Interface has a one-line hover tip in MOGA Foto's own words,
 //! from the same rule help as the Tools page.
 
 use craft::ui::patterns::preferences::{PreferencesModel, RowKind, SettingsDocument};

@@ -339,7 +339,7 @@ pub fn open_bytes_as_with_options(
 const OPEN_AS_EXTRA: &[&str] =
     &["raw", "pdn", "ora", "xcf", "xcf.gz", "xcfgz", "kra", "krz", "psd", "psb", "psdt", "pcraft", "svg", "svgz", "pdf", "ai", "eps"];
 
-/// Whether `ext` (the `as` value of Open As) names a format PhotoCraft reads.
+/// Whether `ext` (the `as` value of Open As) names a format MOGA Foto reads.
 pub(crate) fn is_open_as_format(ext: &str) -> bool {
     let ext = ext.trim_start_matches('.').to_ascii_lowercase();
     let ext = ext.as_str();
@@ -430,7 +430,7 @@ pub(super) fn open_as(s: &mut Session, p: &Value) -> Result<Value> {
     if let Some(ext) = as_ext
         && !is_open_as_format(ext)
     {
-        return Err(EngineError::BadParams { cmd: "file.openAs".into(), msg: format!("\"as\" names no format PhotoCraft reads: {ext:?}") });
+        return Err(EngineError::BadParams { cmd: "file.openAs".into(), msg: format!("\"as\" names no format MOGA Foto reads: {ext:?}") });
     }
     let raw_layout = raw_layout_param(p)?;
     let bytes = read_file(&path)?;

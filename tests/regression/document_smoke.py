@@ -62,12 +62,12 @@ def desktop(executable, work, documents, log_path, *, crash_on_exit=False):
                     control.authenticate(token, "photocraft-control-v1")
                     yield control
                     if crash_on_exit:
-                        require(process.poll() is None, "PhotoCraft exited before the simulated crash")
+                        require(process.poll() is None, "MOGA Foto exited before the simulated crash")
                         process.kill()
-                        require(process.wait(timeout=8) == -signal.SIGKILL, "PhotoCraft was not force-stopped")
+                        require(process.wait(timeout=8) == -signal.SIGKILL, "MOGA Foto was not force-stopped")
                     else:
                         control.call("app.quit")
-                        require(process.wait(timeout=8) == 0, "PhotoCraft did not exit cleanly")
+                        require(process.wait(timeout=8) == 0, "MOGA Foto did not exit cleanly")
             finally:
                 if process.poll() is None:
                     process.terminate()
@@ -161,7 +161,7 @@ def stdio_session(executable, work, documents, log_path, *args):
                 with client.makefile("rwb") as stream:
                     yield stream
                 client.shutdown(socket.SHUT_WR)
-                require(process.wait(timeout=5) == 0, f"PhotoCraft {args[0]} did not exit cleanly after EOF")
+                require(process.wait(timeout=5) == 0, f"MOGA Foto {args[0]} did not exit cleanly after EOF")
             finally:
                 if process.poll() is None:
                     process.kill()
@@ -223,7 +223,7 @@ def exercise(executable, fixture, work, evidence, verdict):
 
 
 def interrupted(_signal, _frame):
-    raise InterruptedError("PhotoCraft document smoke was interrupted")
+    raise InterruptedError("MOGA Foto document smoke was interrupted")
 
 
 def main(work, scenario=exercise, *, executable_name=None):

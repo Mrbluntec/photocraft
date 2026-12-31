@@ -48,7 +48,7 @@ with tempfile.TemporaryDirectory(prefix="photocraft-package-docs-") as temporary
         else:
             shutil.copy2(source, destination)
 
-    binary = "#!/usr/bin/env bash\nprintf 'PhotoCraft packaging fixture\\n'\n"
+    binary = "#!/usr/bin/env bash\nprintf 'MOGA Foto packaging fixture\\n'\n"
     target = fixture / "target"
     for name in ("photocraft", "photocraft-cli"):
         path = target / "release" / name
@@ -97,7 +97,7 @@ verify_appimagetool_override() { return 1; }
     package = ["bash", "packaging/linux/package.sh", "--skip-build", "--formats"]
     run([*package, "tar appimage"], fixture, env)
     assert_docs(target / "linux-package/root/usr/share/doc/photocraft")
-    assert_docs(target / "linux-package/PhotoCraft.AppDir/usr/share/doc/photocraft")
+    assert_docs(target / "linux-package/MOGA Foto.AppDir/usr/share/doc/photocraft")
     archives = list((temp / "dist").glob("*.tar.gz"))
     assert len(archives) == 1, f"expected one tarball, found {archives}"
     unpacked = temp / "unpacked"
@@ -114,7 +114,7 @@ verify_appimagetool_override() { return 1; }
     env.pop("PHOTOCRAFT_CONFIG_DIR", None)
     env["XDG_DATA_HOME"] = str(temp / "nightly settings")
     run([*package, "appimage"], fixture, dict(env, PHOTOCRAFT_BUILD_CHANNEL="nightly-v1"))
-    launcher = target / "linux-package/PhotoCraft.AppDir/AppRun"
+    launcher = target / "linux-package/MOGA Foto.AppDir/AppRun"
     sibling = launcher.parent / "usr/bin/photocraft"
     assert sibling.is_symlink() and sibling.resolve() == launcher.resolve(), sibling
     assert sibling.with_name("photocraft-nightly-bin").read_text() == binary
@@ -137,13 +137,13 @@ for index, arg in enumerate(args[:-1]):
     if arg == "-p":
         path = Path("target/release") / args[index + 1]
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("#!/usr/bin/env bash\\nprintf 'PhotoCraft packaging fixture\\\\n'\\n")
+        path.write_text("#!/usr/bin/env bash\\nprintf 'MOGA Foto packaging fixture\\\\n'\\n")
         path.chmod(0o755)
 ''')
     cargo.chmod(0o755)
     env["PATH"] = str(tools) + os.pathsep + env["PATH"]
     for suffix, directory in ((".yml", fixture), (".bundle.yml", bundle)):
-        manifest = yaml.safe_load((root / f"packaging/linux/flatpak/ai.storyteller.photocraft{suffix}").read_text())
+        manifest = yaml.safe_load((root / f"packaging/linux/flatpak/ec.moga.foto{suffix}").read_text())
         app = temp / ("flatpak-source" if suffix == ".yml" else "flatpak-bundle")
         # Other modules, such as cups-client, build their own sources; only photocraft is checked here.
         module = next(m for m in manifest["modules"] if isinstance(m, dict) and m.get("name") == "photocraft")
@@ -158,7 +158,7 @@ for index, arg in enumerate(args[:-1]):
         print(f"PASS: Flatpak {suffix} build commands install the CLI and both protocol documents")
 
     # Nightly mode (PHOTOCRAFT_BUILD_CHANNEL=nightly-v1) must namespace AppImage desktop/icon IDs
-    # to ai.storyteller.photocraft.nightly-v1 (matching LaunchIdentity::NightlyV1) and route launches
+    # to ec.moga.foto.nightly-v1 (matching LaunchIdentity::NightlyV1) and route launches
     # through the --launch-profile nightly-v1 bootstrap while preserving protocol documents.
     nightly_dist = temp / "dist-nightly"
     arg_dump_binary = (
@@ -177,10 +177,10 @@ for index, arg in enumerate(args[:-1]):
         "PHOTOCRAFT_VERSION": "0.24.0-nightly.20260101.1.1.gaaaaaaaaaaaa",
     }
     run(["bash", "packaging/linux/package.sh", "--skip-build", "--formats", "tar appimage"], fixture, nightly_env)
-    nightly_appdir = target / "linux-package/PhotoCraft.AppDir"
-    assert (nightly_appdir / "ai.storyteller.photocraft.nightly-v1.desktop").is_file()
-    assert not (nightly_appdir / "ai.storyteller.photocraft.desktop").exists()
-    assert "StartupWMClass=ai.storyteller.photocraft.nightly-v1\n" in (nightly_appdir / "ai.storyteller.photocraft.nightly-v1.desktop").read_text()
+    nightly_appdir = target / "linux-package/MOGA Foto.AppDir"
+    assert (nightly_appdir / "ec.moga.foto.nightly-v1.desktop").is_file()
+    assert not (nightly_appdir / "ec.moga.foto.desktop").exists()
+    assert "StartupWMClass=ec.moga.foto.nightly-v1\n" in (nightly_appdir / "ec.moga.foto.nightly-v1.desktop").read_text()
     launch_out = subprocess.run(
         [str(nightly_appdir / "AppRun"), "sample.psd"],
         env={**nightly_env, "HOME": str(temp), "XDG_DATA_HOME": str(temp / "xdg-data"), "PHOTOCRAFT_NO_DESKTOP_INTEGRATION": "1"},
@@ -188,19 +188,19 @@ for index, arg in enumerate(args[:-1]):
     ).stdout.splitlines()
     assert launch_out == ["--launch-profile", "nightly-v1", "--profile-root", str(temp / "xdg-data/photocraft-nightly"), "--", "sample.psd"], launch_out
     assert_docs(nightly_appdir / "usr/share/doc/photocraft")
-    print("PASS: Nightly package.sh namespaces AppImage to ai.storyteller.photocraft.nightly-v1 and bootstraps nightly-v1 profile")
+    print("PASS: Nightly package.sh namespaces AppImage to ec.moga.foto.nightly-v1 and bootstraps nightly-v1 profile")
     # Inspect the real native package staging without invoking the packager.
     nfpm = tools / "nfpm"
     nfpm.write_text("#!/bin/sh\nexit 0\n")
     nfpm.chmod(0o755)
     run(["bash", "packaging/linux/package.sh", "--skip-build", "--formats", "deb"], fixture, nightly_env)
     native = target / "linux-package/nfpm-root/usr"
-    desktop = native / "share/applications/ai.storyteller.photocraft.nightly-v1.desktop"
+    desktop = native / "share/applications/ec.moga.foto.nightly-v1.desktop"
     entry = desktop.read_text().splitlines()
     assert "Exec=photocraft-nightly %F" in entry, entry
     assert "TryExec=photocraft-nightly" in entry, entry
-    assert "StartupWMClass=ai.storyteller.photocraft.nightly-v1" in entry, entry
-    assert not (native / "share/applications/ai.storyteller.photocraft.desktop").exists()
+    assert "StartupWMClass=ec.moga.foto.nightly-v1" in entry, entry
+    assert not (native / "share/applications/ec.moga.foto.desktop").exists()
     assert (native / "bin/photocraft-nightly").is_file()
     print("PASS: Nightly native package desktop launches the isolated nightly executable")
 PY

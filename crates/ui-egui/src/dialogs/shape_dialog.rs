@@ -48,7 +48,7 @@ pub(crate) fn open(app: &mut PhotocraftApp, kind: ShapeKind, at: Point) -> Optio
     }
     // Create Ellipse's size alerts carry the dialog's own title, "Create Ellipse", as the reference's do (#13230, #33982).
     // The other kinds' alerts weren't measured and keep the app's name.
-    let dialog = if kind == ShapeKind::Ellipse { dialog } else { dialog.alert_title(tl!("PhotoCraft")) };
+    let dialog = if kind == ShapeKind::Ellipse { dialog } else { dialog.alert_title(tl!("MOGA Foto")) };
     Some(app.framework.dialogs.open(dialog))
 }
 

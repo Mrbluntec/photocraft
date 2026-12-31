@@ -1,5 +1,5 @@
 //! #27006: saving the edited contents of an embedded PNG keeps them a PNG, so Export Contents gives one. Contents a PNG
-//! can't hold and every other source are stored in PhotoCraft's own format.
+//! can't hold and every other source are stored in MOGA Foto's own format.
 
 use std::sync::Arc;
 

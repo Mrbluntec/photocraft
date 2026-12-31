@@ -54,7 +54,7 @@ fn every_tool_has_its_own_preset_key() {
     }
 }
 
-/// The file layout is `craft_psd::tbr`'s; this checks what PhotoCraft puts in it.
+/// The file layout is `craft_psd::tbr`'s; this checks what MOGA Foto puts in it.
 #[test]
 fn a_saved_preset_holds_the_tools_their_letters_and_the_default_toggles() {
     let preset = tbr::read(&save(&mut crate::session())).unwrap();

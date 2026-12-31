@@ -1,6 +1,6 @@
 //! Toolbar presets (`.tbr`, Edit › Toolbar › Save Preset… / Load Preset…): the toolbar's layout and
 //! tool letters as a preset that the reference application reads and writes too (#14624). The file
-//! format itself is `craft_psd::tbr`; this module maps its tool keys and shortcuts to PhotoCraft's.
+//! format itself is `craft_psd::tbr`; this module maps its tool keys and shortcuts to MOGA Foto's.
 
 use craft_psd::tbr::{self, Shortcut, Tool, ToolbarPreset};
 
@@ -162,7 +162,7 @@ pub(super) fn write(prefs: &Preferences) -> Result<Vec<u8>, String> {
 }
 
 /// Read a preset. A file `craft_psd::tbr` refuses is refused; inside the lists, tools that aren't
-/// PhotoCraft's are skipped and a tool listed twice keeps its first place.
+/// MOGA Foto's are skipped and a tool listed twice keeps its first place.
 pub(super) fn read(bytes: &[u8]) -> Result<Preset, String> {
     let file = tbr::read(bytes).map_err(|e| format!("could not read the toolbar preset: {e}"))?;
     let mut preset = Preset {

@@ -39,7 +39,7 @@ fn rig(region: &str) -> (Fixture, App, DialogId) {
     let shown = Rc::clone(&app);
     let (i18n, _) = I18n::new(&[], &["en"]);
     i18n.set_region(&Region::from_tag(region), Digits::Latin);
-    let host = Host::builder(AppInfo { id: "photocraft-paragraph-size-test", name: "PhotoCraft", version: "0" }).i18n(Arc::new(i18n)).build();
+    let host = Host::builder(AppInfo { id: "photocraft-paragraph-size-test", name: "MOGA Foto", version: "0" }).i18n(Arc::new(i18n)).build();
     let mut f = Fixture::new(move |ui| {
         crate::i18n::with_language(crate::i18n::Lang::EN, || crate::dialogs::run(&mut shown.borrow_mut(), ui));
     });

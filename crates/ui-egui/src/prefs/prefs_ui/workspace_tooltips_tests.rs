@@ -61,7 +61,7 @@ fn every_workspace_checkbox_has_its_own_tooltip_respecting_the_preference() {
         .filter_map(|node| Some((node.accesskit_node().label()?, plain(&node.accesskit_node().description().unwrap_or_default()).to_string())))
         .collect();
     assert!(controls.len() >= 6, "the Workspace checkboxes: {controls:?}");
-    assert!(controls.iter().any(|(label, _)| label.eq_ignore_ascii_case("Remember workspace changes")), "the PhotoCraft setting is present");
+    assert!(controls.iter().any(|(label, _)| label.eq_ignore_ascii_case("Remember workspace changes")), "the MOGA Foto setting is present");
     for (at, (label, tip)) in controls.iter().enumerate() {
         assert!(!tip.is_empty(), "{label} has an explanation");
         assert!(!controls[..at].iter().any(|(_, other)| other == tip), "{label} has its own explanation");

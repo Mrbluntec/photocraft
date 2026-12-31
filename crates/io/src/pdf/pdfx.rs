@@ -192,7 +192,7 @@ fn xmp_packet(x: &XPage, producer: &str) -> String {
         &format!("   <xmp:CreateDate>{date}</xmp:CreateDate>"),
         &format!("   <xmp:ModifyDate>{date}</xmp:ModifyDate>"),
         &format!("   <xmp:MetadataDate>{date}</xmp:MetadataDate>"),
-        "   <xmp:CreatorTool>PhotoCraft</xmp:CreatorTool>",
+        "   <xmp:CreatorTool>MOGA Foto</xmp:CreatorTool>",
         &format!("   <pdf:Producer>{producer}</pdf:Producer>"),
         "   <pdf:Trapped>False</pdf:Trapped>",
         &format!("   <xmpMM:DocumentID>{doc_id}</xmpMM:DocumentID>"),
@@ -233,7 +233,7 @@ fn write_pdf_x(img: &PrintImage, (pw, ph): (f64, f64), x: &XPage) -> Vec<u8> {
     // dictionary, then the image's ICC profile (optional) and the XMP metadata (PDF/X-4).
     let icc_obj = 8;
     let xmp_obj = if icc.is_some() { 9 } else { 8 };
-    let producer = format!("PhotoCraft {}", env!("CARGO_PKG_VERSION"));
+    let producer = format!("MOGA Foto {}", env!("CARGO_PKG_VERSION"));
     let metadata = if x.standard == PdfXStandard::X4 { format!(" /Metadata {xmp_obj} 0 R") } else { String::new() };
     obj(
                 &mut out,
@@ -283,7 +283,7 @@ fn write_pdf_x(img: &PrintImage, (pw, ph): (f64, f64), x: &XPage) -> Vec<u8> {
     obj(
         &mut out,
         format!(
-            "<< /Title {} /Creator (PhotoCraft) /Producer {} /CreationDate {date} /ModDate {date} /Trapped /False /GTS_PDFXVersion {}{conformance} >>",
+            "<< /Title {} /Creator (MOGA Foto) /Producer {} /CreationDate {date} /ModDate {date} /Trapped /False /GTS_PDFXVersion {}{conformance} >>",
             pdf_text(x.title),
             pdf_string(&producer),
             pdf_string(x.standard.version_key()),

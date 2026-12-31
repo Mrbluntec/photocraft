@@ -8,9 +8,9 @@
 //! Text Orientation runs Type › Orientation on the selected layers. Standard Vertical Roman Alignment is checked while
 //! vertical type's roman text stands upright, one character per em, as new vertical text does (#9470); unchecking it
 //! turns the text 90° along the column (#16375, #26783). It is greyed for horizontal
-//! type, whose own setting its check shows. The rows PhotoCraft has no command for yet are greyed, Fractional Widths with a check
+//! type, whose own setting its check shows. The rows MOGA Foto has no command for yet are greyed, Fractional Widths with a check
 //! that follows the selected type layers' setting (#29630). Character Alignment and Middle Eastern Features are greyed submenu
-//! rows: they show their submenu arrow, as the reference does, and open nothing, as PhotoCraft has no command for
+//! rows: they show their submenu arrow, as the reference does, and open nothing, as MOGA Foto has no command for
 //! their entries yet.
 
 use craft::text::ui::character::{BaselinePosition, Caps};
@@ -113,7 +113,7 @@ const JAPANESE: [(C, &str); 3] = [
 /// The character toggles, in menu order.
 const TOGGLES: [C; 8] = [C::FauxBold, C::FauxItalic, C::AllCaps, C::SmallCaps, C::Superscript, C::Subscript, C::Underline, C::Strikethrough];
 
-/// The command rows PhotoCraft has no command for yet: greyed, Fractional Widths with its check.
+/// The command rows MOGA Foto has no command for yet: greyed, Fractional Widths with its check.
 const GREYED: [C; 4] = [C::TateChuYoko, C::FractionalWidths, C::SystemLayout, C::NoBreak];
 
 /// The Type › OpenType command the OpenType row `command` mirrors.
@@ -128,7 +128,7 @@ fn opentype_id(command: C) -> Option<&'static str> {
 /// The rows of the Character panel menu, before the dock's own rows.
 pub(crate) fn panel_rows(_app: &PhotocraftApp) -> Vec<PanelRow> {
     let command = |c: C| PanelRow::Command(CommandRef::from(c));
-    // A submenu PhotoCraft has no entries for yet: greyed, with its arrow, opening nothing. Its key names it in Edit ›
+    // A submenu MOGA Foto has no entries for yet: greyed, with its arrow, opening nothing. Its key names it in Edit ›
     // Menus (`panel_item_id`), as the command row it was before, so a saved hidden setting still applies. A saved colour
     // is stored but not drawn: the pinned craft-libs gives submenu rows no tint.
     let greyed_submenu = |key: &str, label: &str| PanelRow::keyed(key.to_string(), PanelRow::SubmenuEnabled(label.to_string().into(), false, Vec::new()));

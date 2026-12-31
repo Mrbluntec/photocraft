@@ -1,7 +1,7 @@
 //! #16838 (first part): Preferences › History & Content Credentials keeps the Content Credentials (Beta): Document
 //! Settings group's values, and each document carries a Content Credentials flag. With "new and saved documents" a new
 //! document starts with it on. `.pcraft` keeps the flag, and a save of a document that has it on says the credentials
-//! could not be attached, since PhotoCraft can't write them yet (#1050).
+//! could not be attached, since MOGA Foto can't write them yet (#1050).
 
 use serde_json::{Value, json};
 

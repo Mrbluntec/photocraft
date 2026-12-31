@@ -1,4 +1,4 @@
-//! Help › Performance Report…: times PhotoCraft on the user's own computer and gives them a file to
+//! Help › Performance Report…: times MOGA Foto on the user's own computer and gives them a file to
 //! share.
 //!
 //! A run has two parts. The engine's workloads (`photocraft_engine::perf_report`) run on a worker
@@ -351,7 +351,7 @@ pub(crate) fn invoke(app: &mut PhotocraftApp, params: &Value) -> Result<Value, S
         return Ok(json!({"running": true}));
     }
     let prompt = StandardPrompt::custom(
-        tl!("PhotoCraft times a fixed set of operations on a test picture, first in the background and then in this window. This usually takes less than a minute, on a slow computer up to about three. Please leave the mouse and keyboard alone until it is done; Esc stops it.").to_owned(),
+        tl!("MOGA Foto times a fixed set of operations on a test picture, first in the background and then in this window. This usually takes less than a minute, on a slow computer up to about three. Please leave the mouse and keyboard alone until it is done; Esc stops it.").to_owned(),
     )
     .title(tl!("Performance Report").to_owned())
     .paragraph(tl!("The report holds the measured times, your processor, memory, graphics card and system version, the settings you changed, your plug-ins, and the size and layer count of open documents.").to_owned())

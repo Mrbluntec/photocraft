@@ -7,7 +7,7 @@ use super::{
 
 // ---------- the filters we model ----------
 
-/// Photoshop filter → PhotoCraft command, keyed by the `Fltr` class (and `filterID`).
+/// Photoshop filter → MOGA Foto command, keyed by the `Fltr` class (and `filterID`).
 pub(super) struct Known {
     pub(super) class: &'static str,
     pub(super) filter_id: i32,
@@ -110,7 +110,7 @@ pub(super) const NO_OPTIONS: [&str; 12] = ["Blr ", "BlrM", "Avrg", "Dspc", "FndE
 // Dust & Scratches (filterID DstS): DstS { Rds  long, Thsh long }
 // ```
 //
-// PhotoCraft's Smart Sharpen removes a Gaussian blur, non-legacy: Lens Blur, Motion Blur, legacy
+// MOGA Foto's Smart Sharpen removes a Gaussian blur, non-legacy: Lens Blur, Motion Blur, legacy
 // mode, Shadow/Highlight settings or any other key keep the whole entry verbatim. `presetKind`
 // only names the dialog's preset: it is accepted on open but not kept (the engine takes no such
 // parameter) and not written (Photoshop leaves it out of entries with explicit values).
@@ -127,7 +127,7 @@ fn unit_in(d: &Descriptor, key: &str, u: &[u8; 4], lo: f64, hi: f64) -> Option<f
     }
 }
 
-/// `filter.sharpen.smartSharpen` params; `None` for a setting PhotoCraft doesn't render.
+/// `filter.sharpen.smartSharpen` params; `None` for a setting MOGA Foto doesn't render.
 fn smart_sharpen_params(f: &Descriptor) -> Option<J> {
     if f.items.iter().any(|(k, _)| !SMART_SHARPEN_KEYS.iter().any(|x| k.is(x))) {
         return None;
@@ -149,7 +149,7 @@ fn smart_sharpen_params(f: &Descriptor) -> Option<J> {
     Some(J::Object(out))
 }
 
-/// Photoshop enum codes ↔ PhotoCraft parameter values, per filter setting.
+/// Photoshop enum codes ↔ MOGA Foto parameter values, per filter setting.
 pub(super) const RIPPLE_SIZE: [(&[u8; 4], &str); 3] = [(b"Sml ", "small"), (b"Mdm ", "medium"), (b"Lrg ", "large")];
 
 pub(super) const SPHERIZE_MODE: [(&[u8; 4], &str); 3] = [(b"Nrml", "normal"), (b"HrzO", "horizontalOnly"), (b"VrtO", "verticalOnly")];
@@ -162,7 +162,7 @@ pub(super) const WAVE_TYPE: [(&[u8; 4], &str); 3] = [(b"WvSn", "sine"), (b"WvTr"
 
 pub(super) const UNDEFINED_AREAS: [(&[u8; 4], &str); 2] = [(b"WrpA", "wrap"), (b"RptE", "repeat")];
 
-/// The PSD filter record that PhotoCraft's `command` is written as, if it has one.
+/// The PSD filter record that MOGA Foto's `command` is written as, if it has one.
 pub(super) fn known_by_command(command: &str) -> Option<&'static Known> {
     KNOWN.iter().find(|k| k.command == command)
 }
@@ -307,7 +307,7 @@ pub(super) fn adjustment_list(d: &Descriptor) -> Option<Vec<&Descriptor>> {
 /// The flags a Levels entry carries in place of values when it was saved with Auto (#28028).
 const AUTO_FLAGS: [&str; 6] = ["auto", "autoContrast", "autoNeutrals", "autoBlackWhite", "autoMachineLearning", "autoFaces"];
 
-/// The flags that alone stand for an algorithm PhotoCraft has, and the command that runs it.
+/// The flags that alone stand for an algorithm MOGA Foto has, and the command that runs it.
 pub(super) const AUTO_COMMANDS: [(&str, &str); 2] = [("auto", "image.autoTone"), ("autoContrast", "image.autoContrast")];
 
 /// The Auto flags that are on in a Levels entry holding no values of its own; values beside a flag are its result.
@@ -319,8 +319,8 @@ fn auto_flags(entry: &Descriptor) -> Vec<&'static str> {
 }
 
 /// A Levels filter's command and parameters. `None`, which keeps the filter as the file has it, for Auto settings
-/// PhotoCraft can't compute: read as values they would be a Levels that changes nothing. So does a key beside the flags
-/// that PhotoCraft doesn't know, which the Auto command has no place for.
+/// MOGA Foto can't compute: read as values they would be a Levels that changes nothing. So does a key beside the flags
+/// that MOGA Foto doesn't know, which the Auto command has no place for.
 fn levels_filter(f: &Descriptor) -> Option<(&'static str, J)> {
     let entries = adjustment_list(f)?;
     if entries.iter().all(|entry| auto_flags(entry).is_empty()) {
@@ -530,7 +530,7 @@ fn distort_filter_params(class: &str, f: &Descriptor) -> Option<J> {
             json!({"amount": int(f, "Amnt")?, "ridges": int(f, "NmbR")?, "style": enum_name(f, "ZZTy", "ZZTy", &ZIGZAG_STYLE)?})
         }
         ("Wave", Some(f)) if exact_keys(f, &WAVE_KEYS) => {
-            // PhotoCraft's Wave has no Scale: a scaled wave stays verbatim rather than lose it. The
+            // MOGA Foto's Wave has no Scale: a scaled wave stays verbatim rather than lose it. The
             // same for more generators than the renderer models, which would draw fewer than
             // Photoshop did (and than the file asks for, once its cached pixels are re-rendered).
             let generators = int(f, "NmbG")?;

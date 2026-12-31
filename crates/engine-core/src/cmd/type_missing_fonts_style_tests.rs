@@ -2,7 +2,7 @@
 
 use serde_json::json;
 
-const MISSING: &str = "PhotoCraft Regression Missing Family";
+const MISSING: &str = "MOGA Foto Regression Missing Family";
 
 #[test]
 fn both_missing_font_commands_use_the_replacements_regular_face() {

@@ -1,8 +1,8 @@
 //! Release and source Flatpaks must allow release checks and host update helpers, and find a cursor
 //! theme.
 const MANIFESTS: [&str; 2] = [
-    include_str!("../../../../packaging/linux/flatpak/ai.storyteller.photocraft.bundle.yml"),
-    include_str!("../../../../packaging/linux/flatpak/ai.storyteller.photocraft.yml"),
+    include_str!("../../../../packaging/linux/flatpak/ec.moga.foto.bundle.yml"),
+    include_str!("../../../../packaging/linux/flatpak/ec.moga.foto.yml"),
 ];
 
 fn finish_args(manifest: &str) -> Vec<&str> {

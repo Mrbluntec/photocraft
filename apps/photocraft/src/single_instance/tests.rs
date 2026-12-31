@@ -265,7 +265,7 @@ fn shutdown_removes_the_instance_file_but_not_the_next_ones() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
-/// #29434: a reset must not run beside a PhotoCraft that holds the settings, also from a launch
+/// #29434: a reset must not run beside a MOGA Foto that holds the settings, also from a launch
 /// that keeps its own process, and no launch may become the primary during the question.
 #[test]
 fn a_process_of_its_own_locks_only_while_no_instance_runs() {
@@ -542,8 +542,8 @@ fn a_crashed_primary_s_socket_file_does_not_block_the_next_one() {
 #[test]
 fn the_socket_transport_needs_a_flatpak_id_and_a_runtime_directory() {
     use std::ffi::OsStr;
-    let (id, run) = (OsStr::new("ai.storyteller.photocraft"), OsStr::new("/run/user/1000"));
-    assert_eq!(sandbox_socket(Some(id), Some(run)), Some(PathBuf::from("/run/user/1000/app/ai.storyteller.photocraft/instance.sock")));
+    let (id, run) = (OsStr::new("ec.moga.foto"), OsStr::new("/run/user/1000"));
+    assert_eq!(sandbox_socket(Some(id), Some(run)), Some(PathBuf::from("/run/user/1000/app/ec.moga.foto/instance.sock")));
     assert_eq!(sandbox_socket(None, Some(run)), None);
     assert_eq!(sandbox_socket(Some(id), None), None);
     assert_eq!(sandbox_socket(Some(OsStr::new("")), Some(run)), None);

@@ -127,7 +127,7 @@ impl PhotocraftApp {
         monitor_status::poll_frame(self, ctx, frame);
         // Control requests and persisted preferences can change the language in this frame.
         crate::theme::sync_language(ctx, &self.session.prefs().interface.language);
-        // The runtime's close path, which asks PhotoCraft when the window was asked to close.
+        // The runtime's close path, which asks MOGA Foto when the window was asked to close.
         craft::ui::shell::embed::logic(ctx, || discard_ui::close_decision(self));
         // A component refused its input (a zoom field turning a Tab or Alt away, a dialog field):
         // the alert plays once per frame, whatever the number of refusals.

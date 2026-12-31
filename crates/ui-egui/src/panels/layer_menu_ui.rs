@@ -137,7 +137,7 @@ pub(crate) fn simplified_entries(on: bool, doc: &photocraft_doc::Document, id: p
     } else {
         (tl!("Merge Down"), "layer.mergeDown")
     };
-    // The reference leads with Layer Cleanup, which PhotoCraft has no command for.
+    // The reference leads with Layer Cleanup, which MOGA Foto has no command for.
     Some(vec![
         Some((tl!("New Layer…"), "layer.new.layer")),
         Some((tl!("New Group…"), "layer.new.group")),
@@ -200,7 +200,7 @@ fn group_entries(l: &Layer) -> Vec<Entry> {
     let empty = l.children().is_none_or(<[Layer]>::is_empty);
     let locked = l.locks.all;
     let hidden = !l.visible;
-    // Layer Cleanup is greyed on every group the reference was measured with; PhotoCraft has no such command.
+    // Layer Cleanup is greyed on every group the reference was measured with; MOGA Foto has no such command.
     let mut v: Vec<Entry> = vec![Some((tl!("Layer Cleanup"), LAYER_CLEANUP)), None];
     v.push(Some((tl!("New Layer…"), "layer.new.layer")));
     v.push(Some((tl!("New Group…"), "layer.new.group")));
@@ -255,7 +255,7 @@ fn group_entries(l: &Layer) -> Vec<Entry> {
         v.push(Some((tl!("Clear Layer Style"), "layer.layerStyle.clear")));
         v.push(None);
     }
-    // The reference's Copy SVG follows; PhotoCraft has no Copy SVG command yet.
+    // The reference's Copy SVG follows; MOGA Foto has no Copy SVG command yet.
     if group_copyable(l) {
         v.push(Some((tl!("Copy CSS"), "layer.copyCSS")));
     }

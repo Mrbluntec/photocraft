@@ -66,7 +66,7 @@ fn assert_gui_unavailable(result: &CallToolResult, tool: &str) {
     let message = text(result);
     assert!(message.contains(tool) && message.contains("running headless"), "{message}");
     assert!(message.contains("Save any headless work you want to keep before restarting"), "{message}");
-    assert!(message.contains("Open PhotoCraft with agent connections allowed") && message.contains("restart this MCP session"), "{message}");
+    assert!(message.contains("Open MOGA Foto with agent connections allowed") && message.contains("restart this MCP session"), "{message}");
     assert!(!message.contains("--control") && !message.contains("--bridge"), "{message}");
 }
 
@@ -120,7 +120,7 @@ fn fake_app(dir: &Path, name: &'static str) -> FakeApp {
     let port = listener.local_addr().unwrap().port();
     let token_file = dir.join(agents::TOKEN_FILE);
     let token = photocraft_automation::security::replace_token_file(&token_file).unwrap();
-    agents::write_connection(dir, &Connection::new(port, token_file, "PhotoCraft test")).unwrap();
+    agents::write_connection(dir, &Connection::new(port, token_file, "MOGA Foto test")).unwrap();
     let stop = Arc::new(std::sync::atomic::AtomicBool::new(false));
     let stopped = stop.clone();
     let dir = dir.to_path_buf();
@@ -209,7 +209,7 @@ fn shown(p: &Path) -> Value {
 #[tokio::test(flavor = "multi_thread")]
 async fn agent_folders_names_the_default_agent_folder_of_a_headless_session() {
     let dir = settings_dir("folders-headless");
-    let default = dir.join("Agents").join("PhotoCraft");
+    let default = dir.join("Agents").join("MOGA Foto");
     prefs(&dir, json!({"connectAgents": true, "whenAppClosed": "headless"}));
     let mut config = live(&dir, None);
     config.default_folder = Some(default.clone());
@@ -245,7 +245,7 @@ async fn agent_folders_names_the_default_agent_folder_of_a_headless_session() {
 #[tokio::test(flavor = "multi_thread")]
 async fn agent_folders_names_the_open_windows_folders() {
     let dir = settings_dir("folders-window");
-    let default = dir.join("Agents").join("PhotoCraft");
+    let default = dir.join("Agents").join("MOGA Foto");
     let own = dir.join("in");
     for d in [&default, &own] {
         std::fs::create_dir_all(d).unwrap();
@@ -357,7 +357,7 @@ async fn a_closed_app_is_a_tool_error_that_says_what_to_do() {
     let gone = TcpListener::bind("127.0.0.1:0").unwrap();
     let port = gone.local_addr().unwrap().port();
     drop(gone);
-    agents::write_connection(&dir, &Connection::new(port, dir.join(agents::TOKEN_FILE), "PhotoCraft test")).unwrap();
+    agents::write_connection(&dir, &Connection::new(port, dir.join(agents::TOKEN_FILE), "MOGA Foto test")).unwrap();
     let r = call(&client, "ui_inspect", json!({})).await;
     assert!(text(&r).contains("isn't running"), "{}", text(&r));
     client.cancel().await.unwrap();
@@ -511,11 +511,11 @@ async fn a_launch_that_never_listens_times_out_with_advice() {
     c.launch = Some(Box::new(|| Err("no such file".into())));
     let client2 = connect(PhotocraftMcp::live(c)).await;
     let r = call(&client2, "ui_inspect", json!({})).await;
-    assert!(text(&r).contains("couldn't start PhotoCraft: no such file"), "{}", text(&r));
+    assert!(text(&r).contains("couldn't start MOGA Foto: no such file"), "{}", text(&r));
     // No launcher (Flatpak, the app not installed beside the CLI): ask the user.
     let client3 = connect(PhotocraftMcp::live(live(&dir, Some(WhenAppClosed::Launch)))).await;
     let r = call(&client3, "ui_inspect", json!({})).await;
-    assert!(text(&r).contains("open PhotoCraft"), "{}", text(&r));
+    assert!(text(&r).contains("open MOGA Foto"), "{}", text(&r));
     for c in [client, client2, client3] {
         c.cancel().await.unwrap();
     }
@@ -710,7 +710,7 @@ fn the_in_app_agent_runs_a_command_in_its_own_window() {
     let folders: Value = serde_json::from_str(folders.first_text()).unwrap();
     assert_eq!(folders["write_folder"], json!(roots.write()[0].to_string_lossy()), "{folders}");
 
-    // A window published by another process (another PhotoCraft) is not this app's own.
+    // A window published by another process (another MOGA Foto) is not this app's own.
     let (ran, _) = ask(std::process::id().wrapping_add(1));
     assert!(ran.is_error, "{ran:?}");
     assert!(ran.first_text().contains("Preferences › AI Integrations"), "{}", ran.first_text());

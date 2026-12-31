@@ -61,7 +61,7 @@ pub fn changed_preferences(prefs: &Preferences) -> Value {
     }
 }
 
-/// The names of the PhotoCraft and graphics variables that change how the app runs. Only names:
+/// The names of the MOGA Foto and graphics variables that change how the app runs. Only names:
 /// a value may be a path.
 pub fn environment_overrides() -> Vec<String> {
     let mut names: Vec<String> = std::env::vars_os()

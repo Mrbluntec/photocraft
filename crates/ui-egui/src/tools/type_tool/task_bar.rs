@@ -638,7 +638,7 @@ mod tests {
             .run(
                 "type.create",
                 json!({
-                    "text": "PhotoCraft Text",
+                    "text": "MOGA Foto Text",
                     "size": 32,
                     "x": 100,
                     "y": 100,

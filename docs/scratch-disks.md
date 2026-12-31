@@ -1,6 +1,6 @@
 # Scratch disks and memory residency
 
-Native PhotoCraft keeps pixel tiles in RAM and spills cold tiles to a configured scratch
+Native MOGA Foto keeps pixel tiles in RAM and spills cold tiles to a configured scratch
 directory. A read or write guard keeps a tile resident while a consumer uses its bytes. Undo
 snapshots keep their copy-on-write tiles, including disk-backed tiles, until History States
 retires them. Web builds retain their explicit memory limit (capped like Memory Usage) and do not use a
@@ -16,7 +16,7 @@ the setting limits, and the Preferences page, take their share of this one total
 set, so a limit below 1% of the memory grows to 1%; 8192, its default, counts as no limit. Resetting
 that key restores 70%. It stays the limit in MB where the installed
 RAM is unknown. The settings file keeps a loaded limit in MB until Memory Usage is changed or reset,
-so an older PhotoCraft, also one still running on the same file, does not lose it. Other
+so an older MOGA Foto, also one still running on the same file, does not lose it. Other
 applications, non-tile process memory and bounded working buffers reduce the live tile allowance. The separate `performance.gpuMemoryMb`
 setting limits graphics resources. Memory virtual address-space usage is diagnostic data,
 not a measurement of committed memory or a substitute for scratch storage.
@@ -104,7 +104,7 @@ paused, and on the web, the RAM-only limits apply unchanged.
 
 `photocraft-cli info`, `convert`, local `run`, `batch`, `serve`, and `mcp --headless`
 accept `--scratch-dir DIR`. Pass an existing local directory with room for
-scratch files. PhotoCraft configures it before opening files and keeps it for
+scratch files. MOGA Foto configures it before opening files and keeps it for
 the lifetime of the invocation. If the directory cannot be used at startup,
 the command reports the error. An omitted flag preserves the usual CLI startup.
 

@@ -1,4 +1,4 @@
-//! #28028: a Levels smart filter saved with Auto holds a flag instead of values. The flags PhotoCraft can compute
+//! #28028: a Levels smart filter saved with Auto holds a flag instead of values. The flags MOGA Foto can compute
 //! become the Auto command, the others stay as the file has them, and all of them are written back.
 
 use super::*;

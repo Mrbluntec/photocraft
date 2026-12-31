@@ -142,7 +142,7 @@ fn contents(app: &mut PhotocraftApp, ui: &mut egui::Ui) {
     // Playback: the playhead follows the clock; the next pass is asked for at the next frame boundary.
     let mut frame_from_clock = None;
     if clock.is_playing() {
-        // Play starts the clock waiting for its first frames. PhotoCraft has none to wait for, so the step ends the wait.
+        // Play starts the clock waiting for its first frames. MOGA Foto has none to wait for, so the step ends the wait.
         let _ = clock.step(now, true);
         if held {
             // The clock waits with the playhead, so playback goes on from this frame and does not jump ahead.

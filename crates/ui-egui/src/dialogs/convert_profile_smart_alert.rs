@@ -19,9 +19,9 @@ use crate::PhotocraftApp;
 /// The command whose dialog asks.
 pub(crate) const COMMAND: &str = "edit.convertToProfile";
 
-/// PhotoCraft's own wording; a destination of another colour mode.
+/// MOGA Foto's own wording; a destination of another colour mode.
 const MODE_QUESTION: &str = "Converting to another color mode can change how smart objects look. Rasterize the smart objects first?";
-/// PhotoCraft's own wording; a destination of the document's colour mode.
+/// MOGA Foto's own wording; a destination of the document's colour mode.
 const PROFILE_QUESTION: &str = "Converting to another profile can change how smart objects look. Rasterize the smart objects first?";
 
 /// The tag of the open question: the document it was asked on and the conversion OK would run.

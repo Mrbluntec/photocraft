@@ -221,7 +221,7 @@ impl BridgeClient {
             Err(AutomationError::App(_) | AutomationError::ReportedApp { .. }) => {
                 // The listener's own text is not repeated: it may be any process on that port.
                 return Ok(Err(AutomationError::Bridge(format!(
-                    "{} refused challenge authentication: it is not PhotoCraft, or a PhotoCraft too old to support it (update the app); the control token was not sent",
+                    "{} refused challenge authentication: it is not MOGA Foto, or a MOGA Foto too old to support it (update the app); the control token was not sent",
                     self.addr
                 ))));
             }
@@ -232,7 +232,7 @@ impl BridgeClient {
             (Some(nonce), Some(proof)) if proof_matches(&self.token, ProofRole::Server, &client_nonce, nonce, proof) => nonce,
             _ => {
                 return Ok(Err(AutomationError::Bridge(format!(
-                    "{} did not prove it holds this control token: the token does not match the app's, or the listener is not that PhotoCraft app; the control token was not sent",
+                    "{} did not prove it holds this control token: the token does not match the app's, or the listener is not that MOGA Foto app; the control token was not sent",
                     self.addr
                 ))));
             }

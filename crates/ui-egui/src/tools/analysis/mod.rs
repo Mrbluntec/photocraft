@@ -408,7 +408,7 @@ fn no_data_points_alert(app: &mut PhotocraftApp, error: &str) {
     };
     let message = crate::i18n::fmt(tl!("There are no measurement data points currently enabled for the {source}."), &[("source", name)]);
     let prompt = StandardPrompt::custom(message)
-        .title(tl!("PhotoCraft"))
+        .title(tl!("MOGA Foto"))
         .paragraph(tl!("Data points must be set before measurements can be recorded."))
         .icon(craft::behavior::IconId::new("warning"))
         .button(PromptChoice::Proceed, tl!("OK"))
@@ -449,7 +449,7 @@ pub(crate) fn ask_delete_measurements(app: &mut PhotocraftApp, rows: Vec<u64>) {
         return;
     }
     let prompt = StandardPrompt::custom(tl!("Delete the selected measurements?"))
-        .title(tl!("PhotoCraft"))
+        .title(tl!("MOGA Foto"))
         .paragraph(tl!("This cannot be undone."))
         .icon(craft::behavior::IconId::new("info"))
         .button(PromptChoice::Proceed, tl!("Yes"))
