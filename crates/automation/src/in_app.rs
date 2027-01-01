@@ -51,9 +51,9 @@ impl InAppTools {
     /// The MCP session with this process's window, started (or started again on a new port) as
     /// needed.
     fn connect(&mut self) -> Result<(), String> {
-        let window = craft::control::agents::find_window(&self.config_dir, APP_NAME)?.filter(|w| w.pid == self.pid).ok_or_else(|| {
-            "MOGA Foto doesn't let agents in now: turn on AI agents for MOGA Foto (Preferences › AI Integrations) and try again".to_string()
-        })?;
+        let window = craft::control::agents::find_window(&self.config_dir, APP_NAME)?
+            .filter(|w| w.pid == self.pid)
+            .ok_or_else(|| "MOGA Foto doesn't let agents in now: turn on AI agents for MOGA Foto (Preferences › AI Integrations) and try again".to_string())?;
         if self.session.as_ref().is_none_or(|(port, _)| *port != window.port) {
             self.session = None;
             let server = PhotocraftMcp::bridge(&format!("127.0.0.1:{}", window.port), &window.token).map_err(|e| e.to_string())?;
