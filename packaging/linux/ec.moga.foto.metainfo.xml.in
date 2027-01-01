@@ -27,8 +27,8 @@
   <icon type="stock">ec.moga.foto</icon>
   <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
   <url type="homepage">https://getartcraft.com/apps/photocraft</url>
-  <url type="bugtracker">https://github.com/storytold/photocraft/issues</url>
-  <url type="help">https://github.com/storytold/photocraft</url>
+  <url type="bugtracker">https://github.com/Mrbluntec/photocraft/issues</url>
+  <url type="help">https://github.com/Mrbluntec/photocraft</url>
   <url type="contact">https://discord.gg/artcraft</url>
   <categories>
     <category>Graphics</category>

@@ -10,8 +10,8 @@ pub const DISCORD: &str = "https://discord.gg/artcraft";
 pub const ARTCRAFT_WEBSITE: &str = "https://getartcraft.com";
 pub const APP_PAGE: &str = "https://getartcraft.com/apps/photocraft";
 pub const TUTORIALS: &str = "https://getartcraft.com/tutorials";
-pub const GITHUB: &str = "https://github.com/storytold/photocraft";
-pub const ISSUES: &str = "https://github.com/storytold/photocraft/issues";
+pub const GITHUB: &str = "https://github.com/Mrbluntec/photocraft";
+pub const ISSUES: &str = "https://github.com/Mrbluntec/photocraft/issues";
 /// The user guide page about painting on a Smart Object (`docs/user/guides/paint-on-a-smart-object.md`), which the
 /// Classic gradient's Smart Object alert (#12584) and the painting tools' rasterize question (#28508) open with Learn More.
 pub const SMART_OBJECT_HELP: &str = "https://getartcraft.com/docs/photocraft/guides/paint-on-a-smart-object";
