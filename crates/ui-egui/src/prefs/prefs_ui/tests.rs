@@ -2589,7 +2589,7 @@ fn self_labelled_performance_rows_show_their_label_once() {
     let count = |wanted: &dyn Fn(&str) -> bool| texts.iter().filter(|text| wanted(text)).count();
     assert_eq!(count(&|t| t.starts_with("graphics processor settings")), 1, "Graphics Processor Settings is labelled once: {texts:?}");
     assert_eq!(count(&|t| t.starts_with("memory usage")), 1, "Memory Usage is labelled once: {texts:?}");
-    assert_eq!(count(&|t| t == "let photocraft use"), 1, "Let MOGA Foto Use is labelled once: {texts:?}");
+    assert_eq!(count(&|t| t == "let moga foto use"), 1, "Let MOGA Foto Use is labelled once: {texts:?}");
 }
 
 #[test]
