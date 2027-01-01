@@ -158,7 +158,7 @@ mod native {
     /// Whether a chosen program is VectorCraft: a macOS bundle `resolve_program` identified by
     /// its bundle id (it then runs the executable directly), a known VectorCraft installation,
     /// or an executable named as VectorCraft is (`vectorcraft`/`vectorcraft.exe`, an AppImage
-    /// `vectorcraft-<version>-….AppImage`, the Flatpak launcher `ai.storyteller.vectorcraft`).
+    /// `vectorcraft-<version>-….AppImage`, the Flatpak launcher `ec.moga.vector`).
     /// A neighbouring CLI alone doesn't make an editor VectorCraft.
     fn is_vectorcraft(resolved: &Resolved, chosen_bundle: bool) -> bool {
         resolved.bundle.is_none()
@@ -166,7 +166,7 @@ mod native {
                 || resolved.program.file_name().is_some_and(|name| {
                     let name = name.to_string_lossy().to_ascii_lowercase();
                     let stem = name.strip_suffix(".exe").unwrap_or(&name);
-                    stem == "vectorcraft" || stem == "ai.storyteller.vectorcraft" || (stem.starts_with("vectorcraft-") && !stem.starts_with("vectorcraft-cli"))
+                    stem == "vectorcraft" || stem == "ec.moga.vector" || (stem.starts_with("vectorcraft-") && !stem.starts_with("vectorcraft-cli"))
                 })
                 || vectorcraft_programs().contains(&resolved.program))
     }
@@ -207,13 +207,13 @@ mod native {
     fn vectorcraft_installs(home: Option<&Path>, macos: bool) -> Vec<Install> {
         let mut installs = vec![];
         if macos {
-            installs.push(Install::Bundle(PathBuf::from("/Applications/VectorCraft.app")));
+            installs.push(Install::Bundle(PathBuf::from("/Applications/MOGA Vector.app")));
             if let Some(home) = home {
-                installs.push(Install::Bundle(home.join("Applications/VectorCraft.app")));
+                installs.push(Install::Bundle(home.join("Applications/MOGA Vector.app")));
             }
         }
         if let Some(home) = home {
-            installs.push(Install::Executable(home.join(".local/share/flatpak/app/ai.storyteller.vectorcraft/current/active/files/bin/vectorcraft")));
+            installs.push(Install::Executable(home.join(".local/share/flatpak/app/ec.moga.vector/current/active/files/bin/vectorcraft")));
         }
         installs.push(Install::Executable(PathBuf::from("/usr/local/bin/vectorcraft")));
         installs.push(Install::Executable(PathBuf::from("/usr/bin/vectorcraft")));
@@ -352,7 +352,7 @@ mod native {
         if !directory.starts_with(&bundle) || program.parent() != Some(directory.as_path()) {
             return Err("The application's executable must be inside its bundle".into());
         }
-        let vectorcraft = bundle_string_property(&bytes, "CFBundleIdentifier")?.as_deref() == Some("ai.storyteller.vectorcraft");
+        let vectorcraft = bundle_string_property(&bytes, "CFBundleIdentifier")?.as_deref() == Some("ec.moga.vector");
         Ok((bundle, program, vectorcraft))
     }
 
@@ -991,7 +991,7 @@ mod native {
             assert!(is_vectorcraft(&program(if cfg!(windows) { "vectorcraft.exe" } else { "vectorcraft" }), false));
             assert!(!is_vectorcraft(&program(if cfg!(windows) { "Illustrator.exe" } else { "Illustrator" }), false));
             assert!(is_vectorcraft(&program("vectorcraft-1.2.0-linux-x86_64.AppImage"), false));
-            assert!(is_vectorcraft(&program("ai.storyteller.vectorcraft"), false));
+            assert!(is_vectorcraft(&program("ec.moga.vector"), false));
             assert!(!is_vectorcraft(&program(if cfg!(windows) { "vectorcraft-cli.exe" } else { "vectorcraft-cli" }), false));
             assert!(!is_vectorcraft(&program("uninstall-vectorcraft.exe"), false));
             assert!(is_vectorcraft(&program("Renamed"), true), "a bundle identified as VectorCraft runs directly");
@@ -1079,7 +1079,7 @@ mod native {
             for binary in [false, true] {
                 let mut info = plist::Dictionary::new();
                 info.insert("CFBundleExecutable".into(), plist::Value::String("VectorCraft".into()));
-                info.insert("CFBundleIdentifier".into(), plist::Value::String("ai.storyteller.vectorcraft".into()));
+                info.insert("CFBundleIdentifier".into(), plist::Value::String("ec.moga.vector".into()));
                 let mut bytes = Vec::new();
                 if binary {
                     plist::Value::Dictionary(info).to_writer_binary(&mut bytes).unwrap();
@@ -1181,21 +1181,21 @@ mod native {
         fn macos_vectorcraft_discovery_checks_standard_application_folders_first() {
             let home = Path::new("/home/synthetic");
             let mac = vectorcraft_installs(Some(home), true);
-            assert_eq!(mac[0], Install::Bundle(PathBuf::from("/Applications/VectorCraft.app")));
-            assert_eq!(mac[1], Install::Bundle(home.join("Applications/VectorCraft.app")));
+            assert_eq!(mac[0], Install::Bundle(PathBuf::from("/Applications/MOGA Vector.app")));
+            assert_eq!(mac[1], Install::Bundle(home.join("Applications/MOGA Vector.app")));
             let other = vectorcraft_installs(Some(home), false);
             assert!(other.iter().all(|install| matches!(install, Install::Executable(_))), "no bundles outside macOS");
             assert_eq!(&mac[2..], other.as_slice(), "the Unix locations keep their order");
             assert_eq!(
                 other,
                 [
-                    Install::Executable(home.join(".local/share/flatpak/app/ai.storyteller.vectorcraft/current/active/files/bin/vectorcraft")),
+                    Install::Executable(home.join(".local/share/flatpak/app/ec.moga.vector/current/active/files/bin/vectorcraft")),
                     Install::Executable(PathBuf::from("/usr/local/bin/vectorcraft")),
                     Install::Executable(PathBuf::from("/usr/bin/vectorcraft")),
                     Install::Executable(home.join(".local/bin/vectorcraft")),
                 ]
             );
-            assert_eq!(vectorcraft_installs(None, true)[0], Install::Bundle(PathBuf::from("/Applications/VectorCraft.app")));
+            assert_eq!(vectorcraft_installs(None, true)[0], Install::Bundle(PathBuf::from("/Applications/MOGA Vector.app")));
         }
 
         #[cfg(unix)]
