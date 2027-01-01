@@ -231,9 +231,8 @@ pub fn import_bytes(bytes: &[u8], name: Option<&str>) -> Result<InstalledProfile
     if !usable {
         return Err(import_err("the profile has no colour transform MOGA Foto can use"));
     }
-    let dir = user_dir().ok_or_else(|| {
-        import_err("no profile folder is configured; MOGA Foto stores imported profiles in the Profiles folder under its settings directory")
-    })?;
+    let dir = user_dir()
+        .ok_or_else(|| import_err("no profile folder is configured; MOGA Foto stores imported profiles in the Profiles folder under its settings directory"))?;
     let stem_src = name.filter(|s| !s.trim().is_empty()).unwrap_or(parsed.description.as_str());
     let stem = sanitize_stem(stem_src);
     let path = store_profile(&dir, &profile_dirs(), &stem, bytes)?;
