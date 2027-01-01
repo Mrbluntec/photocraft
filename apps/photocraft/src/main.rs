@@ -1053,13 +1053,7 @@ fn main() -> eframe::Result {
                         "MOGA Foto Nightly could not record session health in its private profile. You can still edit, but abnormal-exit detection is unavailable.",
                     )
                 };
-                photocraft_ui_egui::notices::post(
-                    &mut app,
-                    i18n::t("MOGA Foto Nightly"),
-                    vec![message.to_owned()],
-                    craft::theme::variant::Tone::Neutral,
-                    None,
-                );
+                photocraft_ui_egui::notices::post(&mut app, i18n::t("MOGA Foto Nightly"), vec![message.to_owned()], craft::theme::variant::Tone::Neutral, None);
                 notice_shown_in_callback.store(previous_nightly_unclean, std::sync::atomic::Ordering::Relaxed);
             }
             #[cfg(target_os = "macos")]
