@@ -93,7 +93,7 @@ fn title_bar_pref(prefs: &photocraft_engine::prefs::Preferences) -> TitleBarPref
 /// The automation roots: `--automation-read-root` / `--automation-write-root` (or their
 /// variables) win; a direction without one takes Preferences › AI Integrations' folder, and with
 /// that empty too the channel's default agent folder: stable uses
-/// `Documents/ArtCraft/Agents/MOGA Foto`; Nightly uses its private profile's `AgentFiles`.
+/// `Documents/ArtCraft/Agents/MOGA-Foto`; Nightly uses its private profile's `AgentFiles`.
 /// It is created only when first used (`AgentSettings::folders_with`). A flag's
 /// root that can't be opened stops the launch (exit status 2) as before. A preference's root that
 /// can't be opened, or isn't an absolute path (it would depend on the folder the app was started
@@ -105,7 +105,7 @@ fn automation_workspace(
     flags: &photocraft_automation::args::AutomationArgs,
     prefs: &craft::automation::agents::AgentSettings,
 ) -> Result<(photocraft_automation::workspace::AuthorizedWorkspace, Option<String>), photocraft_automation::AutomationError> {
-    automation_workspace_for_profile(flags, prefs, launch_profile::current(), || craft::control::agents::default_folder(AGENT_APP_NAME))
+    automation_workspace_for_profile(flags, prefs, launch_profile::current(), || craft::control::agents::default_folder(AGENT_FOLDER_NAME))
 }
 
 fn automation_workspace_for_profile(
@@ -121,15 +121,17 @@ fn automation_workspace_for_profile(
     automation_workspace_in(flags, prefs, default.as_deref())
 }
 
-/// The app's name in its default agent folder, `Documents/ArtCraft/Agents/MOGA Foto`.
+/// The app's name in its default agent folder, `Documents/ArtCraft/Agents/MOGA-Foto`.
 const AGENT_APP_NAME: &str = "MOGA Foto";
+/// The default agent folder: a plain ASCII name, which `default_folder` requires.
+const AGENT_FOLDER_NAME: &str = "MOGA-Foto";
 
 /// The default agent folder of this launch's profile, as [`automation_workspace`] uses it; `None`
 /// when it can't be had.
 fn agent_default_folder() -> Option<std::path::PathBuf> {
     match launch_profile::current().root() {
         Some(root) => profile_root::agent_directory(root).ok(),
-        None => craft::control::agents::default_folder(AGENT_APP_NAME),
+        None => craft::control::agents::default_folder(AGENT_FOLDER_NAME),
     }
 }
 
@@ -1460,7 +1462,7 @@ mod tests {
     fn nightly_agent_workspace_uses_its_private_profile_not_stable_documents() {
         let dir = temp_dir("nightly-agent-roots");
         let private = dir.join("nightly profile");
-        let stable = dir.join("redirected Documents/ArtCraft/Agents/MOGA Foto");
+        let stable = dir.join("redirected Documents/ArtCraft/Agents/MOGA-Foto");
         std::fs::create_dir_all(&private).unwrap();
         std::fs::create_dir_all(&stable).unwrap();
         std::fs::write(stable.join("existing-document"), b"stable document bytes").unwrap();
@@ -1484,7 +1486,7 @@ mod tests {
     #[test]
     fn stable_agent_workspace_preserves_the_resolved_default_folder() {
         let dir = temp_dir("stable-agent-roots");
-        let stable = dir.join("redirected Documents/ArtCraft/Agents/MOGA Foto");
+        let stable = dir.join("redirected Documents/ArtCraft/Agents/MOGA-Foto");
         let (ws, warning) = super::automation_workspace_for_profile(
             &flags(None, None),
             &craft::automation::agents::AgentSettings::default(),
@@ -1510,7 +1512,7 @@ mod tests {
     #[test]
     fn empty_folder_preferences_use_the_default_agent_folder() {
         let dir = temp_dir("automation-roots-default");
-        let default = dir.join("ArtCraft").join("Agents").join("MOGA Foto");
+        let default = dir.join("ArtCraft").join("Agents").join("MOGA-Foto");
         let empty = craft::automation::agents::AgentSettings::default();
 
         let (ws, warning) = super::automation_workspace_in(&flags(None, None), &empty, Some(&default)).unwrap();
