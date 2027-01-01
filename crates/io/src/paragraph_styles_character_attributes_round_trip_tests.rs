@@ -122,7 +122,7 @@ fn attributes_from_a_character_sheet_of_another_application_are_kept() {
         let Some(E::Array(sheets)) = engine.get_mut("ResourceDict").unwrap().get_mut(key) else { panic!("a list of sheets") };
         for sheet in sheets {
             let E::Dict(entries) = sheet else { panic!("a sheet") };
-            entries.retain(|(k, _)| !k.starts_with("MOGA Foto"));
+            entries.retain(|(k, _)| !k.starts_with("PhotoCraft"));
         }
     }
     tysh.text.items.iter_mut().find(|(k, _)| k.is("EngineData")).unwrap().1 = D::RawData(engine_data::write(&engine));
