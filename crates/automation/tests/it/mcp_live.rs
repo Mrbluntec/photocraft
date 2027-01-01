@@ -209,7 +209,7 @@ fn shown(p: &Path) -> Value {
 #[tokio::test(flavor = "multi_thread")]
 async fn agent_folders_names_the_default_agent_folder_of_a_headless_session() {
     let dir = settings_dir("folders-headless");
-    let default = dir.join("Agents").join("MOGA Foto");
+    let default = dir.join("Agents").join("MOGA-Foto");
     prefs(&dir, json!({"connectAgents": true, "whenAppClosed": "headless"}));
     let mut config = live(&dir, None);
     config.default_folder = Some(default.clone());
@@ -245,7 +245,7 @@ async fn agent_folders_names_the_default_agent_folder_of_a_headless_session() {
 #[tokio::test(flavor = "multi_thread")]
 async fn agent_folders_names_the_open_windows_folders() {
     let dir = settings_dir("folders-window");
-    let default = dir.join("Agents").join("MOGA Foto");
+    let default = dir.join("Agents").join("MOGA-Foto");
     let own = dir.join("in");
     for d in [&default, &own] {
         std::fs::create_dir_all(d).unwrap();

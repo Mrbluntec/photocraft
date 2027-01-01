@@ -467,7 +467,7 @@ psd/src/
 
 - **`automation`:** an MCP server built on `rmcp`. Its tool names use underscores (the dotted
   names such as `doc.open` belong to the JSON control protocol, `docs/control-protocol.md`). It exposes:
-  - `agent_folders` (the folders agents may open from and save to; the default agent folder `Documents/ArtCraft/Agents/MOGA Foto` when the preferences name none),
+  - `agent_folders` (the folders agents may open from and save to; the default agent folder `Documents/ArtCraft/Agents/MOGA-Foto` when the preferences name none),
     `session_list`, `doc_open`, `doc_new`, `doc_place` (place from the read root as a Smart Object), `doc_replace_smart_object` (replace a Smart Object's contents from the read root),
     `doc_export_layers`, `doc_export_data_sets` (write beneath the write root), `doc_import_data_sets` (a CSV from the read root),
     `doc_save`, `doc_export`, `doc_inspect` (layer tree as JSON), `render_preview` (PNG), `doc_select`, `doc_close`.

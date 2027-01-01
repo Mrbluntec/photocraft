@@ -330,7 +330,8 @@ const TOOLKIT: &str = "MOGA Foto";
 /// (`x:xmptk`). Lightroom, Bridge and Camera Raw put their own toolkit there when they write a
 /// file, so a sidecar another application touched since reads false. Never panics.
 pub fn is_photocraft_xmp(bytes: &[u8]) -> bool {
-    toolkit(bytes).as_deref() == Some(TOOLKIT)
+    // Files written before the app was renamed name its first name.
+    toolkit(bytes).is_some_and(|name| name == TOOLKIT || name == "PhotoCraft")
 }
 
 /// Write `params` as a Camera Raw settings file Photoshop's Load Settings… reads.
@@ -537,6 +538,7 @@ mod tests {
     fn is_photocraft_xmp_reads_the_toolkit_marker() {
         let own = save(&cr! { contrast: 15.0});
         assert!(is_photocraft_xmp(own.as_bytes()));
+        assert!(is_photocraft_xmp(own.replace(TOOLKIT, "PhotoCraft").as_bytes()), "written before the app was renamed");
         let wrapped = format!("\u{feff}<?xpacket begin=\"\" id=\"W5M0MpCehiHzreSzNTczkc9d\"?>\n{own}<?xpacket end=\"w\"?>");
         assert!(is_photocraft_xmp(wrapped.as_bytes()), "an xpacket wrapper and a byte order mark");
         assert!(!is_photocraft_xmp(FIXTURE), "Camera Raw's own toolkit");

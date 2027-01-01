@@ -22,7 +22,7 @@ pub fn startup_options() -> craft_nightly::StartupOptions {
 
 pub fn profile_spec() -> craft_nightly::AppProfileSpec {
     let mut roots = extra_install_roots(|key| std::env::var_os(key));
-    roots.extend(craft::control::agents::default_folder(crate::AGENT_APP_NAME));
+    roots.extend(craft::control::agents::default_folder(crate::AGENT_FOLDER_NAME));
     profile_spec_with_extra(roots)
 }
 
