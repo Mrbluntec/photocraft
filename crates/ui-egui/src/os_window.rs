@@ -50,11 +50,7 @@ pub const fn id_for(identity: LaunchIdentity) -> &'static str {
 // needs the matching ID for each window. This only changes the display identifier;
 // profile selection and stable service eligibility still use LaunchIdentity.
 fn id_for_container(identity: LaunchIdentity, flatpak_id: Option<&str>) -> &'static str {
-    if identity == LaunchIdentity::NightlyV1 && flatpak_id == Some("ec.moga.foto.nightly") {
-        "ec.moga.foto.nightly"
-    } else {
-        id_for(identity)
-    }
+    if identity == LaunchIdentity::NightlyV1 && flatpak_id == Some("ec.moga.foto.nightly") { "ec.moga.foto.nightly" } else { id_for(identity) }
 }
 
 pub fn app_id() -> &'static str {
